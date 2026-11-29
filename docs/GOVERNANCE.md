@@ -4,7 +4,7 @@
 |---|---|
 | **Proyek** | Berkas Mistis |
 | **Model tata kelola** | Maintainer tunggal (saat ini) |
-| **Status** | Draf 0.1 |
+| **Status** | Draf 0.2 |
 | **Tanggal** | 2026-11-29 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran yang belum diputuskan pemilik proyek. Bagian bertanda **(Belum diputuskan)** adalah keputusan yang sengaja dibiarkan terbuka dan dicatat di bagian 14.
@@ -84,7 +84,7 @@ Tidak ada janji batas waktu tinjauan; proyek dikelola satu orang.
 - Mengikuti pedoman konten (bagian 7)
 
 ### 5.4 Asal-usul dan hak atas kontribusi (Usulan)
-Gunakan **sertifikasi asal-usul sederhana** (*Developer Certificate of Origin*, DCO): kontributor menyatakan bahwa mereka berhak menyumbangkan kontribusinya dan setuju kontribusi itu dirilis di bawah lisensi proyek. Ini lebih ringan daripada perjanjian lisensi kontributor (CLA). Detail lisensi menunggu keputusan di bagian 9.
+Gunakan **sertifikasi asal-usul sederhana** (*Developer Certificate of Origin*, DCO): kontributor menyatakan bahwa mereka berhak menyumbangkan kontribusinya dan setuju kontribusi itu dirilis di bawah lisensi proyek. Ini lebih ringan daripada perjanjian lisensi kontributor (CLA). Detail kontribusi mengikuti lisensi proyek di bagian 9 (kode: GPL-3.0).
 
 ## 6. Kode Etik (Usulan)
 
@@ -134,25 +134,31 @@ Proyek ini menggunakan ilustrasi generatif yang **dikurasi ketat dan diedit ulan
 ### 8.3 Status hak cipta
 Status hak cipta atas karya yang dihasilkan atau dibantu AI berbeda antar negara dan masih berkembang. Maintainer sebaiknya memahami implikasinya terhadap pilihan lisensi (bagian 9) dan, jika perlu, meminta nasihat hukum.
 
-## 9. Lisensi (Belum Diputuskan)
+## 9. Lisensi
 
-Lisensi **belum ditetapkan**. Karena proyek ini berisi hal yang berbeda sifat, ada kemungkinan memakai lisensi berbeda per jenis konten.
+### 9.1 Kode — ditetapkan: **GNU GPL v3**
 
-| Jenis konten | Pertimbangan |
-|---|---|
-| **Kode** (skrip Ren'Py, alat di `tools/`) | Lisensi perangkat lunak terbuka yang permisif atau *copyleft*; masing-masing punya konsekuensi pada penggunaan ulang dan fork |
-| **Cerita, karakter, dan teks** | Bisa dirilis terbuka dengan syarat tertentu (misalnya atribusi, berbagi-serupa, non-komersial) atau tetap hak cipta penuh; menentukan apakah orang lain boleh membuat karya turunan |
-| **Aset visual dan audio** | Bergantung pada sumber dan status aset (termasuk hasil generatif); mungkin perlu lisensi terpisah dari kode |
-| **Nama dan identitas proyek** | Bisa dilindungi terpisah agar fork tidak membingungkan |
+Lisensi **kode** proyek (skrip Ren'Py di `game/`, alat di `tools/`) adalah **GNU General Public License v3**. Teks lengkapnya ada di file `LICENSE` pada akar repositori. Kontribusi kode baru otomatis memakai lisensi yang sama.
 
-Hal yang perlu diputuskan sebelum publikasi repositori:
-1. Lisensi untuk kode.
+### 9.2 Cerita dan aset — belum ditetapkan
+
+Karena proyek ini berisi hal yang berbeda sifat, kemungkinan memakai lisensi berbeda per jenis konten masih terbuka:
+
+| Jenis konten | Status | Pertimbangan |
+|---|---|---|
+| **Kode** (skrip Ren'Py, alat di `tools/`) | **Diputuskan: GPL-3.0** (lihat `LICENSE`) | *Copyleft*: karya turunan harus rilis dengan lisensi yang sama |
+| **Cerita, karakter, dan teks** | Belum diputuskan | Bisa dirilis terbuka dengan syarat tertentu (misalnya atribusi, berbagi-serupa, non-komersial) atau tetap hak cipta penuh; menentukan apakah orang lain boleh membuat karya turunan |
+| **Aset visual dan audio** | Belum diputuskan | Bergantung pada sumber dan status aset (termasuk hasil generatif); GPL kurang cocok untuk aset seni, pertimbangkan lisensi aset khusus (misalnya CC) yang terpisah dari kode |
+| **Nama dan identitas proyek** | Belum diputuskan | Bisa dilindungi terpisah agar fork tidak membingungkan |
+
+Hal yang masih perlu diputuskan:
+1. ~~Lisensi untuk kode~~ — **sudah: GPL-3.0**.
 2. Lisensi untuk cerita dan karakter (dan apakah karya turunan/fanwork dibolehkan).
 3. Lisensi untuk aset visual dan audio.
 4. Apakah penggunaan komersial oleh pihak lain diizinkan.
 5. Apakah Ren'Py dan pustaka pihak ketiga yang ikut dalam build memenuhi pemberitahuan lisensinya masing-masing (periksa saat membangun rilis).
 
-**Sampai diputuskan:** jangan menambahkan file `LICENSE` atau header lisensi (lihat `AGENTS.md` bagian 13). Repositori sebaiknya belum dipublikasikan sebagai open source sebelum lisensi ditetapkan, karena tanpa lisensi, hak penggunaan pihak lain tidak jelas.
+**Aturan untuk kontributor:** jangan menambahkan, mengganti, atau menghapus file `LICENSE` dan jangan menambahkan header lisensi pada berkas mana pun tanpa keputusan maintainer (lihat `AGENTS.md` bagian 13). Klaim lisensi untuk cerita dan aset **belum boleh dibuat** selama butir 2 dan 3 terbuka.
 
 ## 10. Keamanan, Privasi, dan Data
 
@@ -170,7 +176,7 @@ Saat ini maintainer tunggal. Peran bisa diperluas jika:
 
 **Peran tambahan (Usulan):** *Peninjau* (boleh menyetujui perubahan di area tertentu), dan *Maintainer bersama* (boleh menggabungkan dan merilis). Maintainer utama tetap memegang wewenang atas canon dan lisensi kecuali diubah lewat pembaruan dokumen ini.
 
-**Kelangsungan proyek:** karena dikelola satu orang, ada risiko proyek terhenti. Ketentuan terkait fork dan kelanjutan proyek mengikuti lisensi yang nantinya dipilih. Rencana pengalihan pengelolaan dicatat di sini jika kelak diperlukan (Belum diputuskan).
+**Kelangsungan proyek:** karena dikelola satu orang, ada risiko proyek terhenti. Ketentuan terkait fork dan kelanjutan proyek mengikuti lisensi proyek (kode: GPL-3.0, bagian 9). Rencana pengalihan pengelolaan dicatat di sini jika kelak diperlukan (Belum diputuskan).
 
 ## 12. Rilis dan Versi
 
@@ -191,7 +197,7 @@ Saat ini maintainer tunggal. Peran bisa diperluas jika:
 
 | # | Keputusan | Status |
 |---|---|---|
-| 1 | Lisensi kode, cerita, dan aset | Belum diputuskan (bagian 9) |
+| 1 | Lisensi cerita dan aset (kode sudah: GPL-3.0, `LICENSE`) | Kode selesai; cerita & aset: belum diputuskan (bagian 9) |
 | 2 | Nama dan kontak maintainer yang dipublikasikan | Belum diputuskan |
 | 3 | Kanal pelaporan (kode etik dan keamanan) | Belum diputuskan |
 | 4 | Dokumen kode etik yang diadopsi | Belum diputuskan (Usulan: yang sudah mapan) |
@@ -214,3 +220,4 @@ Saat ini maintainer tunggal. Peran bisa diperluas jika:
 | Versi | Tanggal | Catatan |
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal; maintainer tunggal, lisensi belum ditetapkan |
+| 0.2 | 2026-11-29 | Lisensi kode ditetapkan: **GNU GPL v3** (`LICENSE` di akar repositori); lisensi cerita dan aset tetap terbuka (bagian 9) |

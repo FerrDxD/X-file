@@ -7,7 +7,7 @@ Panduan untuk **agen AI apa pun** (asisten kode, agen otomatis, alat bantu penul
 | | |
 |---|---|
 | **Proyek** | Berkas Mistis |
-| **Status** | Draf 0.1 |
+| **Status** | Draf 0.2 |
 | **Tanggal** | 2026-11-29 |
 
 ---
@@ -168,7 +168,9 @@ Checklist singkat:
 
 ## 13. Lisensi
 
-Lisensi proyek **belum ditetapkan** dan akan dijelaskan di `GOVERNANCE.md`. Sampai itu diputuskan, **agen tidak boleh menambahkan file `LICENSE`, header lisensi, atau klaim lisensi** pada berkas mana pun. Kode, cerita, dan aset bisa saja memakai lisensi berbeda; jangan berasumsi.
+Lisensi **kode** proyek sudah ditetapkan: **GNU General Public License v3** — teks lengkapnya di file `LICENSE` pada akar repositori (keputusan dicatat di `GOVERNANCE.md` bagian 9). Kontribusi kode baru otomatis memakai lisensi yang sama.
+
+**Cerita dan aset (gambar, audio, font) lisensinya masih terpisah dan belum ditetapkan.** Agen dan kontributor **tidak boleh** menambahkan, mengganti, atau menghapus file `LICENSE`, menambahkan header lisensi, atau membuat klaim lisensi pada berkas mana pun. Jangan berasumsi bahwa cerita atau aset ikut GPL.
 
 ## 14. Yang Tidak Boleh Dilakukan
 
@@ -189,3 +191,4 @@ Lisensi proyek **belum ditetapkan** dan akan dijelaskan di `GOVERNANCE.md`. Samp
 | Versi | Tanggal | Catatan |
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal, universal untuk agen AI dan kontributor manusia |
+| 0.2 | 2026-11-29 | Bagian 13 lisensi diselaraskan dengan `LICENSE` (GPL-3.0 untuk kode; cerita dan aset masih terbuka) |

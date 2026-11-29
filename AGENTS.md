@@ -1,1 +1,1 @@
-ikuti instruki yang ada di @docs/AGENT.md
+ikuti instruki yang ada di @docs/AGENTS.md

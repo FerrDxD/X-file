@@ -1,0 +1,480 @@
+# ARCHITECT — Berkas Mistis
+
+| | |
+|---|---|
+| **Proyek** | Berkas Mistis (visual novel horor investigasi supranatural) |
+| **Engine** | Ren'Py 8.x (kunci versi pasti saat setup; pilih rilis stabil terbaru yang mendukung build **Web (Beta)**) |
+| **Target MVP** | Web browser (HTML5) di itch.io, PC dan HP |
+| **Merujuk ke** | `PRD.md` v0.6 |
+| **Status** | Draf 0.2 |
+| **Tanggal** | 2026-11-29 |
+
+> Catatan baca: bagian bertanda **(Usulan)** adalah saran teknis yang belum dikunci. Angka-angka penyeimbang (nilai meteran, ambang) adalah titik awal untuk di-tuning lewat playtest.
+
+---
+
+## 1. Tujuan Dokumen
+
+Dokumen ini menerjemahkan PRD menjadi rancangan teknis: struktur proyek, modul inti, model data, pola kode, batasan platform web, serta pipeline aset dan rilis. Tujuannya dua:
+
+1. MVP (kasus 1) bisa dibangun tanpa perombakan besar.
+2. Kasus 2 dan seterusnya cukup **menambah folder kasus baru**, bukan mengubah mesin inti.
+
+## 2. Keputusan Arsitektur
+
+| # | Keputusan | Alasan |
+|---|---|---|
+| A1 | Pakai Ren'Py tanpa engine tambahan | Sesuai PRD; semua mekanik (point-and-click, meteran, analisis) bisa dibuat dengan screen language dan Python |
+| A2 | **Mesin inti dipisah dari konten kasus** (`core/` vs `cases/`) | Kasus baru tinggal menambah data dan skrip |
+| A3 | **Data-driven**: bukti, hotspot, firasat, dan analisis didefinisikan sebagai data, bukan ditulis berulang di skrip | Mudah di-tuning, mudah ditambah, minim bug |
+| A4 | Semua state yang berubah memakai `default` | Otomatis ikut save/load dan rollback |
+| A5 | Konstanta definisi (`BUKTI`, `HOTSPOT`, dst.) **tidak diubah saat runtime** | Agar tidak ikut tersimpan dan tidak merusak kompatibilitas save antar-versi |
+| A6 | UI memakai token dari `design-token.json` lewat skrip generator saat development | Satu sumber kebenaran untuk warna dan tipografi |
+| A7 | **Web-first**: semua keputusan aset dan performa mengikuti batasan build web | Platform MVP adalah browser (PC dan HP) |
+| A8 | Penalti meteran tidak bisa dibatalkan lewat rollback | Menjaga makna "keputusan salah" (lihat bagian 8.1) |
+
+## 3. Batasan Platform Web
+
+Build web Ren'Py dibuat lewat **Web (Beta)** di Launcher. Hal yang perlu diperhatikan sejak awal (berdasarkan dokumentasi Ren'Py dan pengalaman pengembang di itch.io):
+
+| Batasan | Dampak ke desain |
+|---|---|
+| Fitur masih berlabel **Beta**; build web bisa punya bug yang tidak ada di build desktop | Uji di web sejak dini dan berkala, jangan menunggu akhir |
+| **Tidak ada multi-threading** | Jangan pakai `renpy.invoke_in_thread()` atau modul `threading`. Pemuatan gambar tidak bisa di-preload di latar, jadi bisa ada glitch framerate saat gambar pertama kali muncul |
+| **Progressive download** (diatur di `progressive_download.txt`) bisa membuat gambar tampak pecah sebelum selesai dimuat | Untuk MVP yang kecil, matikan progressive download untuk gambar (Usulan) |
+| File lebih dari 50MB tidak di-cache oleh browser | Pecah atau kompres aset besar |
+| itch.io membatasi jumlah file dalam zip (dilaporkan 1000 file) | Upload `web.zip` hasil **Build Web Application**, jangan zip manual dari hasil *Build Distributions* |
+| Audio baru bisa berbunyi setelah ada interaksi pemain | Layar peringatan konten berfungsi sebagai interaksi pertama |
+| Memerlukan browser modern dengan WebAssembly; target mencakup Chrome, Edge, Firefox, Safari, dan versi mobile-nya | Uji di setidaknya Chrome desktop, Firefox, dan Safari iOS atau Chrome Android |
+| `Quit()` mungkin tidak berfungsi seperti di desktop | Uji perilaku tombol keluar di web; sediakan alternatif jika perlu |
+
+> Referensi: dokumentasi resmi Ren'Py, halaman *Web / HTML5* (`https://renpy.org/doc/html/web.html`). Detail dan versi bisa berubah, jadi cek ulang saat setup proyek.
+
+**Aturan turunan:**
+- Format gambar: **WebP**. Resolusi maksimum latar 1920×1080.
+- Tanpa video di MVP. Efek dibuat dengan ATL/transform.
+- Hindari shader kustom dan efek berat yang belum teruji di web.
+- Simpan data pemain (save dan persistent) berada di penyimpanan browser; dapat hilang jika pemain menghapus data situs. Beri tahu pemain di halaman itch.io.
+
+## 4. Struktur Proyek
+
+```
+berkas-mistis/
+├── game/
+│   ├── script.rpy                 # titik masuk: label start, urutan kasus
+│   ├── options.rpy
+│   ├── gui.rpy
+│   ├── screens.rpy                # menu utama, save/load, preferences
+│   ├── characters.rpy             # define Character untuk semua tokoh
+│   │
+│   ├── core/                      # MESIN INTI (tidak berisi cerita)
+│   │   ├── tuning.rpy             # semua angka penyeimbang di satu tempat
+│   │   ├── state.rpy              # default: meteran, bukti, flag
+│   │   ├── meters.rpy             # kelas Meter + logika ambang
+│   │   ├── evidence.rpy           # registry bukti + berkas kasus
+│   │   ├── investigation.rpy      # hotspot + loop survei lokasi
+│   │   ├── firasat.rpy            # sistem "Tanya Lily"
+│   │   ├── gates.rpy              # gerbang progres
+│   │   ├── deduction.rpy          # layar analisis bukti
+│   │   ├── comms.rpy              # telepon/pesan teks koordinator IHM
+│   │   ├── endings.rpy            # ending, laporan kasus, persistent
+│   │   └── fx.rpy                 # transform ATL: lampu berkedip, getar, noise
+│   │
+│   ├── ui/
+│   │   ├── tokens.rpy             # DIHASILKAN dari design-token.json
+│   │   ├── screen_survei.rpy
+│   │   ├── screen_berkas.rpy
+│   │   ├── screen_analisis.rpy
+│   │   ├── screen_meters.rpy
+│   │   ├── screen_pesan.rpy
+│   │   └── screen_peringatan.rpy
+│   │
+│   ├── cases/
+│   │   └── case01/
+│   │       ├── data.rpy           # bukti, hotspot, firasat, analisis kasus 1
+│   │       ├── b0_penugasan.rpy
+│   │       ├── b1_briefing.rpy
+│   │       ├── b2_lobi.rpy
+│   │       ├── b3_riset.rpy
+│   │       ├── b4_basement.rpy
+│   │       ├── b5_analisis.rpy
+│   │       ├── b6_penyelesaian.rpy
+│   │       └── b7_penutup.rpy
+│   │
+│   ├── images/                    # hanya aset siap-build (WebP, ukuran akhir)
+│   │   ├── bg/
+│   │   ├── sprite/
+│   │   └── ui/
+│   └── audio/
+│       ├── music/
+│       ├── sfx/
+│       └── ambient/
+│
+├── assets-src/                    # sumber mentah dan hasil generatif; DI LUAR game/ (tidak ikut build)
+├── tools/
+│   └── gen_tokens.py              # design-token.json → game/ui/tokens.rpy
+├── design-token.json
+├── progressive_download.txt       # dibuat otomatis oleh Launcher saat build web pertama
+├── docs/                          # PRD, ARCHITECT, AGENTS, GOVERNANCE, MILESTONES
+└── .gitignore                     # *.rpyc, *.rpymc, cache/, saves/, hasil build web
+```
+
+**Prioritas init (Usulan):**
+
+| Prioritas | Isi |
+|---|---|
+| `init -100` | `ui/tokens.rpy` |
+| `init -50` | kelas inti (`Meter`, dll.) |
+| `init -40` | registry dan fungsi bantu |
+| `init 0` (default) | data kasus |
+
+**Penamaan:**
+- Label kasus: `c01_b2_lobi`, `c01_lobi_buku_keluhan` (prefiks kasus, nomor babak).
+- ID bukti: `c01_keluhan_tamu`, `c01_denah_renovasi`.
+- ID hotspot: nama objek pendek tanpa spasi (`buku_keluhan`).
+- Flag: `c01_` + deskripsi (`c01_sudah_bicara_satpam`).
+- Aset: `bg_c01_lobi.webp`, `spr_zayn_serius.webp`. Definisikan eksplisit di satu file jika nama otomatis Ren'Py tidak cocok.
+
+## 5. Pemetaan Persyaratan ke Modul
+
+| FR | Persyaratan | Modul / Berkas |
+|---|---|---|
+| FR-01 | Peringatan konten | `label splashscreen` + `ui/screen_peringatan.rpy` |
+| FR-02 | Menu utama | `screens.rpy` |
+| FR-03 | Dialog | `characters.rpy` + skrip kasus |
+| FR-04 | Briefing | `cases/case01/b1_briefing.rpy` |
+| FR-05 | Investigasi point-and-click | `core/investigation.rpy` + `ui/screen_survei.rpy` |
+| FR-06 | Berkas kasus | `core/evidence.rpy` + `ui/screen_berkas.rpy` |
+| FR-07 | Wawancara bersyarat | `menu` dengan kondisi `if` berbasis `bukti_ditemukan` |
+| FR-08 | Tanya Lily | `core/firasat.rpy` |
+| FR-09 | Gerbang progres | `core/gates.rpy` |
+| FR-10 | Analisis bukti | `core/deduction.rpy` + `ui/screen_analisis.rpy` |
+| FR-11 | Penyelesaian dan 3 ending | `core/endings.rpy` + `cases/case01/b6_penyelesaian.rpy` |
+| FR-12 | Laporan kasus | `core/endings.rpy` (layar laporan) |
+| FR-13 | Save, load, rollback, skip, auto | bawaan Ren'Py + kebijakan rollback (bagian 8.1) |
+| FR-14 | Efek atmosferik | `core/fx.rpy` |
+| FR-15 | Galeri ending | `persistent` + layar galeri |
+| FR-16 | Dua meteran | `core/meters.rpy` + `ui/screen_meters.rpy` |
+| FR-17 | Telepon/pesan teks | `core/comms.rpy` + `ui/screen_pesan.rpy` |
+| FR-18 | Efek meteran ke gameplay | `core/tuning.rpy` + `core/meters.rpy` |
+
+## 6. Model Data
+
+### 6.1 State yang tersimpan (mutable)
+
+Semua dideklarasikan dengan `default` supaya ikut save dan rollback.
+
+| Variabel | Tipe | Keterangan |
+|---|---|---|
+| `rasionalitas` | `Meter` | Meteran Zayn, mulai penuh |
+| `ketakutan` | `Meter` | Meteran Lily, mulai kosong |
+| `bukti_ditemukan` | `set` | ID bukti yang sudah ditemukan |
+| `aksi_di_lokasi` | `int` | Jumlah aksi investigasi di lokasi saat ini |
+| `firasat_dipakai` | `dict` | Hitungan pemakaian Tanya Lily per lokasi |
+| `riwayat_pesan` | `list` | Pesan dan telepon koordinator |
+| `analisis_pilihan` | `dict` | Kesimpulan yang dipilih pemain |
+| `flag_*` | `bool` | Penanda kejadian cerita |
+| `persistent.endings` | `set` | Ending yang pernah dicapai (lintas save) |
+
+### 6.2 Definisi konstan (tidak berubah saat runtime)
+
+| Konstanta | Isi |
+|---|---|
+| `BUKTI` | ID → judul, deskripsi, lokasi, kategori |
+| `HOTSPOT` | ID lokasi → daftar objek (area, syarat muncul, id aksi) |
+| `FIRASAT` | ID lokasi → tingkat petunjuk samar berurutan |
+| `ANALISIS` | ID kasus → entitas benar, jangkar benar, bukti wajib, hasil per kombinasi |
+| `ENDINGS` | ID ending → judul, teks laporan, syarat |
+
+### 6.3 Tuning (satu tempat)
+
+`core/tuning.rpy` memuat semua angka yang akan sering diubah saat playtest. **Nilai di bawah adalah titik awal (Usulan).**
+
+| Konstanta | Nilai awal | Keterangan |
+|---|---|---|
+| `RASIO_MAKS` / `RASIO_AWAL` | 100 / 100 | Meteran Zayn mulai penuh |
+| `RASIO_PENALTI_SALAH` | 10 | Pengurang per keputusan salah |
+| `TAKUT_MAKS` / `TAKUT_AWAL` | 100 / 0 | Meteran Lily mulai kosong |
+| `TAKUT_PER_AKSI` | 2 | Penambah per aksi investigasi di lokasi |
+| `TAKUT_PER_FIRASAT` | 8 | Penambah per pemakaian Tanya Lily |
+| `TAKUT_AMBANG_TINGGI` | 70 | Ambang efek ketakutan tinggi |
+| `RASIO_AMBANG_RENDAH` | 30 | Ambang efek rasionalitas rendah |
+
+## 7. Pola Kode Inti
+
+Cuplikan berikut adalah pola, bukan kode final. Sesuaikan saat implementasi.
+
+### 7.1 Meteran
+
+```renpy
+# core/meters.rpy
+init -50 python:
+    class Meter(object):
+        def __init__(self, nilai, minimum=0, maksimum=100):
+            self.nilai = nilai
+            self.minimum = minimum
+            self.maksimum = maksimum
+
+        def ubah(self, delta):
+            self.nilai = max(self.minimum, min(self.maksimum, self.nilai + delta))
+
+        def persen(self):
+            return (self.nilai - self.minimum) / float(self.maksimum - self.minimum)
+
+# core/state.rpy
+default rasionalitas = Meter(RASIO_AWAL, 0, RASIO_MAKS)   # Zayn: mulai penuh
+default ketakutan = Meter(TAKUT_AWAL, 0, TAKUT_MAKS)      # Lily: mulai kosong
+default bukti_ditemukan = set()
+default aksi_di_lokasi = 0
+```
+
+Pastikan `tuning.rpy` dimuat sebelum `state.rpy` (prioritas init).
+
+### 7.2 Registry bukti
+
+```renpy
+# core/evidence.rpy
+init -40 python:
+    BUKTI = {}
+
+    def def_bukti(id, judul, deskripsi, lokasi):
+        BUKTI[id] = dict(judul=judul, deskripsi=deskripsi, lokasi=lokasi)
+
+    def temukan_bukti(id):
+        if id not in bukti_ditemukan:
+            bukti_ditemukan.add(id)
+            renpy.notify("Bukti baru: " + BUKTI[id]["judul"])
+```
+
+```renpy
+# cases/case01/data.rpy
+init python:
+    def_bukti("c01_keluhan_tamu", "Buku keluhan lama",
+              "Keluhan berulang soal lampu dan hawa dingin di area basement, "
+              "terutama dari sekitar 2008 saat hotel masih beroperasi.",
+              "c01_lobi")
+```
+
+### 7.3 Hotspot dan layar survei
+
+```renpy
+# cases/case01/data.rpy
+init python:
+    HOTSPOT = {
+        "c01_lobi": [
+            dict(id="buku_keluhan", area=(420, 610, 260, 140), syarat=None),
+            dict(id="meja_penjaga", area=(900, 560, 380, 200), syarat=None),
+        ],
+    }
+
+# ui/screen_survei.rpy
+screen survei(lokasi):
+    for h in HOTSPOT[lokasi]:
+        if h["syarat"] is None or h["syarat"]():
+            button:
+                area h["area"]
+                background None
+                hover_background "#ffffff22"
+                action Return(h["id"])
+
+    use meters_overlay
+    use tombol_berkas
+    use tombol_tanya_lily(lokasi)
+```
+
+Area hotspot memakai koordinat 1920×1080 dan akan ikut skala layar. Hotspot di HP harus cukup besar untuk disentuh.
+
+### 7.4 Loop survei lokasi
+
+```renpy
+# cases/case01/b2_lobi.rpy
+label c01_b2_lobi:
+    scene bg_c01_lobi with dissolve
+    $ aksi_di_lokasi = 0
+
+label .loop:
+    call screen survei("c01_lobi")
+
+    if _return == "pergi_basement":
+        jump c01_b4_basement
+
+    $ aksi_di_lokasi += 1
+    $ ketakutan.ubah(TAKUT_PER_AKSI)
+    call expression "c01_lobi_" + _return
+    jump .loop
+
+label c01_lobi_buku_keluhan:
+    z "Buku keluhan lama, dari jaman hotel masih buka. Hampir semuanya soal lampu dan hawa dingin."
+    $ temukan_bukti("c01_keluhan_tamu")
+    return
+```
+
+Setelah tiap aksi, loop bisa memanggil pengecekan ambang (`cek_ambang()`) untuk memicu efek atau ending buruk.
+
+### 7.5 Tanya Lily
+
+- `FIRASAT[lokasi]` berisi daftar petunjuk samar berurutan (makin sering dipakai di lokasi yang sama, makin spesifik).
+- Tiap pemakaian: `ketakutan.ubah(TAKUT_PER_FIRASAT)` dan menambah `firasat_dipakai[lokasi]`.
+- **(Usulan)** Jika `ketakutan.nilai >= TAKUT_AMBANG_TINGGI`, firasat bisa dibuat kurang jelas atau tidak tersedia.
+
+### 7.6 Gerbang progres
+
+```renpy
+# core/gates.rpy
+init python:
+    def bukti_cukup(wajib, minimum):
+        return len(set(wajib) & bukti_ditemukan) >= minimum
+```
+
+Hotspot basement memakai `syarat=lambda: bukti_cukup(BUKTI_BASEMENT, 3)`. (Nilai minimum adalah Usulan.)
+
+### 7.7 Analisis bukti
+
+Layar analisis menampilkan slot kesimpulan (jenis entitas, lokasi jangkar). Pemain memasukkan bukti dari berkas kasus ke slot yang relevan. Hasil dibandingkan dengan `ANALISIS["c01"]`:
+
+| Hasil | Efek |
+|---|---|
+| Benar | Membuka penyelesaian dengan jangkar yang benar (ending baik tersedia) |
+| Sebagian benar | Penyelesaian terbuka, tetapi opsi terbatas (ending netral) |
+| Salah | `rasionalitas.ubah(-RASIO_PENALTI_SALAH)`; pemain boleh mencoba lagi sampai meteran habis atau memilih menutup kasus |
+
+### 7.8 Telepon dan pesan koordinator
+
+```renpy
+# core/comms.rpy
+default riwayat_pesan = []
+
+init python:
+    def pesan(pengirim, teks):
+        riwayat_pesan.append((pengirim, teks))
+```
+
+Layar `pesan` menampilkan `riwayat_pesan` sebagai gelembung chat atau layar panggilan. Koordinator **tidak punya sprite**; hanya teks percakapan dengan sebutan "Koordinator" — **tanpa nama karakter** (ditetapkan di PRD bagian 15); jangan buat nama atau penanda sementara.
+
+### 7.9 Peringatan konten
+
+```renpy
+label splashscreen:
+    call screen peringatan_konten
+    return
+```
+
+Layar ini memberi pilihan melanjutkan atau keluar, dan sekaligus menjadi interaksi pertama agar audio bisa dimulai di browser.
+
+## 8. Aturan Sistem
+
+### 8.1 Rollback dan penalti meteran
+
+Ren'Py memungkinkan pemain membatalkan keputusan lewat rollback. Itu bisa menghapus penalti rasionalitas. Aturan **(Usulan)**:
+
+- Setelah penalti diterapkan, panggil `renpy.block_rollback()` agar pemain tidak bisa mundur melewati titik itu.
+- Rollback tetap bebas di dialog biasa.
+- Save/load tetap bebas. Pemain yang memuat save lama memang memilih mengulang; itu bukan hal yang perlu dicegah.
+
+### 8.2 Ukuran "terlalu lama menyelidiki TKP"
+
+Diukur dengan **jumlah aksi investigasi** (`aksi_di_lokasi`), bukan waktu nyata. Alasannya: adil bagi pemain yang membaca pelan, deterministik untuk dites, dan tidak terpengaruh performa browser.
+
+### 8.3 Ambang dan efek
+
+`cek_ambang()` dipanggil setelah perubahan meteran:
+
+| Kondisi | Efek (Usulan) |
+|---|---|
+| `rasionalitas <= RASIO_AMBANG_RENDAH` | Sebagian opsi dialog tenang hilang; opsi analisis menyempit |
+| `ketakutan >= TAKUT_AMBANG_TINGGI` | Efek gangguan visual dan audio menguat; firasat kurang andal |
+| `rasionalitas == 0` atau `ketakutan == maks` | Memicu ending buruk atau memaksa kasus dihentikan |
+
+### 8.4 UI meteran
+
+- Dua bar, **tanpa label nama dan tanpa ikon karakter**, dibedakan **hanya lewat warna** (nilai warna di `design-token.json`).
+- Posisi tetap di layar (rasionalitas selalu di satu sisi, ketakutan di sisi lain) agar tetap terbaca bagi pemain buta warna.
+- Implementasi dengan `bar value FieldValue(rasionalitas, "nilai", range=RASIO_MAKS)`; satu bar tidak perlu teks.
+
+### 8.5 Audio
+
+- Channel kustom untuk dengung listrik:
+
+```renpy
+init python:
+    renpy.music.register_channel("ambient", mixer="sfx", loop=True)
+```
+
+- Volume terpisah: musik, SFX (termasuk ambient).
+- Format audio dipilih yang ringan untuk web (Usulan: Opus atau Ogg).
+
+## 9. Token Desain
+
+- `design-token.json` adalah sumber kebenaran untuk warna, tipografi, jarak, dan ukuran target sentuh.
+- `tools/gen_tokens.py` membaca JSON dan menghasilkan `game/ui/tokens.rpy` (konstanta Ren'Py untuk dipakai di screen dan style).
+- File `tokens.rpy` **tidak diedit manual**; ubah JSON lalu jalankan generator.
+- Generator hanya dijalankan saat development; build web tidak membutuhkannya.
+
+## 10. Pipeline Aset
+
+1. **Sumber mentah** (hasil generatif, varian, file kerja) disimpan di `assets-src/`, **di luar `game/`**, supaya tidak ikut build.
+2. Kurasi dan edit manual (pencahayaan, tipografi antarmuka, pembersihan artefak) dilakukan di luar engine.
+3. Hasil akhir diekspor ke **WebP**, ukuran akhir, ke `game/images/`.
+4. Setiap aset generatif dicatat sumber dan versinya di repositori (kebijakan rinci di `GOVERNANCE.md`).
+5. Cek bobot build secara berkala dan jaga tetap ringan.
+
+## 11. Build, Uji, dan Rilis
+
+### 11.1 Alur build web
+
+1. Di Launcher, pilih **Web (Beta)** (bukan *Build Distributions*).
+2. Jalankan **Build and Open in Browser** untuk uji cepat.
+3. Untuk rilis: **Build Web Application**, lalu unggah `web.zip` ke itch.io dengan tipe proyek HTML.
+4. Jika host menolak `game.zip`, dokumentasi menyarankan mengganti nama menjadi `game.data` dan menyesuaikan `index.html`.
+
+### 11.2 Pengujian
+
+| Jenis | Cara |
+|---|---|
+| Lint | Jalankan Ren'Py lint secara rutin |
+| Debug | Konsol dev (Shift+O) dan menu debug yang aktif hanya saat `config.developer` |
+| Jalur lengkap | Selesaikan kasus 1 menuju masing-masing dari 3 ending |
+| Meteran | Uji ambang dan pemicu ending buruk |
+| Rollback | Pastikan penalti tidak bisa dihindari lewat rollback |
+| Save/load | Simpan dan muat di tengah layar investigasi |
+| Perangkat | Chrome desktop, Firefox, dan setidaknya satu browser HP |
+| Playtest | Halaman itch.io privat atau terbatas password untuk penguji luar |
+
+### 11.3 Debug tools (Usulan)
+
+Menu debug (hanya developer) untuk: loncat ke babak, beri semua bukti, set nilai meteran, picu ending tertentu.
+
+## 12. Risiko Teknis
+
+| Risiko | Mitigasi |
+|---|---|
+| Build web (Beta) bermasalah di browser tertentu atau HP | Uji sejak awal; siapkan fallback build desktop untuk penguji |
+| Glitch gambar karena tanpa preload di latar | Matikan progressive download untuk gambar; kompres aset |
+| Batas jumlah file di itch.io | Gunakan `web.zip` hasil Build Web Application |
+| Hotspot sulit disentuh di HP | Area sentuh besar; uji di layar kecil |
+| Save di browser hilang | Beri tahu pemain di halaman itch.io |
+| Tuning meteran terasa tidak adil | Semua angka di `tuning.rpy`; iterasi lewat playtest |
+| Perubahan struktur `BUKTI`/`HOTSPOT` merusak save lama | Jangan ubah ID yang sudah dirilis; tambah, jangan ganti nama |
+
+## 13. Pertanyaan Teknis Terbuka
+
+1. Versi Ren'Py pasti yang dikunci untuk proyek.
+2. Apakah data kasus tetap di file `.rpy` (Usulan) atau dipindah ke JSON.
+3. Format audio final untuk build web (sumber audio sudah diputuskan di PRD bagian 15: efek/ambient dibuat sendiri, musik bebas lisensi).
+4. Perlu tidaknya build desktop paralel untuk penguji.
+5. Tampilan layar sentuh: apakah memakai varian layar khusus atau satu layout adaptif.
+
+## 14. Dokumen Terkait
+
+- `PRD.md` — kebutuhan produk
+- `AGENTS.md` — panduan untuk agen/asisten AI
+- `GOVERNANCE.md` — tata kelola proyek
+- `MILESTONES.md` — tahapan dan target
+- `design-token.json` — token desain UI
+
+## 15. Riwayat Revisi
+
+| Versi | Tanggal | Catatan |
+|---|---|---|
+| 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
+| 0.2 | 2026-11-29 | Selaraskan dengan `PRD.md` v0.5–0.6: hotel berhenti beroperasi (kru sisa; contoh hotspot `meja_penjaga`), bukti keluhan jadi arsip 2008, koordinator tanpa nama, sumber audio diputuskan |

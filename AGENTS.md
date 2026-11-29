@@ -1,0 +1,1 @@
+ikuti instruki yang ada di @docs/AGENT.md

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "$description": "Design tokens untuk Berkas Mistis (Visual Novel Horor Investigasi - Ren'Py). Mengikuti arsitektur 3 lapis: primitive -> semantic -> component.",
+  "primitive": {
+    "color": {
+      "ink": {
+        "950": { "$value": "#0B0C0E", "$type": "color", "$description": "Gelap pekat ruang listrik / vignette" },
+        "900": { "$value": "#14161A", "$type": "color", "$description": "Latar gelap utama UI" },
+        "800": { "$value": "#1E2128", "$type": "color", "$description": "Permukaan gelap sekunder" },
+        "700": { "$value": "#2C303A", "$type": "color", "$description": "Garis pemisah gelap" },
+        "600": { "$value": "#434856", "$type": "color" },
+        "400": { "$value": "#8B92A3", "$type": "color", "$description": "Teks sekunder di latar gelap" },
+        "200": { "$value": "#D1D5DE", "$type": "color", "$description": "Teks utama di latar gelap" }
+      },
+      "paper": {
+        "50": { "$value": "#F7F3EA", "$type": "color", "$description": "Kertas arsip terang" },
+        "100": { "$value": "#EFE8D8", "$type": "color", "$description": "Kertas berkas kasus" },
+        "200": { "$value": "#DFD5BE", "$type": "color", "$description": "Kertas tua / tepi dokumen" },
+        "300": { "$value": "#C4B79B", "$type": "color", "$description": "Garis lipatan / border kertas" },
+        "900": { "$value": "#1F1B16", "$type": "color", "$description": "Tinta cetak di atas kertas" }
+      },
+      "slate": {
+        "400": { "$value": "#60A5FA", "$type": "color" },
+        "500": { "$value": "#3B82F6", "$type": "color" },
+        "600": { "$value": "#2563EB", "$type": "color" }
+      },
+      "crimson": {
+        "400": { "$value": "#F87171", "$type": "color" },
+        "600": { "$value": "#DC2626", "$type": "color" },
+        "700": { "$value": "#991B1B", "$type": "color" },
+        "900": { "$value": "#450A0A", "$type": "color" }
+      },
+      "amber": {
+        "300": { "$value": "#FCD34D", "$type": "color", "$description": "Catatan tempel / sorotan bukti" },
+        "500": { "$value": "#D97706", "$type": "color" },
+        "700": { "$value": "#92400E", "$type": "color" }
+      },
+      "emerald": {
+        "500": { "$value": "#10B981", "$type": "color" },
+        "700": { "$value": "#047857", "$type": "color" }
+      },
+      "white": { "$value": "#FFFFFF", "$type": "color" },
+      "black": { "$value": "#000000", "$type": "color" }
+    },
+    "spacing": {
+      "0": { "$value": "0px", "$type": "dimension" },
+      "1": { "$value": "4px", "$type": "dimension" },
+      "2": { "$value": "8px", "$type": "dimension" },
+      "3": { "$value": "12px", "$type": "dimension" },
+      "4": { "$value": "16px", "$type": "dimension" },
+      "6": { "$value": "24px", "$type": "dimension" },
+      "8": { "$value": "32px", "$type": "dimension" },
+      "12": { "$value": "48px", "$type": "dimension" },
+      "16": { "$value": "64px", "$type": "dimension" }
+    },
+    "touchTarget": {
+      "min": { "$value": "48px", "$type": "dimension", "$description": "Ukuran sentuh minimum untuk HP/web" },
+      "comfortable": { "$value": "64px", "$type": "dimension" }
+    },
+    "fontFamily": {
+      "sans": { "$value": "Inter, system-ui, sans-serif", "$type": "fontFamily" },
+      "serif": { "$value": "Merriweather, Georgia, serif", "$type": "fontFamily" },
+      "mono": { "$value": "JetBrains Mono, Consolas, monospace", "$type": "fontFamily" }
+    },
+    "fontSize": {
+      "xs": { "$value": "16px", "$type": "dimension", "$description": "Label kecil pada resolusi dasar 1920x1080" },
+      "sm": { "$value": "20px", "$type": "dimension" },
+      "base": { "$value": "24px", "$type": "dimension", "$description": "Teks dialog & berkas standar (1920x1080)" },
+      "lg": { "$value": "28px", "$type": "dimension" },
+      "xl": { "$value": "34px", "$type": "dimension" },
+      "2xl": { "$value": "44px", "$type": "dimension" },
+      "3xl": { "$value": "56px", "$type": "dimension" }
+    },
+    "lineHeight": {
+      "tight": { "$value": "1.25", "$type": "number" },
+      "normal": { "$value": "1.5", "$type": "number" },
+      "relaxed": { "$value": "1.65", "$type": "number" }
+    },
+    "radius": {
+      "none": { "$value": "0px", "$type": "dimension" },
+      "sm": { "$value": "4px", "$type": "dimension" },
+      "md": { "$value": "8px", "$type": "dimension" },
+      "lg": { "$value": "12px", "$type": "dimension" },
+      "full": { "$value": "9999px", "$type": "dimension" }
+    },
+    "duration": {
+      "fast": { "$value": "150ms", "$type": "duration" },
+      "normal": { "$value": "250ms", "$type": "duration" },
+      "slow": { "$value": "450ms", "$type": "duration" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "background": { "$value": "{primitive.color.ink.950}", "$type": "color" },
+      "surface": { "$value": "{primitive.color.ink.900}", "$type": "color" },
+      "surface-elevated": { "$value": "{primitive.color.ink.800}", "$type": "color" },
+      "foreground": { "$value": "{primitive.color.ink.200}", "$type": "color" },
+      "muted-foreground": { "$value": "{primitive.color.ink.400}", "$type": "color" },
+      "border": { "$value": "{primitive.color.ink.700}", "$type": "color" },
+      "paper": { "$value": "{primitive.color.paper.100}", "$type": "color" },
+      "paper-elevated": { "$value": "{primitive.color.paper.50}", "$type": "color" },
+      "paper-foreground": { "$value": "{primitive.color.paper.900}", "$type": "color" },
+      "paper-border": { "$value": "{primitive.color.paper.300}", "$type": "color" },
+      "primary": { "$value": "{primitive.color.amber.500}", "$type": "color" },
+      "primary-hover": { "$value": "{primitive.color.amber.300}", "$type": "color" },
+      "primary-foreground": { "$value": "{primitive.color.ink.950}", "$type": "color" },
+      "stamp": { "$value": "{primitive.color.crimson.600}", "$type": "color" },
+      "stamp-foreground": { "$value": "{primitive.color.white}", "$type": "color" },
+      "meter-rationality": { "$value": "{primitive.color.slate.500}", "$type": "color", "$description": "Warna meteran Zayn (tanpa label nama)" },
+      "meter-rationality-low": { "$value": "{primitive.color.slate.400}", "$type": "color" },
+      "meter-fear": { "$value": "{primitive.color.crimson.600}", "$type": "color", "$description": "Warna meteran Lily (tanpa label nama)" },
+      "meter-fear-high": { "$value": "{primitive.color.crimson.400}", "$type": "color" },
+      "meter-track": { "$value": "{primitive.color.ink.800}", "$type": "color" },
+      "success": { "$value": "{primitive.color.emerald.500}", "$type": "color" },
+      "warning": { "$value": "{primitive.color.amber.500}", "$type": "color" },
+      "danger": { "$value": "{primitive.color.crimson.600}", "$type": "color" }
+    },
+    "spacing": {
+      "component-sm": { "$value": "{primitive.spacing.2}", "$type": "dimension" },
+      "component": { "$value": "{primitive.spacing.4}", "$type": "dimension" },
+      "component-lg": { "$value": "{primitive.spacing.6}", "$type": "dimension" },
+      "section": { "$value": "{primitive.spacing.8}", "$type": "dimension" },
+      "page": { "$value": "{primitive.spacing.12}", "$type": "dimension" }
+    },
+    "typography": {
+      "body": { "$value": "{primitive.fontSize.base}", "$type": "dimension" },
+      "heading": { "$value": "{primitive.fontSize.xl}", "$type": "dimension" },
+      "title": { "$value": "{primitive.fontSize.2xl}", "$type": "dimension" },
+      "caption": { "$value": "{primitive.fontSize.xs}", "$type": "dimension" },
+      "font-ui": { "$value": "{primitive.fontFamily.sans}", "$type": "fontFamily" },
+      "font-dossier": { "$value": "{primitive.fontFamily.serif}", "$type": "fontFamily" },
+      "font-code": { "$value": "{primitive.fontFamily.mono}", "$type": "fontFamily" }
+    }
+  },
+  "component": {
+    "dialog-box": {
+      "bg": { "$value": "{semantic.color.surface}", "$type": "color" },
+      "fg": { "$value": "{semantic.color.foreground}", "$type": "color" },
+      "border": { "$value": "{semantic.color.border}", "$type": "color" },
+      "padding": { "$value": "{semantic.spacing.component-lg}", "$type": "dimension" },
+      "radius": { "$value": "{primitive.radius.md}", "$type": "dimension" },
+      "font-size": { "$value": "{semantic.typography.body}", "$type": "dimension" }
+    },
+    "dossier-card": {
+      "bg": { "$value": "{semantic.color.paper}", "$type": "color" },
+      "fg": { "$value": "{semantic.color.paper-foreground}", "$type": "color" },
+      "border": { "$value": "{semantic.color.paper-border}", "$type": "color" },
+      "stamp-fg": { "$value": "{semantic.color.stamp}", "$type": "color" },
+      "padding": { "$value": "{semantic.spacing.component-lg}", "$type": "dimension" },
+      "radius": { "$value": "{primitive.radius.sm}", "$type": "dimension" }
+    },
+    "sticky-note": {
+      "bg": { "$value": "{primitive.color.amber.300}", "$type": "color" },
+      "fg": { "$value": "{primitive.color.paper.900}", "$type": "color" },
+      "padding": { "$value": "{semantic.spacing.component}", "$type": "dimension" },
+      "radius": { "$value": "{primitive.radius.none}", "$type": "dimension" }
+    },
+    "button": {
+      "bg": { "$value": "{semantic.color.primary}", "$type": "color" },
+      "fg": { "$value": "{semantic.color.primary-foreground}", "$type": "color" },
+      "hover-bg": { "$value": "{semantic.color.primary-hover}", "$type": "color" },
+      "min-height": { "$value": "{primitive.touchTarget.min}", "$type": "dimension" },
+      "padding-x": { "$value": "{semantic.spacing.component-lg}", "$type": "dimension" },
+      "padding-y": { "$value": "{semantic.spacing.component-sm}", "$type": "dimension" },
+      "radius": { "$value": "{primitive.radius.sm}", "$type": "dimension" },
+      "font-size": { "$value": "{primitive.fontSize.sm}", "$type": "dimension" }
+    },
+    "hotspot": {
+      "hover-bg": { "$value": "#FFFFFF22", "$type": "color", "$description": "Sorotan lembut saat kursor/sentuhan di atas objek" },
+      "min-size": { "$value": "{primitive.touchTarget.comfortable}", "$type": "dimension" }
+    },
+    "meter": {
+      "rationality-fill": { "$value": "{semantic.color.meter-rationality}", "$type": "color" },
+      "fear-fill": { "$value": "{semantic.color.meter-fear}", "$type": "color" },
+      "track-bg": { "$value": "{semantic.color.meter-track}", "$type": "color" },
+      "radius": { "$value": "{primitive.radius.full}", "$type": "dimension" }
+    },
+    "content-warning": {
+      "bg": { "$value": "{semantic.color.background}", "$type": "color" },
+      "fg": { "$value": "{semantic.color.foreground}", "$type": "color" },
+      "accent": { "$value": "{semantic.color.danger}", "$type": "color" },
+      "padding": { "$value": "{semantic.spacing.page}", "$type": "dimension" }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: Berkas Mistis",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Evidence Amber", "canonical": "oklch(63% 0.14 72)", "tonalRamp": ["#7c2d12", "#9a3412", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fcd34d", "#fde68a"] },
+      "primary-hover": { "role": "primary", "displayName": "Sticky Note Amber", "canonical": "oklch(80% 0.14 72)", "tonalRamp": ["#7c2d12", "#9a3412", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fcd34d", "#fde68a"] },
+      "primary-foreground": { "role": "neutral", "displayName": "Electric Vault Black", "canonical": "oklch(15% 0 0)", "tonalRamp": ["#020202", "#0a0a0a", "#14161a", "#1e2128", "#2c303a", "#434856", "#8b92a3", "#d1d5de"] },
+      "background": { "role": "neutral", "displayName": "Electric Vault Black", "canonical": "oklch(15% 0 0)", "tonalRamp": ["#020202", "#0a0a0a", "#0b0c0e", "#14161a", "#1e2128", "#2c303a", "#434856", "#8b92a3"] },
+      "surface": { "role": "neutral", "displayName": "Vault Black", "canonical": "oklch(22% 0 0)", "tonalRamp": ["#0b0c0e", "#14161a", "#1e2128", "#2c303a", "#434856", "#60a5fa", "#d1d5de", "#f7f3ea"] },
+      "surface-elevated": { "role": "neutral", "displayName": "Dark Surface", "canonical": "oklch(26% 0 0)", "tonalRamp": ["#14161a", "#1e2128", "#2c303a", "#434856", "#60a5fa", "#8b92a3", "#d1d5de", "#f7f3ea"] },
+      "border": { "role": "neutral", "displayName": "Dark Separator", "canonical": "oklch(28% 0 0)", "tonalRamp": ["#14161a", "#1e2128", "#2c303a", "#434856", "#8b92a3", "#d1d5de", "#efe8d8", "#f7f3ea"] },
+      "foreground": { "role": "neutral", "displayName": "Primary Text on Dark", "canonical": "oklch(75% 0 0)", "tonalRamp": ["#14161a", "#1e2128", "#2c303a", "#434856", "#8b92a3", "#d1d5de", "#efe8d8", "#ffffff"] },
+      "muted-foreground": { "role": "neutral", "displayName": "Secondary Text on Dark", "canonical": "oklch(45% 0 0)", "tonalRamp": ["#1e2128", "#2c303a", "#434856", "#60a5fa", "#8b92a3", "#d1d5de", "#efe8d8", "#ffffff"] },
+      "paper": { "role": "neutral", "displayName": "Case File Parchment", "canonical": "oklch(90% 0.02 82)", "tonalRamp": ["#450a0a", "#7c2d12", "#b45309", "#d97706", "#efe8d8", "#dfd5be", "#c4b79b", "#f7f3ea"] },
+      "paper-elevated": { "role": "neutral", "displayName": "Archive Paper", "canonical": "oklch(94% 0.02 82)", "tonalRamp": ["#efe8d8", "#dfd5be", "#c4b79b", "#f7f3ea", "#ffffff", "#ffffff", "#ffffff", "#ffffff"] },
+      "paper-foreground": { "role": "neutral", "displayName": "Print Ink on Paper", "canonical": "oklch(12% 0 0)", "tonalRamp": ["#020202", "#1f1b16", "#2c303a", "#434856", "#60a5fa", "#8b92a3", "#d1d5de", "#ffffff"] },
+      "paper-border": { "role": "neutral", "displayName": "Paper Crease", "canonical": "oklch(65% 0.02 82)", "tonalRamp": ["#2c303a", "#434856", "#8b92a3", "#c4b79b", "#dfd5be", "#efe8d8", "#f7f3ea", "#ffffff"] },
+      "meter-rationality": { "role": "primary", "displayName": "Rationality Blue", "canonical": "oklch(63% 0.18 240)", "tonalRamp": ["#1e3a8a", "#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#bfdbfe", "#dbeafe", "#eff6ff"] },
+      "meter-rationality-low": { "role": "primary", "displayName": "Rationality Low", "canonical": "oklch(75% 0.18 240)", "tonalRamp": ["#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#bfdbfe", "#dbeafe", "#eff6ff", "#f9fafb"] },
+      "meter-fear": { "role": "primary", "displayName": "Fear Crimson", "canonical": "oklch(45% 0.28 20)", "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#dc2626", "#f87171", "#fca5a5", "#fecaca", "#fee2e2"] },
+      "meter-fear-high": { "role": "primary", "displayName": "Fear High", "canonical": "oklch(60% 0.28 20)", "tonalRamp": ["#7f1d1d", "#991b1b", "#dc2626", "#f87171", "#fca5a5", "#fecaca", "#fee2e2", "#fff1f2"] },
+      "meter-track": { "role": "neutral", "displayName": "Meter Track", "canonical": "oklch(26% 0 0)", "tonalRamp": ["#0b0c0e", "#14161a", "#1e2128", "#2c303a", "#434856", "#60a5fa", "#8b92a3", "#d1d5de"] },
+      "stamp": { "role": "primary", "displayName": "Stamp Crimson", "canonical": "oklch(45% 0.28 20)", "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#dc2626", "#f87171", "#fca5a5", "#fecaca", "#fee2e2"] },
+      "stamp-foreground": { "role": "neutral", "displayName": "White", "canonical": "oklch(100% 0 0)", "tonalRamp": ["#1f1b16", "#2c303a", "#434856", "#8b92a3", "#d1d5de", "#efe8d8", "#f7f3ea", "#ffffff"] },
+      "success": { "role": "neutral", "displayName": "Emerald", "canonical": "oklch(60% 0.15 160)", "tonalRamp": ["#064e3b", "#0f766e", "#10b981", "#34d399", "#6ee7b7", "#a7f3d5", "#d1fae5", "#ecfdf5"] },
+      "warning": { "role": "primary", "displayName": "Evidence Amber", "canonical": "oklch(63% 0.14 72)", "tonalRamp": ["#7c2d12", "#9a3412", "#b45309", "#d97706", "#f59e0b", "#fbbf24", "#fcd34d", "#fde68a"] },
+      "danger": { "role": "primary", "displayName": "Fear Crimson", "canonical": "oklch(45% 0.28 20)", "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#dc2626", "#f87171", "#fca5a5", "#fecaca", "#fee2e2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Case titles, major headings." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles, dossier card headings." },
+      "body": { "displayName": "Body", "purpose": "Dialogue and standard case-file text." },
+      "label": { "displayName": "Label", "purpose": "Captions, small UI labels, meter-adjacent text." },
+      "mono": { "displayName": "Mono", "purpose": "Code, data, measurement readouts." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for state transitions." },
+      { "name": "fast", "value": "150ms", "purpose": "Fast state transitions." },
+      { "name": "normal", "value": "250ms", "purpose": "Normal state transitions." },
+      { "name": "slow", "value": "450ms", "purpose": "Slow fades and reveals." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "base", "value": "1920x1080" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action button. Evidence Amber fill, Electric Vault Black text, gently curved edges, 48px touch minimum height.",
+      "html": "<button class=\"ds-btn-primary\">Lanjutkan</button>",
+      "css": ".ds-btn-primary { background: #d97706; color: #0b0c0e; border: none; border-radius: 4px; padding: 8px 24px; min-height: 48px; font-family: 'Inter', system-ui, sans-serif; font-size: 20px; line-height: 1.5; cursor: pointer; } .ds-btn-primary:hover { background: #fcd34d; } .ds-btn-primary:focus-visible { outline: 2px solid #fcd34d; outline-offset: 2px; } .ds-btn-primary:active { background: #b45309; }"
+    },
+    {
+      "name": "Dialog Box",
+      "kind": "custom",
+      "refersTo": "dialog-box",
+      "description": "Dark vault dialog surface with dark separator border, 8px radius, 24px padding.",
+      "html": "<div class=\"ds-dialog-box\">Isi dialog di sini</div>",
+      "css": ".ds-dialog-box { background: #14161a; color: #d1d5de; border: 1px solid #2c303a; border-radius: 8px; padding: 24px; font-family: 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 1.5; }"
+    },
+    {
+      "name": "Dossier Card",
+      "kind": "card",
+      "refersTo": "dossier-card",
+      "description": "Case-file parchment card with crease border, headline typography, 4px radius.",
+      "html": "<div class=\"ds-dossier-card\"><div class=\"ds-dossier-title\">Berkas Kasus</div><div class=\"ds-dossier-body\">Isi berkas di sini.</div></div>",
+      "css": ".ds-dossier-card { background: #efe8d8; color: #1f1b16; border: 1px solid #c4b79b; border-radius: 4px; padding: 24px; font-family: 'Merriweather', Georgia, serif; font-size: 34px; line-height: 1.25; } .ds-dossier-title { font-size: 44px; margin-bottom: 16px; } .ds-dossier-body { font-family: 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 1.5; color: #1f1b16; }"
+    },
+    {
+      "name": "Sticky Note",
+      "kind": "custom",
+      "refersTo": "sticky-note",
+      "description": "Sharp-cornered amber evidence mark, 16px padding, print ink text.",
+      "html": "<div class=\"ds-sticky-note\">Catatan bukti</div>",
+      "css": ".ds-sticky-note { background: #fcd34d; color: #1f1b16; border-radius: 0px; padding: 16px; font-family: 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 1.5; }"
+    },
+    {
+      "name": "Hotspot",
+      "kind": "custom",
+      "refersTo": "hotspot",
+      "description": "Investigation hotspot, 64px comfortable touch target, soft white hover highlight.",
+      "html": "<div class=\"ds-hotspot\"></div>",
+      "css": ".ds-hotspot { width: 64px; height: 64px; border-radius: 4px; cursor: pointer; } .ds-hotspot:hover { background: #ffffff22; }"
+    },
+    {
+      "name": "Dual Meter",
+      "kind": "custom",
+      "refersTo": "meter",
+      "description": "Signature dual meter: blue rationality / red fear, pill-shaped, no labels or icons. Color-only differentiation.",
+      "html": "<div class=\"ds-meter\"><div class=\"ds-meter-track\"><div class=\"ds-meter-fill ds-meter-rationality\"></div></div><div class=\"ds-meter-track\"><div class=\"ds-meter-fill ds-meter-fear\"></div></div></div>",
+      "css": ".ds-meter { display: flex; flex-direction: column; gap: 12px; } .ds-meter-track { width: 300px; height: 16px; background: #1e2128; border-radius: 9999px; overflow: hidden; } .ds-meter-fill { height: 100%; border-radius: 9999px; } .ds-meter-rationality { background: #3b82f6; width: 60%; } .ds-meter-fear { background: #dc2626; width: 30%; }"
+    },
+    {
+      "name": "Content Warning",
+      "kind": "custom",
+      "refersTo": "content-warning",
+      "description": "Mandatory opening content warning, ink-dark background, danger accent, 48px padding.",
+      "html": "<div class=\"ds-content-warning\"><div class=\"ds-content-title\">Peringatan Konten</div><div class=\"ds-content-body\">Kasus ini menyentuh tema sensitif.</div></div>",
+      "css": ".ds-content-warning { background: #0b0c0e; color: #d1d5de; border: 1px solid #dc2626; padding: 48px; font-family: 'Inter', system-ui, sans-serif; font-size: 24px; line-height: 1.5; } .ds-content-title { font-size: 34px; color: #dc2626; margin-bottom: 16px; } .ds-content-body { font-size: 24px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Case File Dossier",
+    "overview": "Berkas Mistis is an Indonesian horror-investigation visual novel built on Ren'Py, distributed as an HTML5 web build on itch.io. The visual world is a case-file dossier: archival paper, crimson stamps, amber sticky notes, and denah (floor-plan) cues set against an ink-dark electric vault background. The mood is restrained, tactile, and investigative — never theatrical. Depth comes from tonal layering (paper surfaces over ink), not drop shadows. Typography is deliberately hand-worked, not generative, per the product's brand commitments. The two always-visible meters — Zayn's rationality (blue) and Lily's fear (red) — carry no labels or character icons; they are distinguished only by fixed color and position, a constraint that shapes the whole palette.",
+    "keyCharacteristics": [
+      "Ink-dark surfaces with parchment paper layered on top (tonal layering, zero shadows)",
+      "One accent only: Evidence Amber, used sparingly (≤10% of any screen)",
+      "Meters as fixed-position color bars, never labeled, never iconified",
+      "Merriweather serif for dossier/headline voice; Inter sans for body/dialog",
+      "Touch-first: minimum 48px targets, 64px comfortable, landscape 16:9 at 1920×1080"
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Evidence Amber is used on ≤10% of any given screen. Its rarity is the point — every competing accent dilutes the dossier.", "section": "colors" },
+      { "name": "The Meter Is Color-Only Rule", "body": "Meters carry no name labels and no character icons. They are distinguished solely by fixed blue/red color and fixed screen position, per product canon §15.3.", "section": "colors" },
+      { "name": "The Paper-over-Ink Rule", "body": "Paper surfaces always sit on ink backgrounds; ink never sits on paper. This single layering order keeps the dossier world coherent.", "section": "colors" },
+      { "name": "The No-Generative-Type Rule", "body": "Typography is hand-worked, never AI-generated, per product brand commitments. Font choices are fixed; do not substitute.", "section": "typography" }
+    ],
+    "dos": [
+      "Do layer paper surfaces over ink backgrounds only; never invert the order (Paper-over-Ink Rule).",
+      "Do keep Evidence Amber to ≤10% of any screen (One Accent Rule).",
+      "Do differentiate meters solely by fixed blue/red color and fixed position — no labels, no icons (Meter Is Color-Only Rule).",
+      "Do respect the 48px touch minimum and 64px comfortable target on every interactive element.",
+      "Do use Merriweather for dossier/display voice and Inter for body/dialog; never substitute (No-Generative-Type Rule)."
+    ],
+    "donts": [
+      "Don't add drop shadows — depth is tonal layering, not shadow.",
+      "Don't add a second accent color; one accent only (One Accent Rule).",
+      "Don't put name labels or character icons on the meters (Meter Is Color-Only Rule).",
+      "Don't use gradient text, glass/blur decoration, or colored border-left/right above 1px.",
+      "Don't remove or weaken the content warning (canon §7.2)."
+    ]
+  }
+}

@@ -4,7 +4,7 @@
 |---|---|
 | **Proyek** | Berkas Mistis |
 | **Model tata kelola** | Maintainer tunggal (saat ini) |
-| **Status** | Draf 0.2 |
+| **Status** | Draf 0.3 |
 | **Tanggal** | 2026-11-29 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran yang belum diputuskan pemilik proyek. Bagian bertanda **(Belum diputuskan)** adalah keputusan yang sengaja dibiarkan terbuka dan dicatat di bagian 14.
@@ -202,7 +202,7 @@ Saat ini maintainer tunggal. Peran bisa diperluas jika:
 | 3 | Kanal pelaporan (kode etik dan keamanan) | Belum diputuskan |
 | 4 | Dokumen kode etik yang diadopsi | Belum diputuskan (Usulan: yang sudah mapan) |
 | 5 | DCO atau mekanisme asal-usul kontribusi lain | Belum diputuskan (Usulan: DCO) |
-| 6 | Platform hosting repositori | Belum diputuskan |
+| 6 | Platform hosting repositori | **Diputuskan: GitHub** — `github.com/FerrDxD/X-file` |
 | 7 | Kebijakan final aset generatif setelah memeriksa aturan platform rilis | Belum diputuskan |
 | 8 | Apakah kasus dan cerita baru dari kontributor luar diterima | Belum diputuskan (Usulan: hanya setelah diskusi) |
 | 9 | Bahasa dokumentasi untuk kontributor internasional | Belum diputuskan |
@@ -221,3 +221,4 @@ Saat ini maintainer tunggal. Peran bisa diperluas jika:
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal; maintainer tunggal, lisensi belum ditetapkan |
 | 0.2 | 2026-11-29 | Lisensi kode ditetapkan: **GNU GPL v3** (`LICENSE` di akar repositori); lisensi cerita dan aset tetap terbuka (bagian 9) |
+| 0.3 | 2026-11-29 | Platform hosting repositori ditetapkan: **GitHub** (`FerrDxD/X-file`), bagian 14 |

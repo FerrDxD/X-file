@@ -5,7 +5,7 @@
 | **Proyek** | Berkas Mistis |
 | **Jenis dokumen** | Urutan pengerjaan (tanpa tanggal dan tanpa estimasi waktu) |
 | **Merujuk ke** | `PRD.md` v0.6, `ARCHITECT.md` v0.1, `GOVERNANCE.md` v0.1, `AGENTS.md` v0.1 |
-| **Status** | Draf 0.2 |
+| **Status** | Draf 0.3 |
 | **Tanggal** | 2026-11-29 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran yang belum diputuskan pemilik proyek. Urutan di sini ditentukan oleh **dependensi**, bukan oleh perkiraan waktu.
@@ -122,105 +122,136 @@ Fungsi dan data publik yang boleh dipakai milestone lain. **Dibekukan sebelum ko
 
 Tiap milestone punya: tujuan, hasil, **kriteria selesai** (gerbang), dan skenario uji. Status awal semuanya belum dimulai.
 
+Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal `M2.3` = milestone M2, task ketiga). Aturan membaca daftar task:
+
+- Urutan task di dalam milestone mengikuti **dependensi**. Task tanpa ketergantungan antar-task bisa dikerjakan **paralel**.
+- Ketergantungan ke task lain ditulis eksplisit setelah nama task, dalam bentuk `→ butuh M2.3`. Tanpa catatan berarti tidak bergantung pada task sesudahnya.
+- **Gerbang tetap per milestone (R7), bukan per task.** Milestone berikutnya baru dimulai setelah "Selesai bila" milestone sebelumnya terpenuhi.
+- Task yang masih menunggu bagian lain memakai **stub** dengan antarmuka sama, bukan duplikat (R6).
+
 ### D0 — Sinkronisasi dokumen
-- [ ] Perbarui `PRD.md` ke versi berikutnya dengan keputusan dari `ARCHITECT.md`, `AGENTS.md`, `GOVERNANCE.md`, dan dokumen ini.
-- [ ] Perbaiki rujukan nama berkas keempat di `PRD.md` bagian 16 menjadi `GOVERNANCE.md`.
-- [ ] Salin kontrak antarmuka (bagian 5) ke `ARCHITECT.md`.
-- [ ] Pastikan tidak ada pertentangan antar-dokumen (aturan prioritas: PRD → ARCHITECT → AGENTS).
+
+- [ ] **D0.1** Perbarui `PRD.md` ke versi berikutnya dengan keputusan dari `ARCHITECT.md`, `AGENTS.md`, `GOVERNANCE.md`, dan dokumen ini.
+- [ ] **D0.2** Perbaiki rujukan nama berkas keempat di `PRD.md` bagian 16 menjadi `GOVERNANCE.md`.
+- [ ] **D0.3** Salin kontrak antarmuka (bagian 5) ke `ARCHITECT.md`. → butuh D0.1
+- [ ] **D0.4** Pastikan tidak ada pertentangan antar-dokumen (aturan prioritas: PRD → ARCHITECT → AGENTS). → butuh D0.1–D0.3
 - **Selesai bila:** semua dokumen konsisten dan versinya naik.
 
 ### M0 — Fondasi proyek dan pipeline web
-- [ ] Inisialisasi proyek Ren'Py dengan versi yang dikunci.
-- [ ] Buat struktur folder sesuai `ARCHITECT.md` bagian 4 dan `.gitignore`.
-- [ ] `characters.rpy` (Zayn, Lily, sebutan "Koordinator" tanpa nama, dan NPC).
-- [ ] Build web kosong berhasil dan terunggah ke halaman itch.io privat.
+
+- [ ] **M0.1** Inisialisasi proyek Ren'Py dengan versi yang dikunci.
+- [ ] **M0.2** Buat struktur folder sesuai `ARCHITECT.md` bagian 4 dan `.gitignore`.
+- [ ] **M0.3** `characters.rpy` (Zayn, Lily, sebutan "Koordinator" tanpa nama, dan NPC). → butuh M0.1
+- [ ] **M0.4** `script.rpy` sebagai titik masuk: `label start` → `splashscreen` (sementara sebagai stub, R6). → butuh M0.3
+- [ ] **M0.5** Build web kosong berhasil dan terunggah ke halaman itch.io privat. → butuh M0.1–M0.4
 - **Selesai bila:** lint bersih, game kosong berjalan, dan build web berhasil dimainkan di browser desktop **dan** satu browser HP.
 - **Alasan di awal:** risiko terbesar proyek ini adalah build web (Beta); jebakan di sini harus ketahuan sebelum ada konten.
 
 ### M1 — Token desain dan UI dasar
-- [ ] `design-token.json` dan `tools/gen_tokens.py` menghasilkan `ui/tokens.rpy`.
-- [ ] Menu utama, simpan/muat, pengaturan (kecepatan teks, volume terpisah, skip, ukuran teks).
-- [ ] Layar peringatan konten dan `splashscreen`.
-- [ ] Ukuran target sentuh sesuai token.
+
+- [ ] **M1.1** `design-token.json` dan `tools/gen_tokens.py` menghasilkan `ui/tokens.rpy`. → butuh M0.2
+- [ ] **M1.2** Menu utama, simpan/muat, pengaturan (kecepatan teks, volume terpisah, skip, ukuran teks).
+- [ ] **M1.3** Layar peringatan konten dan `splashscreen`. → butuh M1.1
+- [ ] **M1.4** Ukuran target sentuh sesuai token.
+- [ ] **M1.5** Periksa tidak ada warna atau ukuran yang ditulis langsung di luar token. → butuh M1.2–M1.4
 - **Selesai bila:** UI dasar bisa dipakai dengan mouse dan sentuhan; peringatan konten tampil sebelum menu utama; tidak ada warna atau ukuran yang ditulis langsung di luar token.
 
 ### M2 — Mesin state
-- [ ] `tuning.rpy`, `state.rpy`, kelas `Meter`.
-- [ ] Logika meteran: `on_aksi_investigasi()`, `terapkan_penalti()`, `cek_ambang()`, `status_rasio`, `status_takut`, serta kebijakan blokir rollback untuk penalti.
-- [ ] Registry bukti, `temukan_bukti()`, `punya_bukti()`.
-- [ ] `bukti_cukup()` dan gerbang progres.
-- [ ] Registry ending dan `catat_ending()` dengan `persistent`.
+
+- [ ] **M2.1** `tuning.rpy`, `state.rpy`, kelas `Meter`.
+- [ ] **M2.2** Logika meteran: `on_aksi_investigasi()`, `terapkan_penalti()`, `cek_ambang()`, `status_rasio`, `status_takut`, serta kebijakan blokir rollback untuk penalti. → butuh M2.1
+- [ ] **M2.3** Registry bukti, `temukan_bukti()`, `punya_bukti()`. → butuh M2.1
+- [ ] **M2.4** `bukti_cukup()` dan gerbang progres. → butuh M2.3
+- [ ] **M2.5** Registry ending dan `catat_ending()` dengan `persistent`. → butuh M2.1
+- [ ] **M2.6** (Usulan) Menu debug (hanya developer): loncat ke babak, beri semua bukti, set nilai meteran, picu ending tertentu.
 - **Selesai bila:** semua fungsi lulus skenario uji lewat menu debug: nilai meteran berubah benar, ambang terdeteksi sekali, penalti tidak bisa dibatalkan lewat rollback, bukti tersimpan dan ikut save/load.
 - **Tanpa UI.** Semua diuji lewat label debug.
 
 ### M3 — Investigasi dan berkas kasus
-- [ ] `core/investigation.rpy` dan `screen survei` (hotspot, area sentuh, kondisi tampil).
-- [ ] Loop survei lokasi memanggil `on_aksi_investigasi()` (bukan menghitung ketakutan sendiri).
-- [ ] `screen berkas` (daftar bukti dan kesaksian).
+
+- [ ] **M3.1** `core/investigation.rpy` dan `screen survei` (hotspot, area sentuh, kondisi tampil). → butuh M1.1, M2.1–M2.3
+- [ ] **M3.2** Loop survei lokasi memanggil `on_aksi_investigasi()` (bukan menghitung ketakutan sendiri). → butuh M2.2, M3.1
+- [ ] **M3.3** `screen berkas` (daftar bukti dan kesaksian). → butuh M2.3, M3.1
+- [ ] **M3.4** Uji satu lokasi (dengan aset sementara): jelajahi, temukan bukti, baca di berkas, gerbang membuka area baru. → butuh M3.1–M3.3
 - **Selesai bila:** satu lokasi uji (dengan aset sementara) bisa dijelajahi, bukti bisa ditemukan dan dibaca di berkas, gerbang membuka area baru, semua jalan di HP bisa disentuh.
 
 ### M4 — Meteran UI dan Tanya Lily
-- [ ] `screen meters` dua bar, **tanpa label nama dan ikon**, dibedakan warna dari token, posisi tetap.
-- [ ] `core/firasat.rpy` dan `tanya_lily(lokasi)`: petunjuk samar berurutan; menambah ketakutan lewat API M2.
-- [ ] Perilaku firasat saat `status_takut` tinggi (hanya membaca status).
+
+- [ ] **M4.1** `screen meters` dua bar, **tanpa label nama dan ikon**, dibedakan warna dari token, posisi tetap. → butuh M1.1, M2.1
+- [ ] **M4.2** `core/firasat.rpy` dan `tanya_lily(lokasi)`: petunjuk samar berurutan; menambah ketakutan lewat API M2. → butuh M2.2, M3.1
+- [ ] **M4.3** Perilaku firasat saat `status_takut` tinggi (hanya membaca status). → butuh M4.2
 - **Selesai bila:** bar bergerak sesuai nilai M2; kedua bar bisa dibedakan tanpa label; Tanya Lily tidak membocorkan jawaban dan perilakunya berubah saat ketakutan tinggi.
 
 ### M5 — Efek atmosferik
-- [ ] `core/fx.rpy`: lampu berkedip, getar layar, noise, dengung (channel `ambient`).
-- [ ] Efek reaktif terhadap `status_rasio` dan `status_takut` (hanya membaca status).
+
+- [ ] **M5.1** `core/fx.rpy`: lampu berkedip, getar layar, noise, dengung (channel `ambient`).
+- [ ] **M5.2** Efek reaktif terhadap `status_rasio` dan `status_takut` (hanya membaca status). → butuh M2.2, M5.1
+- [ ] **M5.3** Pastikan efek berjalan mulus di build web dan HP. → butuh M5.1, M5.2
 - **Selesai bila:** efek berjalan mulus di build web dan HP, dan tidak ada efek yang menghitung ambang sendiri.
 
 ### M6 — Telepon/pesan koordinator
-- [ ] `core/comms.rpy`, `screen pesan`, `pesan()` dan `telepon()`.
-- [ ] Koordinator tanpa sprite, hanya teks dengan sebutan "Koordinator" (tanpa nama).
+
+- [ ] **M6.1** `core/comms.rpy`, `screen pesan`, `pesan()` dan `telepon()`. → butuh M1.1, M2.1
+- [ ] **M6.2** Koordinator tanpa sprite, hanya teks dengan sebutan "Koordinator" (tanpa nama). → butuh M6.1
+- [ ] **M6.3** Uji: pesan dan panggilan tampil, tersimpan di `riwayat_pesan`, ikut save/load, nyaman di layar kecil. → butuh M6.2
 - **Selesai bila:** pesan dan panggilan bisa ditampilkan, tersimpan di `riwayat_pesan`, ikut save/load, dan nyaman di layar kecil.
 
 ### M7 — Analisis bukti
-- [ ] `core/deduction.rpy`, `screen analisis`, dan evaluasi terhadap `ANALISIS`.
-- [ ] Hasil benar, sebagian benar, dan salah; salah memanggil `terapkan_penalti()`.
-- [ ] Opsi analisis menyempit saat `status_rasio` rendah (hanya membaca status).
+
+- [ ] **M7.1** `core/deduction.rpy`, `screen analisis`, dan evaluasi terhadap `ANALISIS`. → butuh M2.1, M2.3, M3.3
+- [ ] **M7.2** Hasil benar, sebagian benar, dan salah; salah memanggil `terapkan_penalti()`. → butuh M2.2, M7.1
+- [ ] **M7.3** Opsi analisis menyempit saat `status_rasio` rendah (hanya membaca status). → butuh M7.1, M2.2
+- [ ] **M7.4** Uji: ketiga hasil terpicu dengan benar dan penalti tercatat tepat sekali per kesalahan. → butuh M7.1–M7.3
 - **Selesai bila:** ketiga hasil terpicu dengan benar dan penalti tercatat tepat sekali per kesalahan.
 
 ### M8 — Penyelesaian, ending, laporan kasus
-- [ ] `selesaikan_kasus(pilihan)` dan alur tiga ending.
-- [ ] Layar laporan kasus.
-- [ ] Pemicu ending buruk dari meteran ekstrem (membaca status).
+
+- [ ] **M8.1** `selesaikan_kasus(pilihan)` dan alur tiga ending. → butuh M2.5, M6.1, M7.1
+- [ ] **M8.2** Layar laporan kasus. → butuh M8.1
+- [ ] **M8.3** Pemicu ending buruk dari meteran ekstrem (membaca status). → butuh M2.2, M8.1
+- [ ] **M8.4** Uji: ketiga ending bisa dicapai lewat data uji, tercatat ke `persistent`, ditutup dengan laporan serta pesan koordinator. → butuh M8.1–M8.3
 - **Selesai bila:** ketiga ending bisa dicapai lewat data uji, tercatat ke `persistent`, dan ditutup dengan laporan serta pesan koordinator.
 
 ### M9 — Konten kasus 1
+
 Urutan sub-langkah (satu per satu, tiap sub-langkah memakai hanya API inti):
 
-- [ ] `data.rpy` (bukti, hotspot, firasat, analisis kasus 1)
-- [ ] `b0_penugasan` (pesan/telepon koordinator)
-- [ ] `b1_briefing` (Suhendra)
-- [ ] `b2_lobi` (lobi dan lantai atas; wawancara)
-- [ ] `b3_riset`
-- [ ] `b4_basement`
-- [ ] `b5_analisis`
-- [ ] `b6_penyelesaian`
-- [ ] `b7_penutup` (laporan kasus dan pencairan bayaran)
+- [ ] **M9.1** `data.rpy` (bukti, hotspot, firasat, analisis kasus 1) → butuh M2.3, M2.4, M2.5, M4.2, M7.1
+- [ ] **M9.2** `b0_penugasan` (pesan/telepon koordinator) → butuh M6.1
+- [ ] **M9.3** `b1_briefing` (Suhendra) → butuh M9.1
+- [ ] **M9.4** `b2_lobi` (lobi dan lantai atas; wawancara) → butuh M3.1, M3.3, M9.1
+- [ ] **M9.5** `b3_riset` → butuh M3.1, M3.3, M9.1
+- [ ] **M9.6** `b4_basement` → butuh M3.1, M3.2, M9.1
+- [ ] **M9.7** `b5_analisis` → butuh M7.1, M9.1
+- [ ] **M9.8** `b6_penyelesaian` → butuh M8.1, M9.1
+- [ ] **M9.9** `b7_penutup` (laporan kasus dan pencairan bayaran) → butuh M6.1, M8.1, M8.2
 - **Selesai bila:** kasus bisa dimainkan dari penugasan sampai penutup menuju masing-masing dari 3 ending, tanpa satu pun fungsi atau layar baru di `cases/`, dengan aset sementara.
 - **Jika muncul kebutuhan mekanik baru:** hentikan, ajukan permintaan perubahan ke milestone pemilik (R5).
 
 ### M10 — Aset dan audio final
-- [ ] Ganti aset sementara dengan aset final (WebP, ukuran akhir) dari proses kurasi dan suntingan manual.
-- [ ] Catat sumber semua aset (lihat `GOVERNANCE.md` bagian 8).
-- [ ] Audio final dan penataan channel.
-- [ ] Atur `progressive_download.txt` (Usulan: matikan progressive download untuk gambar).
+
+- [ ] **M10.1** Ganti aset sementara dengan aset final (WebP, ukuran akhir) dari proses kurasi dan suntingan manual.
+- [ ] **M10.2** Catat sumber semua aset (lihat `GOVERNANCE.md` bagian 8). → butuh M10.1
+- [ ] **M10.3** Audio final dan penataan channel.
+- [ ] **M10.4** Atur `progressive_download.txt` (Usulan: matikan progressive download untuk gambar).
+- [ ] **M10.5** Periksa: tidak ada aset sementara tersisa; semua aset tercatat sumbernya; bobot build tetap ringan dan di bawah batas file platform. → butuh M10.1–M10.4
 - **Selesai bila:** tidak ada aset sementara tersisa; semua aset tercatat sumbernya; bobot build tetap ringan dan di bawah batas file platform.
 
 ### M11 — Penyeimbangan dan QA web
-- [ ] Tuning angka di `tuning.rpy` lewat playtest, **tanpa mengubah logika**.
-- [ ] Uji jalur lengkap ke 3 ending, simpan/muat di tengah layar investigasi, rollback terhadap penalti.
-- [ ] Uji di Chrome desktop, Firefox, dan setidaknya satu browser HP.
-- [ ] Playtest tertutup lewat halaman itch.io privat atau terbatas.
+
+- [ ] **M11.1** Tuning angka di `tuning.rpy` lewat playtest, **tanpa mengubah logika**.
+- [ ] **M11.2** Uji jalur lengkap ke 3 ending, simpan/muat di tengah layar investigasi, rollback terhadap penalti.
+- [ ] **M11.3** Uji di Chrome desktop, Firefox, dan setidaknya satu browser HP.
+- [ ] **M11.4** Playtest tertutup lewat halaman itch.io privat atau terbatas.
+- [ ] **M11.5** Tutup masalah blocker yang ditemukan. → butuh M11.1–M11.4
 - **Selesai bila:** tidak ada kegagalan jalur utama, meteran terasa adil menurut penguji, dan masalah blocker sudah ditutup.
 
 ### M12 — Rilis MVP
-- [ ] Gerbang publikasi (bagian 7) lulus.
-- [ ] Build web final, unggah ke itch.io dengan pelabelan konten dan pengungkapan aset generatif.
-- [ ] Changelog dan versi.
-- [ ] Perbarui dokumen untuk mencerminkan keadaan rilis.
+
+- [ ] **M12.1** Gerbang publikasi (bagian 7) lulus.
+- [ ] **M12.2** Build web final, unggah ke itch.io dengan pelabelan konten dan pengungkapan aset generatif. → butuh M12.1
+- [ ] **M12.3** Changelog dan versi. → butuh M12.2
+- [ ] **M12.4** Perbarui dokumen untuk mencerminkan keadaan rilis. → butuh M12.3
 - **Selesai bila:** MVP bisa dimainkan publik di browser PC dan HP.
 
 ---
@@ -274,3 +305,4 @@ Sebelum memulai pekerjaan baru, tanyakan:
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal: urutan pengerjaan berbasis dependensi, tanpa tanggal |
 | 0.2 | 2026-11-29 | Selaraskan dengan keputusan `PRD.md` v0.6: rujukan versi, koordinator tanpa nama, daftar keputusan terbuka diganti (sisa: pilihan font) |
+| 0.3 | 2026-11-29 | Bagian 6: setiap milestone dipecah menjadi task kecil bernomor `M<n>.<urutan>` (total 4+5+5+6+4+3+3+3+4+9+5+5+4 task), dengan ketergantungan antar-task eksplisit; gerbang tetap per milestone (R7) |

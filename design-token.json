@@ -69,7 +69,8 @@
       "lg": { "$value": "28px", "$type": "dimension" },
       "xl": { "$value": "34px", "$type": "dimension" },
       "2xl": { "$value": "44px", "$type": "dimension" },
-      "3xl": { "$value": "56px", "$type": "dimension" }
+      "3xl": { "$value": "56px", "$type": "dimension" },
+      "4xl": { "$value": "96px", "$type": "dimension", "$description": "Judul game di menu utama; mengikuti text-8xl pada rancangan main-menu.html (1920x1080)" }
     },
     "lineHeight": {
       "tight": { "$value": "1.25", "$type": "number" },

@@ -38,6 +38,7 @@ init -100 python:
     TOKEN_PRIMITIVE_FONTFAMILY_SERIF = "Merriweather, Georgia, serif"
     TOKEN_PRIMITIVE_FONTSIZE__2XL = "44px"
     TOKEN_PRIMITIVE_FONTSIZE__3XL = "56px"
+    TOKEN_PRIMITIVE_FONTSIZE__4XL = "96px"
     TOKEN_PRIMITIVE_FONTSIZE_BASE = "24px"
     TOKEN_PRIMITIVE_FONTSIZE_LG = "28px"
     TOKEN_PRIMITIVE_FONTSIZE_SM = "20px"
@@ -171,6 +172,7 @@ init -100 python:
         "primitive_fontFamily_serif": TOKEN_PRIMITIVE_FONTFAMILY_SERIF,
         "primitive_fontSize_2xl": TOKEN_PRIMITIVE_FONTSIZE__2XL,
         "primitive_fontSize_3xl": TOKEN_PRIMITIVE_FONTSIZE__3XL,
+        "primitive_fontSize_4xl": TOKEN_PRIMITIVE_FONTSIZE__4XL,
         "primitive_fontSize_base": TOKEN_PRIMITIVE_FONTSIZE_BASE,
         "primitive_fontSize_lg": TOKEN_PRIMITIVE_FONTSIZE_LG,
         "primitive_fontSize_sm": TOKEN_PRIMITIVE_FONTSIZE_SM,

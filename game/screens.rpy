@@ -504,7 +504,7 @@ screen main_menu():
                     text "INVESTIGASI HAL MISTIS (IHM)":
                         style "menu_utama_label"
 
-                    text "BERKAS MISTIS":
+                    text "BERKAS\nMISTIS":
                         style "menu_utama_judul"
 
                 ## Kanan bawah: daftar menu lurus kanan. Rancangan HTML memberi kolom kanan
@@ -616,11 +616,24 @@ style menu_utama_label is gui_text:
 ## Warna bayangan diambil dari token hitam; ukuran offset (2px) TIDAK punya
 ## padanan token hari ini - dicatat di sini, bukan dirahasiakan sebagai nilai
 ## karangan (lihat catatan M1.5 di bawah).
+## Judul: Merriweather, warna kertas terang, drop shadow seperti rancangan
+## HTML (text-shadow 2px 2px 8px hitam). Ren'Py memakai `outlines` untuk shadow:
+## tuple (0, warna, xoffset, yoffset) = tanpa garis tepi, hanya bayangan.
+## Warna bayangan diambil dari token hitam; ukuran offset (2px) TIDAK punya
+## padanan token hari ini - dicatat di sini, bukan dirahasiakan sebagai nilai
+## karangan (lihat catatan M1.5 di bawah).
+##
+## Ukuran memakai token 4xl (96px) yang ditambahkan ke design-token.json agar
+## sesuai text-8xl pada main-menu.html; sebelumnya token terbesar hanya 3xl
+## (56px) sehingga judul tampil sekitar sepertiga dari rancangan. Dua baris
+## (BERKAS / MISTIS) mengikuti pembungkusan pada rancangan. Tidak ada token
+## lineHeight 1.0 (leading-none), jadi angka itu ditandai, bukan disembunyikan.
 style menu_utama_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
-    size int(TOKEN_PRIMITIVE_FONTSIZE__3XL[:-2])
+    size int(TOKEN_PRIMITIVE_FONTSIZE__4XL[:-2])
     color TOKEN_PRIMITIVE_COLOR_PAPER__50
     yalign 1.0
+    line_leading 1.0
     outlines [ (0, TOKEN_PRIMITIVE_COLOR_BLACK, 2, 2) ]
 
 ## Tombol teks murni: latar transparan, warna teks berubah saat kena kursor

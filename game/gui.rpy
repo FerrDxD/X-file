@@ -99,6 +99,34 @@ define gui.notify_text_size = int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
 define gui.title_text_size = int(TOKEN_PRIMITIVE_FONTSIZE__3XL[:-2])
 
 
+## Pemetaan font ##############################################################
+##
+## Token menyimpan font sebagai TUMPUKAN GAYA CSS (untuk dokumen desain),
+## sedangkan properti `font` Ren'Py menerima NAMA BERKAS. Tanpa peta ini, gaya
+## yang membaca token font mengirim string "Merriweather, Georgia, serif" ke
+## Ren'Py dan game gagal saat render teks: "Could not find font '…, serif'".
+##
+## `config.font_name_map` adalah tempat resmi Ren'Py untuk menerjemahkan nama
+## font menjadi berkas (dipakai renpy/text/text.py saat membuat segmen teks).
+## Dengan peta ini gaya boleh terus membaca token (aturan M1.5) dan tidak ada
+## string CSS yang bocor ke Ren'Py.
+##
+## Pilihan keluarga mengikuti keputusan pemilik proyek di bagian Font berkas
+## ini: Inter untuk teks/UI, Merriweather untuk suara berkas (nama karakter).
+## Lisensi dan catatan sumber berkas: assets-src/ASET-SUMBER.md (SIL OFL 1.1).
+define gui.code_font = "font/JetBrainsMono-VariableFont_wght.ttf"
+
+init python:
+    config.font_name_map.update({
+        TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI: gui.interface_text_font,
+        TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER: gui.name_text_font,
+        TOKEN_SEMANTIC_TYPOGRAPHY_FONT_CODE: gui.code_font,
+        TOKEN_PRIMITIVE_FONTFAMILY_SANS: gui.interface_text_font,
+        TOKEN_PRIMITIVE_FONTFAMILY_SERIF: gui.name_text_font,
+        TOKEN_PRIMITIVE_FONTFAMILY_MONO: gui.code_font,
+    })
+
+
 ## Menu utama dan Menu permainan. ##############################################
 
 ## Latar menu utama dan menu permainan. Berkas gui/*.png bawaan Ren'Py tidak

@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Proyek** | Berkas Mistis (visual novel horor investigasi supranatural) |
-| **Engine** | Ren'Py 8.x (kunci versi pasti saat setup; pilih rilis stabil terbaru yang mendukung build **Web (Beta)**) |
+| **Engine** | Ren'Py **8.5.3** (dikunci, M0.1; rilis stabil terbaru yang mendukung build **Web (Beta)** saat penguncian) |
 | **Target MVP** | Web browser (HTML5) di itch.io, PC dan HP |
 | **Merujuk ke** | `PRD.md` v0.7 |
-| **Status** | Draf 0.4 |
+| **Status** | Draf 0.5 |
 | **Tanggal** | 2026-11-30 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran teknis yang belum dikunci. Angka-angka penyeimbang (nilai meteran, ambang) adalah titik awal untuk di-tuning lewat playtest.
@@ -32,6 +32,7 @@ Dokumen ini menerjemahkan PRD menjadi rancangan teknis: struktur proyek, modul i
 | A6 | UI memakai token dari `design-token.json` lewat skrip generator saat development | Satu sumber kebenaran untuk warna dan tipografi |
 | A7 | **Web-first**: semua keputusan aset dan performa mengikuti batasan build web | Platform MVP adalah browser (PC dan HP) |
 | A8 | Penalti meteran tidak bisa dibatalkan lewat rollback | Menjaga makna "keputusan salah" (lihat bagian 8.1) |
+| A9 | **Versi Ren'Py dikunci di 8.5.3** | Proyek sudah dijalankan dan di-lint dengan SDK 8.5.3 (lihat `log.txt`); mengganti versi adalah keputusan pemilik proyek, bukan sesuatu yang asisten AI lakukan sendiri karena ada rilis baru |
 
 ## 3. Batasan Platform Web
 
@@ -489,7 +490,7 @@ Menu debug (hanya developer) untuk: loncat ke babak, beri semua bukti, set nilai
 
 ## 13. Pertanyaan Teknis Terbuka
 
-1. Versi Ren'Py pasti yang dikunci untuk proyek. *(Catatan D0.4: `log.txt` mencatat proyek sudah pernah dijalankan dengan Ren'Py 8.5.3, tetapi itu belum menjadi keputusan penguncian — `AGENTS.md` bagian 4 tidak boleh menyebut versi sebagai "sudah dikunci" sebelum keputusan ini diambil.)*
+1. ~~Versi Ren'Py pasti yang dikunci untuk proyek.~~ → **Selesai (M0.1, 2026-11-30): dikunci di 8.5.3**, dicatat sebagai keputusan A9. Proyek sudah di-lint dengan SDK 8.5.3 (`log.txt` mencatat build 8.5.3.26051504).
 2. Apakah data kasus tetap di file `.rpy` (Usulan) atau dipindah ke JSON.
 3. Format audio final untuk build web (sumber audio sudah diputuskan di PRD bagian 15: efek/ambient dibuat sendiri, musik bebas lisensi).
 4. Perlu tidaknya build desktop paralel untuk penguji.
@@ -515,4 +516,5 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
 | 0.2 | 2026-11-29 | Selaraskan dengan `PRD.md` v0.5–0.6: hotel berhenti beroperasi (kru sisa; contoh hotspot `meja_penjaga`), bukti keluhan jadi arsip 2008, koordinator tanpa nama, sumber audio diputuskan |
 | 0.3 | 2026-11-30 | D0.3: kontrak antarmuka inti dari `MILESTONES.md` bagian 5 disalin ke §7.10, dengan kolom Pemilik diubah dari nomor milestone menjadi nama modul; aturan beku (R4), pemakaian konten (R3), dan larangan menghitung ulang (R2) dicatat bersama tabel. Tidak ada nomor bagian lain yang bergeser |
+| 0.5 | 2026-11-30 | M0.1: versi Ren'Py dikunci di **8.5.3** — header Engine, keputusan baru A9, dan §13 butir 1 ditutup sebagai "Selesai"; proyek diverifikasi dengan `renpy.exe lint` pada SDK 8.5.3 (keluaran ke `log.txt`; satu-satunya keluhan `bg blck` berasal dari scaffold starter dan milik M0.4) |
 | 0.4 | 2026-11-30 | D0.4: contoh §7.4, §7.5, dan §7.7 diperbaiki agar memakai kontrak §7.10 (`on_aksi_investigasi()`, `terapkan_penalti()`), bukan mengubah meteran langsung dari skrip kasus; penanda (Usulan) pada aturan ambang §6.3/§8.3, kebijakan rollback §8.1, dan firasat §7.5 diselaraskan dengan keputusan `PRD.md` §15.2 dan A8; §14 dan pohon struktur §4 dilengkapi `DESIGN.md`, `PRODUCT.md`, `LICENSE`, dan `game/font/`; §13 butir 1 dicatat versi terpasang 8.5.3 tanpa menjadikannya keputusan |

@@ -4,7 +4,7 @@
 |---|---|
 | **Proyek** | Berkas Mistis |
 | **Jenis dokumen** | Urutan pengerjaan (tanpa tanggal dan tanpa estimasi waktu) |
-| **Merujuk ke** | `PRD.md` v0.7, `ARCHITECT.md` v0.4, `GOVERNANCE.md` v0.4, `AGENTS.md` v0.3 |
+| **Merujuk ke** | `PRD.md` v0.7, `ARCHITECT.md` v0.5, `GOVERNANCE.md` v0.4, `AGENTS.md` v0.4 |
 | **Status** | Draf 0.4 |
 | **Tanggal** | 2026-11-30 |
 
@@ -139,7 +139,7 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M0 — Fondasi proyek dan pipeline web
 
-- [ ] **M0.1** Inisialisasi proyek Ren'Py dengan versi yang dikunci.
+- [x] **M0.1** Inisialisasi proyek Ren'Py dengan versi yang dikunci. → selesai 2026-11-30: versi dikunci di **8.5.3** (keputusan A9, `ARCHITECT.md`); proyek diverifikasi dengan `renpy.exe lint` pada SDK 8.5.3 — keluar 0, satu-satunya keluhan `bg blck` berasal dari scaffold starter dan menjadi pekerjaan M0.4.
 - [x] **M0.2** Buat struktur folder sesuai `ARCHITECT.md` bagian 4 dan `.gitignore`. → selesai 2026-11-30: `game/core/`, `game/cases/case01/`, `game/images/{bg,sprite,ui}/`, `game/audio/{music,sfx,ambient}/` dibuat sebagai direktori ber-`.gitkeep` (tanpa berkas `.rpy` kosong, sesuai R6); `.gitignore` mendapat `__pycache__/`, `*.pyc`, dan artefak build web. `game/font/` belum di-commit karena catatan lisensinya belum ada.
 - [ ] **M0.3** `characters.rpy` (Zayn, Lily, sebutan "Koordinator" tanpa nama, dan NPC). → butuh M0.1
 - [ ] **M0.4** `script.rpy` sebagai titik masuk: `label start` → `splashscreen` (sementara sebagai stub, R6). → butuh M0.3

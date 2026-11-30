@@ -7,7 +7,7 @@ Panduan untuk **agen AI apa pun** (asisten kode, agen otomatis, alat bantu penul
 | | |
 |---|---|
 | **Proyek** | Berkas Mistis |
-| **Status** | Draf 0.3 |
+| **Status** | Draf 0.4 |
 | **Tanggal** | 2026-11-30 |
 
 ---
@@ -44,12 +44,12 @@ Berkas `design-token.json`, `PRODUCT.md`, dan `LICENSE` berada di **akar reposit
 
 ## 4. Setup dan Perintah
 
-**Prasyarat:** Ren'Py SDK — versi penguncian **belum ditetapkan** (status di `ARCHITECT.md` bagian 13 butir 1; `log.txt` mencatat 8.5.3 sebagai versi yang pernah dipakai, bukan keputusan penguncian), Python hanya yang dibundel Ren'Py untuk build game, dan Python 3 biasa untuk skrip di `tools/`.
+**Prasyarat:** Ren'Py SDK **8.5.3** — versi **dikunci** (keputusan A9, `ARCHITECT.md` bagian 13 butir 1; SDK 8.5.3 milik pemilik proyek, di luar repositori). Python hanya yang dibundel Ren'Py untuk build game, dan Python 3 biasa untuk skrip di `tools/`.
 
 | Tujuan | Perintah / Cara |
 |---|---|
 | Jalankan game (dev) | Buka proyek di Ren'Py Launcher, atau `renpy.sh <folder-proyek>` (sesuaikan nama skrip peluncur dengan OS) |
-| Lint | `renpy.sh <folder-proyek> lint` |
+| Lint | `renpy.sh <folder-proyek> lint` (di Windows: `renpy.exe <folder-proyek> lint` — terverifikasi pada SDK 8.5.3, keluaran lint ditulis ke `log.txt`) |
 | Hasilkan token UI | `python tools/gen_tokens.py` (membaca `design-token.json`, menulis `game/ui/tokens.rpy`) |
 | Build web | Di Launcher: **Web (Beta) → Build Web Application**, lalu unggah `web.zip` |
 
@@ -196,3 +196,4 @@ Lisensi **kode** proyek sudah ditetapkan: **GNU General Public License v3** — 
 | 0.1 | 2026-11-29 | Draf awal, universal untuk agen AI dan kontributor manusia |
 | 0.2 | 2026-11-29 | Bagian 13 lisensi diselaraskan dengan `LICENSE` (GPL-3.0 untuk kode; cerita dan aset masih terbuka) |
 | 0.3 | 2026-11-30 | D0.4: urutan baca bagian 2 dilengkapi `DESIGN.md` dan dinyatakan bahwa `design-token.json`, `PRODUCT.md`, dan `LICENSE` berada di akar repositori (rujukan dari `docs/` tanpa `../` sebelumnya tidak resolvable); prasyarat bagian 4 diperbaiki — versi Ren'Py **belum** dikunci, 8.5.3 hanya versi yang tercatat pernah dipakai |
+| 0.4 | 2026-11-30 | M0.1: prasyarat bagian 4 kini menyebut Ren'Py **8.5.3 yang sudah dikunci** (keputusan A9 di `ARCHITECT.md`); tabel perintah bagian 4 mencatat bentuk Windows `renpy.exe <folder-proyek> lint` yang sudah terverifikasi di SDK 8.5.3 |

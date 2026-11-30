@@ -514,7 +514,7 @@ screen main_menu():
                     style "menu_utama_kolom_kanan"
                     xalign 1.0
                     yalign 1.0
-                    spacing int(TOKEN_PRIMITIVE_SPACING__4[:-2])
+                    spacing int(TOKEN_PRIMITIVE_SPACING__6[:-2])
                     style_prefix "menu_utama"
 
                     ## Penanda item aktif: batang amber kecil di kiri teks,
@@ -531,10 +531,9 @@ screen main_menu():
                         xalign 1.0
 
                         frame:
-                            xsize 4
-                            ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-                            background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
-                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY_HOVER)
+                            style "menu_utama_penanda"
+                            background None
+                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
 
                         text _("MULAI BARU"):
                             style "menu_utama_button_aktif_text"
@@ -547,8 +546,7 @@ screen main_menu():
                         xalign 1.0
 
                         frame:
-                            xsize 4
-                            ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+                            style "menu_utama_penanda"
                             background None
                             hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
 
@@ -563,8 +561,7 @@ screen main_menu():
                         xalign 1.0
 
                         frame:
-                            xsize 4
-                            ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+                            style "menu_utama_penanda"
                             background None
                             hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
 
@@ -599,6 +596,19 @@ style menu_utama_kolom_kiri is vbox:
 style menu_utama_kolom_kanan is vbox:
     bottom_margin int(TOKEN_PRIMITIVE_SPACING__6[:-2])
     right_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
+
+## Penanda item: batang amber 4px. Properti posisi mendukung awalan keadaan
+## (hover_xoffset), jadi batang bergeser 4px ke kiri saat kursor menyentuh item -
+## sesuai group-hover:-translate-x-1 pada main-menu.html. Sebelumnya penanda
+## hanya diam menempel di item pertama; kini penanda mengikuti kursor DAN fokus
+## papan tik/pad (keadaan hover dipakai keduanya oleh Ren'Py).
+##
+## Lebar batang tidak punya padanan token hari ini - ditandai, bukan disembunyikan.
+style menu_utama_penanda is frame:
+    xsize 4
+    ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    xoffset 0
+    hover_xoffset -4
 
 style menu_utama_label is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
@@ -640,13 +650,18 @@ style menu_utama_judul is gui_text:
 ## (abu-abu redup menjadi amber). Padding-y 12px, bukan component.button.padding-y
 ## (8px), karena target sentuh minimum proyek 48px (PRD bagian 9). Ketegangan
 ## token ini dicatat untuk diputuskan di design-token.json (M1.4).
+## Ukuran menu 24px (BODY) dan jarak antar item 24px (SPACING__6). Rancangan HTML
+## memakai 20px + 16px, tetapi pemilik proyek menilai tombol navigasi terlalu kecil
+## saat melihat hasil di layar - jadi dinaikkan ke ukuran token berikutnya.
+## Kerning 2px mengikuti tracking-widest pada rancangan (angka tanpa padanan token,
+## ditandai di sini).
 style menu_utama_button is button:
     background None
     hover_background None
     idle_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
     hover_color TOKEN_SEMANTIC_COLOR_FOREGROUND
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
     kerning 2.0
     ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
     xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
@@ -660,7 +675,7 @@ style menu_utama_button_aktif is menu_utama_button:
 
 style menu_utama_button_text is button_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
     kerning 2.0
     textalign 1.0
     xalign 1.0

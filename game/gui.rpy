@@ -366,9 +366,6 @@ define gui.page_spacing = int(TOKEN_PRIMITIVE_SPACING__3[:-2])
 ## Jarak antara slot file.
 define gui.slot_spacing = int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
-## posisi text menu utama.
-define gui.main_menu_text_xalign = 1.0
-
 
 ## Frame #######################################################################
 ##

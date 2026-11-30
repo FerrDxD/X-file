@@ -455,26 +455,24 @@ style navigation_button_text:
 
 ## Layar Menu utama ############################################################
 ##
-## Digunakan untuk menampilkan menu utama ketika Ren'Py dimulai.
+## Menu utama (M1.2). Susunan mengikuti rancangan pemilik proyek
+## (main-menu.html): nama lembaga + judul besar di kiri bawah, daftar menu
+## lurus kanan di kanan bawah, item pertama dalam keadaan "aktif" (amber).
+## Tombol hanya yang dicantumkan FR-02 (mulai, muat, pengaturan) - galeri akhir
+## (FR-15) dan kredit menunggu keputusan lain, dan tombol Keluar perlu diuji di
+## web lebih dulu (ARCHITECT bagian 3).
 ##
-## https://www.renpy.org/doc/html/screen_special.html#main-menu
+## Latar memakai warna gelap dari token sebagai placeholder: foto latar pada
+## rancangan HTML berasal dari tautan pihak ketiga yang lisensinya belum
+## tercatat, jadi tidak masuk repo (AGENTS.md bagian 8). Aset latar final
+## dibuat di M10.
+##
+## Semua warna dan ukuran dibaca dari game/ui/tokens.rpy (aturan M1.5). Angka
+## yang tidak punya padanan token (mis. lebar batang penanda, offset bayangan,
+## nilai kerning) ditandai di komentar masing-masing.
 
 screen main_menu():
 
-    ## Menu utama (M1.2). Susunan mengikuti rancangan pemilik proyek
-    ## (main-menu.html): nama lembaga + judul besar di kiri bawah, daftar menu
-    ## lurus kanan di kanan bawah. Tombol hanya yang dicantumkan FR-02 (mulai,
-    ## muat, pengaturan) — galeri akhir (FR-15) dan kredit menunggu keputusan
-    ## lain, dan tombol Keluar perlu diuji di web lebih dulu (ARCHITECT bagian 3).
-    ##
-    ## Latar memakai warna gelap dari token sebagai placeholder: foto latar pada
-    ## rancangan HTML berasal dari tautan pihak ketiga yang lisensinya belum
-    ## tercatat, jadi tidak masuk repo (AGENTS.md bagian 8). Aset latar final
-    ## dibuat di M10.
-    ##
-    ## Semua warna dan ukuran dibaca dari game/ui/tokens.rpy (aturan M1.5).
-
-    ## Ini Memastikan Layar Menu Yang Lain Telah Di Timpa
     tag menu
 
     frame:
@@ -485,6 +483,7 @@ screen main_menu():
         ypadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
 
         vbox:
+            style "menu_utama_halaman"
             xfill True
             yfill True
             yalign 1.0
@@ -494,8 +493,10 @@ screen main_menu():
                 yfill True
                 spacing int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
 
-                ## Kiri bawah: nama lembaga lalu judul
+                ## Kiri bawah: nama lembaga lalu judul. Rancangan HTML memberi
+                ## kolom kiri padding-bawah 32px (pb-8).
                 vbox:
+                    style "menu_utama_kolom_kiri"
                     xalign 0.0
                     yalign 1.0
                     spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
@@ -506,11 +507,14 @@ screen main_menu():
                     text "BERKAS MISTIS":
                         style "menu_utama_judul"
 
-                ## Kanan bawah: daftar menu lurus kanan
+                ## Kanan bawah: daftar menu lurus kanan. Rancangan HTML memberi kolom kanan
+                ## padding-bawah 24px (pb-6) dan padding-kanan 16px (pr-4), serta
+                ## jarak antar item 16px (space-y-4).
                 vbox:
+                    style "menu_utama_kolom_kanan"
                     xalign 1.0
                     yalign 1.0
-                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                    spacing int(TOKEN_PRIMITIVE_SPACING__4[:-2])
                     style_prefix "menu_utama"
 
                     ## Penanda item aktif: batang amber kecil di kiri teks,
@@ -521,7 +525,7 @@ screen main_menu():
                     ## rusak. Lebar batang tidak punya padanan token hari ini.
                     button:
                         action Start()
-                        style "menu_utama_button"
+                        style "menu_utama_button_aktif"
                         has hbox
                         spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
                         xalign 1.0
@@ -529,11 +533,11 @@ screen main_menu():
                         frame:
                             xsize 4
                             ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-                            background None
-                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+                            background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY_HOVER)
 
                         text _("MULAI BARU"):
-                            style "menu_utama_button_text"
+                            style "menu_utama_button_aktif_text"
 
                     button:
                         action ShowMenu("load")
@@ -583,11 +587,28 @@ screen main_menu():
 ## sengaja tidak ditiru: JetBrains Mono hanya untuk data, bukan kostum teknis
 ## (DESIGN.md), dan menambah font baru adalah keputusan yang belum diambil.
 
+## Wadah menu utama: margin hanyalah properti gaya, jadi tidak bisa ditulis
+## langsung pada pernyataan vbox di layar (seperti padding dulu). Ketiga gaya
+## di bawah memakai jarak dari rancangan HTML: mb-16 / pb-8 / pb-6 + pr-4.
+style menu_utama_halaman is vbox:
+    bottom_margin int(TOKEN_PRIMITIVE_TOUCHTARGET_COMFORTABLE[:-2])
+
+style menu_utama_kolom_kiri is vbox:
+    bottom_margin int(TOKEN_PRIMITIVE_SPACING__8[:-2])
+
+style menu_utama_kolom_kanan is vbox:
+    bottom_margin int(TOKEN_PRIMITIVE_SPACING__6[:-2])
+    right_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
+
 style menu_utama_label is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     color TOKEN_PRIMITIVE_COLOR_AMBER__300
     yalign 1.0
+    ## Ren'Py tidak punya "tracking em", tapi punya properti `kerning` (piksel,
+    ## ikut skala layar). Nilai 4px = tracking 0.25em pada 16px sesuai rancangan
+    ## HTML. Tidak ada token tracking, jadi angka ini ditandai, bukan disembunyikan.
+    kerning 4.0
 
 ## Judul: Merriweather, warna kertas terang, dan drop shadow seperti rancangan
 ## HTML (text-shadow 2px 2px 8px hitam). Ren'Py memakai `outlines` untuk shadow:
@@ -610,18 +631,29 @@ style menu_utama_button is button:
     background None
     hover_background None
     idle_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
-    hover_color TOKEN_SEMANTIC_COLOR_PRIMARY
+    hover_color TOKEN_SEMANTIC_COLOR_FOREGROUND
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    kerning 2.0
     ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
     xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
     xalign 1.0
 
+## Item "aktif" (MULAI BARU pada rancangan HTML): amber saat diam, bukan hanya
+## saat hover — item lainnya hanya menjadi lebih terang saat disentuh.
+style menu_utama_button_aktif is menu_utama_button:
+    idle_color TOKEN_SEMANTIC_COLOR_PRIMARY
+    hover_color TOKEN_SEMANTIC_COLOR_PRIMARY_HOVER
+
 style menu_utama_button_text is button_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    kerning 2.0
     textalign 1.0
     xalign 1.0
+
+style menu_utama_button_aktif_text is menu_utama_button_text:
+    color TOKEN_SEMANTIC_COLOR_PRIMARY
 
 
 ## layar Menu Permainan ########################################################

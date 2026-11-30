@@ -15,12 +15,6 @@
 define config.name = _("berkas_mistis")
 
 
-## Meng determinasikan apakah judul yang di berikan di atas di tampilkan di menu
-## utama. Set ini ke False untuk menyembunyikan judul.
-
-define gui.show_name = True
-
-
 ## Versi Permainan.
 
 define config.version = "1.0"
@@ -62,8 +56,6 @@ define config.has_voice = True
 ## akan di mainkan ketika pemain berada di menu utama. File ini akan terus
 ## dimainkan sampai permainan di mulai, sampai di hentikan atau file lain di
 ## mainkan.
-
-# define config.main_menu_music = "main-menu-theme.ogg"
 
 
 ## Transisi ####################################################################

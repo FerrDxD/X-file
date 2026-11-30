@@ -24,3 +24,14 @@
 /dialogue.tab
 /dialogue.txt
 /strings.json
+
+# Python helper scripts in tools/ (see docs/AGENTS.md section 4).
+__pycache__/
+*.pyc
+
+# Web build artifacts (docs/ARCHITECT.md section 11: distribute web.zip from
+# "Build Web Application", do not commit manual zips).
+/web.zip
+/web-builds/
+/game.zip
+/game.data

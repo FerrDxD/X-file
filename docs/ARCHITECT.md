@@ -5,9 +5,9 @@
 | **Proyek** | Berkas Mistis (visual novel horor investigasi supranatural) |
 | **Engine** | Ren'Py 8.x (kunci versi pasti saat setup; pilih rilis stabil terbaru yang mendukung build **Web (Beta)**) |
 | **Target MVP** | Web browser (HTML5) di itch.io, PC dan HP |
-| **Merujuk ke** | `PRD.md` v0.6 |
-| **Status** | Draf 0.2 |
-| **Tanggal** | 2026-11-29 |
+| **Merujuk ke** | `PRD.md` v0.7 |
+| **Status** | Draf 0.3 |
+| **Tanggal** | 2026-11-30 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran teknis yang belum dikunci. Angka-angka penyeimbang (nilai meteran, ambang) adalah titik awal untuk di-tuning lewat playtest.
 
@@ -361,6 +361,36 @@ label splashscreen:
 
 Layar ini memberi pilihan melanjutkan atau keluar, dan sekaligus menjadi interaksi pertama agar audio bisa dimulai di browser.
 
+### 7.10 Kontrak antarmuka inti (dibekukan)
+
+Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan pengerjaannya tetap mengikuti milestone di dokumen itu. Kolom **Pemilik** menyebut modul tempat fungsi atau layar didefinisikan — satu kemampuan, satu pemilik. Kolom **Dipakai oleh** adalah konsumen yang hanya boleh *memanggil* antarmuka ini, bukan membuat versinya sendiri.
+
+| API | Pemilik (modul) | Dipakai oleh | Keterangan |
+|---|---|---|---|
+| `Meter.ubah(delta)` | `core/meters.rpy` | mesin meteran | Menambah/mengurangi nilai dengan batas minimum–maksimum |
+| `on_aksi_investigasi()` | `core/meters.rpy` | `core/investigation.rpy`, konten kasus | Menambah ketakutan per aksi investigasi, lalu memanggil `cek_ambang()` |
+| `terapkan_penalti(n=RASIO_PENALTI_SALAH)` | `core/meters.rpy` | `core/deduction.rpy`, konten kasus | Mengurangi rasionalitas, memblokir rollback, lalu memanggil `cek_ambang()` |
+| `cek_ambang()` | `core/meters.rpy` | mesin meteran saja | Satu-satunya tempat ambang dihitung |
+| `status_rasio`, `status_takut` | `core/meters.rpy` | `ui/screen_meters.rpy`, `core/fx.rpy`, `core/firasat.rpy`, `core/deduction.rpy`, konten kasus | Hanya dibaca; pemanggil tidak menghitung ulang ambang |
+| `temukan_bukti(id)` | `core/evidence.rpy` | `core/investigation.rpy`, konten kasus | Menambah ID ke `bukti_ditemukan` |
+| `punya_bukti(id)` | `core/evidence.rpy` | `core/investigation.rpy`, `core/deduction.rpy`, konten kasus | Pemeriksa kepemilikan bukti; dasar opsi wawancara bersyarat (FR-07) |
+| `bukti_cukup(wajib, minimum)` | `core/gates.rpy` | `core/investigation.rpy` (syarat hotspot), konten kasus | Gerbang progres berbasis jumlah bukti (FR-09) |
+| `catat_ending(id)` | `core/endings.rpy` | alur ending | Mencatat ending ke `persistent` |
+| `call screen survei(lokasi)` | `ui/screen_survei.rpy`, `core/investigation.rpy` | konten kasus | Survei point-and-click sebuah lokasi (FR-05) |
+| `tanya_lily(lokasi)` | `core/firasat.rpy` | tombol di layar survei, konten kasus | Firasat berurutan; penambahan ketakutan lewat API meteran, bukan dihitung sendiri |
+| `kedip_lampu()`, `getar_layar()`, efek lain | `core/fx.rpy` | konten kasus, dipicu oleh status meteran | Efek atmosferik (FR-14) |
+| `pesan(pengirim, teks)`, `telepon(pengirim, teks)` | `core/comms.rpy`, `ui/screen_pesan.rpy` | konten kasus | Menyimpan ke `riwayat_pesan`; koordinator tanpa sprite dan tanpa nama |
+| `call screen analisis("c01")` | `core/deduction.rpy`, `ui/screen_analisis.rpy` | konten kasus | Pemanggilan contoh untuk kasus 1; parameter adalah ID kasus yang dibandingkan dengan `ANALISIS` |
+| `selesaikan_kasus(pilihan)` | `core/endings.rpy` | konten kasus | Menentukan alur ending (FR-11) dan laporan kasus (FR-12) |
+
+Aturan pemakaian:
+
+- **Bekukan (R4):** nama dan parameter di tabel ini tidak boleh diubah setelah milestone konsumennya mulai memakainya. Menambah boleh; mengganti nama merusak kode pemanggil dan save lama.
+- **Konten hanya memanggil (R3):** folder `cases/` tidak mendefinisikan fungsi, layar, atau mekanik baru; ia hanya memakai tabel ini.
+- **Konsumen membaca, tidak menghitung ulang (R2):** ambang, penalti, dan kondisi gerbang dihitung di modul pemiliknya; pemanggil hanya membaca `status_rasio` dan `status_takut`.
+- `cek_ambang()` dipanggil hanya dari dalam mesin meteran itu sendiri (lewat `on_aksi_investigasi()` dan `terapkan_penalti()`), bukan dari layar, efek, atau skrip kasus.
+- Contoh di 7.1–7.9 memakai antarmuka yang sama dengan tabel ini; bila sebuah contoh terlihat menyimpang, **tabel ini yang berlaku**.
+
 ## 8. Aturan Sistem
 
 ### 8.1 Rollback dan penalti meteran
@@ -478,3 +508,4 @@ Menu debug (hanya developer) untuk: loncat ke babak, beri semua bukti, set nilai
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
 | 0.2 | 2026-11-29 | Selaraskan dengan `PRD.md` v0.5–0.6: hotel berhenti beroperasi (kru sisa; contoh hotspot `meja_penjaga`), bukti keluhan jadi arsip 2008, koordinator tanpa nama, sumber audio diputuskan |
+| 0.3 | 2026-11-30 | D0.3: kontrak antarmuka inti dari `MILESTONES.md` bagian 5 disalin ke §7.10, dengan kolom Pemilik diubah dari nomor milestone menjadi nama modul; aturan beku (R4), pemakaian konten (R3), dan larangan menghitung ulang (R2) dicatat bersama tabel. Tidak ada nomor bagian lain yang bergeser |

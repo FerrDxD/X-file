@@ -59,6 +59,48 @@ catat berkas baru di tabel ini dan hapus yang lama.
 | — | ui | | | | | | |
 | — | audio | | | | | | |
 
+### Lembar rujukan karakter (ADA, catatan sumber belum lengkap)
+
+Kedua berkas di bawah adalah **lembar rujukan karakter** (turnaround: depan, samping,
+belakang, ekspresi, detail seragam) — **bukan** sprite siap-pakai. Sesuai keputusan
+pemilik proyek, keduanya tinggal di `assets-src/` sebagai acuan gaya untuk M10; sprite
+per-ekspresi dibuat kemudian dengan catatan sumbernya sendiri.
+
+| Berkas | Ukuran | Dimensi | SHA256 | Asal | Alat | Lisensi | Tanggal | Penyunting |
+|---|---|---|---|---|---|---|---|---|
+| `Zayn P. Character.webp` | 81.672 B | 941 × 1672 | `667691CCEACC494AA72C2751A773B771A49A46008D9EF7DB2CE5C2BCCFEC00D2` | — | — | — | 2026-12-01 | pemilik proyek |
+| `Lithia S. Character.webp` | 79.848 B | 941 × 1672 | `D46CDF2267A38234920DFCD188FED6621E8B4B855F79DF9770D2A4C0E482AF0F` | — | — | — | 2026-12-01 | pemilik proyek |
+
+**Kolom yang WAJIB diisi pemilik proyek sebelum berkas ini di-commit:**
+
+1. **Asal** — dibuat langsung, hasil generatif, atau adaptasi dari karya lain.
+2. **Alat** — bila generatif, nama alat dan versinya; ini kewajiban pengungkapan
+   `GOVERNANCE.md` bagian 8.2, bukan formalitas.
+3. **Lisensi** — hak cipta penuh, CC, atau lainnya; menentukan apakah boleh masuk
+   build dan bagaimana dikreditkan.
+4. **Suntingan manual** — apa yang diubah setelah hasil awal (kalau ada).
+
+Sampai keempat kolom itu terisi, berkas keduanya **tidak di-commit**. Aturannya sama
+seperti font: `AGENTS.md` bagian 8 melarang aset tanpa catatan sumber.
+
+**Materi merek yang terbaca dari kedua lembar ini dan BELUM ada di dokumen mana pun**
+(dicatat sebagai temuan, belum dipakai di layar mana pun):
+
+- **Logo IHM** — ikon mata di dalam bentuk berlian/hexagon + tulisan "IHM"
+  ("INVESTIGASI HAL MISTIS"), warna biru (`#3B82F6`, sama dengan token meteran
+  rasionalitas) dengan garis bawah emas.
+- **Tagline** — "Menyelidiki, Memahami, Mengungkap." (bahasa Indonesia).
+- **Seragam IHM** — kemeja hitam lengan panjang, papan nama bertuliskan nama
+  ("Zayn P." / "Lithia S."), kartu ID bergantung di leher, patch bendera Merah-Putih
+  di bahu kanan, celana kargo hitam, sepatu putih.
+- **Ukuran tubuh** — dicantumkan di tiap lembar: Zayn TB 183 cm, BB 78 kg, LD 108 cm,
+  LP 82 cm, LS 118 cm; Lithia TB 163 cm, BB 48 kg, LD 90 cm, LP 56 cm, LL 82 cm.
+
+Ketiga kategori pertama (logo, tagline, unsur seragam) layak diputuskan pemilik proyek:
+apakah masuk `PRODUCT.md` sebagai komitmen merek, dan apakah butuh token sendiri.
+Angka ukuran tubuh bersifat fakta karakter, bukan premis — tidak mengubah canon
+`PRD.md` bagian 5 (latar belakang tetap samar).
+
 Aset generatif (lihat `GOVERNANCE.md` bagian 8.2) wajib mencatat: alat yang dipakai,
 tanggal, suntingan manual yang dilakukan, dan varian terpilih disimpan di `assets-src/`.
 Penggunaan aset generatif harus diungkapkan di repositori dan di halaman rilis.

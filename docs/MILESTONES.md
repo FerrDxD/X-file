@@ -279,6 +279,8 @@ Bukan bagian dari urutan kode, tetapi **harus lulus sebelum repositori dipublika
 | Keputusan produk (audio, warna meteran, koordinator, latar waktu) | Selesai | Semua sudah diputuskan di `PRD.md` v0.7 bagian 15 |
 | Pilihan font final (lisensi dan ketersediaan) | Sebelum M10 | Font di `design-token.json` (Inter, Merriweather, JetBrains Mono) masih asumsi sebagai **pilihan final**; ketiga berkas sudah ada di `game/font/` dengan licen **SIL OFL 1.1** dan catatan sumber di `assets-src/ASET-SUMBER.md` (hash cocok, tidak disunting). Sisa: keputusan final + atribusi OFL yang wajib ikut saat rilis (lihat `MILESTONES.md` bagian 8 dan catatan OFL di berkas itu) |
 | Dokumentasi dan tata kelola | Sepanjang jalan | Perbarui dokumen saat perilaku berubah |
+| Lembar rujukan karakter (Zayn & Lithia) | Selesai sebagai acuan | Dua lembar turnaround ada di `assets-src/` (941×1672, hash tercatat di `assets-src/ASET-SUMBER.md`). **Bukan** sprite siap-pakai: sprite per-ekspresi dibuat di M10. Kolom asal/alat/lisensi/sunting di berkas catatan masih kosong — berkasnya belum di-commit sampai itu terisi. |
+| Materi merek baru yang terbaca dari lembar rujukan | Perlu keputusan pemilik | **Logo IHM** (ikon mata + tulisan), **tagline** "Menyelidiki, Memahami, Mengungkap.", dan **rancangan seragam** (papan nama, kartu ID, patch bendera di bahu) belum ada di `PRD.md`/`PRODUCT.md`/`design-token.json`. Belum dipakai di layar mana pun; menambahkannya ke dokumen merek adalah keputusan pemilik proyek, dan kalau masuk UI mungkin butuh token sendiri. |
 
 ## 9. Pasca-MVP
 

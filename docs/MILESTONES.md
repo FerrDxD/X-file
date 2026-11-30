@@ -4,7 +4,7 @@
 |---|---|
 | **Proyek** | Berkas Mistis |
 | **Jenis dokumen** | Urutan pengerjaan (tanpa tanggal dan tanpa estimasi waktu) |
-| **Merujuk ke** | `PRD.md` v0.7, `ARCHITECT.md` v0.5, `GOVERNANCE.md` v0.4, `AGENTS.md` v0.4 |
+| **Merujuk ke** | `PRD.md` v0.7, `ARCHITECT.md` v0.5, `GOVERNANCE.md` v0.4, `AGENTS.md` v0.5 |
 | **Status** | Draf 0.4 |
 | **Tanggal** | 2026-11-30 |
 

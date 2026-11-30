@@ -6,7 +6,7 @@
 | **Engine** | Ren'Py 8.x (kunci versi pasti saat setup; pilih rilis stabil terbaru yang mendukung build **Web (Beta)**) |
 | **Target MVP** | Web browser (HTML5) di itch.io, PC dan HP |
 | **Merujuk ke** | `PRD.md` v0.7 |
-| **Status** | Draf 0.3 |
+| **Status** | Draf 0.4 |
 | **Tanggal** | 2026-11-30 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran teknis yang belum dikunci. Angka-angka penyeimbang (nilai meteran, ambang) adalah titik awal untuk di-tuning lewat playtest.
@@ -105,6 +105,7 @@ berkas-mistis/
 │   │   ├── bg/
 │   │   ├── sprite/
 │   │   └── ui/
+│   ├── font/                      # font siap-build; catatan lisensi/sumber wajib (AGENTS.md bagian 8)
 │   └── audio/
 │       ├── music/
 │       ├── sfx/
@@ -115,7 +116,7 @@ berkas-mistis/
 │   └── gen_tokens.py              # design-token.json → game/ui/tokens.rpy
 ├── design-token.json
 ├── progressive_download.txt       # dibuat otomatis oleh Launcher saat build web pertama
-├── docs/                          # PRD, ARCHITECT, AGENTS, GOVERNANCE, MILESTONES
+├── docs/                          # PRD, ARCHITECT, AGENTS, GOVERNANCE, MILESTONES, DESIGN
 └── .gitignore                     # *.rpyc, *.rpymc, cache/, saves/, hasil build web
 ```
 
@@ -188,7 +189,7 @@ Semua dideklarasikan dengan `default` supaya ikut save dan rollback.
 
 ### 6.3 Tuning (satu tempat)
 
-`core/tuning.rpy` memuat semua angka yang akan sering diubah saat playtest. **Nilai di bawah adalah titik awal (Usulan).**
+`core/tuning.rpy` memuat semua angka yang akan sering diubah saat playtest. **Nilai di bawah adalah titik awal yang boleh di-tuning lewat playtest**; aturan ambangnya sendiri (rasionalitas ≤ 30, ketakutan ≥ 70, meteran ekstrem memicu ending buruk) sudah ditetapkan di `PRD.md` §15.2 — bukan Usulan.
 
 | Konstanta | Nilai awal | Keterangan |
 |---|---|---|
@@ -299,7 +300,7 @@ label .loop:
         jump c01_b4_basement
 
     $ aksi_di_lokasi += 1
-    $ ketakutan.ubah(TAKUT_PER_AKSI)
+    $ on_aksi_investigasi()
     call expression "c01_lobi_" + _return
     jump .loop
 
@@ -309,13 +310,13 @@ label c01_lobi_buku_keluhan:
     return
 ```
 
-Setelah tiap aksi, loop bisa memanggil pengecekan ambang (`cek_ambang()`) untuk memicu efek atau ending buruk.
+Setelah tiap aksi, loop memanggil `on_aksi_investigasi()` (lihat §7.10): penambahan ketakutan **dan** pengecekan ambang dikerjakan di mesin meteran. Skrip kasus tidak mengubah nilai meteran sendiri, dan tidak perlu memanggil `cek_ambang()` langsung.
 
 ### 7.5 Tanya Lily
 
 - `FIRASAT[lokasi]` berisi daftar petunjuk samar berurutan (makin sering dipakai di lokasi yang sama, makin spesifik).
-- Tiap pemakaian: `ketakutan.ubah(TAKUT_PER_FIRASAT)` dan menambah `firasat_dipakai[lokasi]`.
-- **(Usulan)** Jika `ketakutan.nilai >= TAKUT_AMBANG_TINGGI`, firasat bisa dibuat kurang jelas atau tidak tersedia.
+- Tiap pemakaian: `firasat_dipakai[lokasi]` bertambah dan ketakutan naik sebesar `TAKUT_PER_FIRASAT` **lewat API meteran (M2)**, bukan diubah langsung dari modul firasat.
+- Jika `ketakutan.nilai >= TAKUT_AMBANG_TINGGI`, firasat dibuat kurang jelas atau tidak tersedia (ditetapkan di `PRD.md` §15.2; hanya angka ambangnya yang boleh di-tuning).
 
 ### 7.6 Gerbang progres
 
@@ -336,7 +337,7 @@ Layar analisis menampilkan slot kesimpulan (jenis entitas, lokasi jangkar). Pema
 |---|---|
 | Benar | Membuka penyelesaian dengan jangkar yang benar (ending baik tersedia) |
 | Sebagian benar | Penyelesaian terbuka, tetapi opsi terbatas (ending netral) |
-| Salah | `rasionalitas.ubah(-RASIO_PENALTI_SALAH)`; pemain boleh mencoba lagi sampai meteran habis atau memilih menutup kasus |
+| Salah | `terapkan_penalti(n=RASIO_PENALTI_SALAH)` (lihat §7.10 — bukan mengubah meteran langsung, supaya rollback ikut diblokir); pemain boleh mencoba lagi sampai meteran habis atau memilih menutup kasus |
 
 ### 7.8 Telepon dan pesan koordinator
 
@@ -395,7 +396,7 @@ Aturan pemakaian:
 
 ### 8.1 Rollback dan penalti meteran
 
-Ren'Py memungkinkan pemain membatalkan keputusan lewat rollback. Itu bisa menghapus penalti rasionalitas. Aturan **(Usulan)**:
+Ren'Py memungkinkan pemain membatalkan keputusan lewat rollback. Itu bisa menghapus penalti rasionalitas. Aturan berikut mengukuhkan keputusan A8 di bagian 2 (bukan Usulan):
 
 - Setelah penalti diterapkan, panggil `renpy.block_rollback()` agar pemain tidak bisa mundur melewati titik itu.
 - Rollback tetap bebas di dialog biasa.
@@ -409,7 +410,7 @@ Diukur dengan **jumlah aksi investigasi** (`aksi_di_lokasi`), bukan waktu nyata.
 
 `cek_ambang()` dipanggil setelah perubahan meteran:
 
-| Kondisi | Efek (Usulan) |
+| Kondisi | Efek (angka di `tuning.rpy`, aturan ditetapkan di `PRD.md` §15.2) |
 |---|---|
 | `rasionalitas <= RASIO_AMBANG_RENDAH` | Sebagian opsi dialog tenang hilang; opsi analisis menyempit |
 | `ketakutan >= TAKUT_AMBANG_TINGGI` | Efek gangguan visual dan audio menguat; firasat kurang andal |
@@ -488,7 +489,7 @@ Menu debug (hanya developer) untuk: loncat ke babak, beri semua bukti, set nilai
 
 ## 13. Pertanyaan Teknis Terbuka
 
-1. Versi Ren'Py pasti yang dikunci untuk proyek.
+1. Versi Ren'Py pasti yang dikunci untuk proyek. *(Catatan D0.4: `log.txt` mencatat proyek sudah pernah dijalankan dengan Ren'Py 8.5.3, tetapi itu belum menjadi keputusan penguncian — `AGENTS.md` bagian 4 tidak boleh menyebut versi sebagai "sudah dikunci" sebelum keputusan ini diambil.)*
 2. Apakah data kasus tetap di file `.rpy` (Usulan) atau dipindah ke JSON.
 3. Format audio final untuk build web (sumber audio sudah diputuskan di PRD bagian 15: efek/ambient dibuat sendiri, musik bebas lisensi).
 4. Perlu tidaknya build desktop paralel untuk penguji.
@@ -496,11 +497,16 @@ Menu debug (hanya developer) untuk: loncat ke babak, beri semua bukti, set nilai
 
 ## 14. Dokumen Terkait
 
+Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`, dan `LICENSE` berada di **akar repositori**.
+
 - `PRD.md` — kebutuhan produk
 - `AGENTS.md` — panduan untuk agen/asisten AI
 - `GOVERNANCE.md` — tata kelola proyek
 - `MILESTONES.md` — tahapan dan target
-- `design-token.json` — token desain UI
+- `DESIGN.md` — sistem desain dan token tampilan; turunan dari `design-token.json`, bukan sumber keputusan
+- `PRODUCT.md` — ringkasan produk untuk pembaca luar (akar repositori)
+- `design-token.json` — token desain UI (akar repositori)
+- `LICENSE` — lisensi kode, GNU GPL v3 (akar repositori)
 
 ## 15. Riwayat Revisi
 
@@ -509,3 +515,4 @@ Menu debug (hanya developer) untuk: loncat ke babak, beri semua bukti, set nilai
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
 | 0.2 | 2026-11-29 | Selaraskan dengan `PRD.md` v0.5–0.6: hotel berhenti beroperasi (kru sisa; contoh hotspot `meja_penjaga`), bukti keluhan jadi arsip 2008, koordinator tanpa nama, sumber audio diputuskan |
 | 0.3 | 2026-11-30 | D0.3: kontrak antarmuka inti dari `MILESTONES.md` bagian 5 disalin ke §7.10, dengan kolom Pemilik diubah dari nomor milestone menjadi nama modul; aturan beku (R4), pemakaian konten (R3), dan larangan menghitung ulang (R2) dicatat bersama tabel. Tidak ada nomor bagian lain yang bergeser |
+| 0.4 | 2026-11-30 | D0.4: contoh §7.4, §7.5, dan §7.7 diperbaiki agar memakai kontrak §7.10 (`on_aksi_investigasi()`, `terapkan_penalti()`), bukan mengubah meteran langsung dari skrip kasus; penanda (Usulan) pada aturan ambang §6.3/§8.3, kebijakan rollback §8.1, dan firasat §7.5 diselaraskan dengan keputusan `PRD.md` §15.2 dan A8; §14 dan pohon struktur §4 dilengkapi `DESIGN.md`, `PRODUCT.md`, `LICENSE`, dan `game/font/`; §13 butir 1 dicatat versi terpasang 8.5.3 tanpa menjadikannya keputusan |

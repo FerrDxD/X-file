@@ -7,8 +7,8 @@ Panduan untuk **agen AI apa pun** (asisten kode, agen otomatis, alat bantu penul
 | | |
 |---|---|
 | **Proyek** | Berkas Mistis |
-| **Status** | Draf 0.2 |
-| **Tanggal** | 2026-11-29 |
+| **Status** | Draf 0.3 |
+| **Tanggal** | 2026-11-30 |
 
 ---
 
@@ -26,7 +26,10 @@ Proyek ini **open source**. Kontribusi dari luar diharapkan, jadi aturan di doku
 | 2 | `ARCHITECT.md` | Struktur proyek, modul, pola kode, batasan web |
 | 3 | `GOVERNANCE.md` | Cara pengambilan keputusan, peran, kontribusi, kebijakan konten dan aset |
 | 4 | `MILESTONES.md` | Tahapan dan prioritas saat ini |
-| 5 | `design-token.json` | Token desain UI (warna, tipografi, jarak) |
+| 5 | `DESIGN.md` | Sistem desain dan token tampilan; turunan dari `design-token.json`, bukan sumber keputusan |
+| 6 | `design-token.json` | Token desain UI (warna, tipografi, jarak) |
+
+Berkas `design-token.json`, `PRODUCT.md`, dan `LICENSE` berada di **akar repositori**, bukan di `docs/`. Rujukan dengan nama pendek di dokumen `docs/` menunjuk berkas di direktori yang sama.
 
 **Aturan prioritas jika dokumen bertentangan:** `PRD.md` (keputusan produk) → `ARCHITECT.md` (keputusan teknis) → dokumen ini (cara kerja). Jika ada pertentangan nyata, **jangan memilih sendiri**: laporkan ke pemilik proyek (lihat bagian 11).
 
@@ -41,7 +44,7 @@ Proyek ini **open source**. Kontribusi dari luar diharapkan, jadi aturan di doku
 
 ## 4. Setup dan Perintah
 
-**Prasyarat:** Ren'Py SDK versi yang dikunci proyek (lihat `ARCHITECT.md` bagian 13 untuk status penguncian versi), Python hanya yang dibundel Ren'Py untuk build game, dan Python 3 biasa untuk skrip di `tools/`.
+**Prasyarat:** Ren'Py SDK — versi penguncian **belum ditetapkan** (status di `ARCHITECT.md` bagian 13 butir 1; `log.txt` mencatat 8.5.3 sebagai versi yang pernah dipakai, bukan keputusan penguncian), Python hanya yang dibundel Ren'Py untuk build game, dan Python 3 biasa untuk skrip di `tools/`.
 
 | Tujuan | Perintah / Cara |
 |---|---|
@@ -192,3 +195,4 @@ Lisensi **kode** proyek sudah ditetapkan: **GNU General Public License v3** — 
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal, universal untuk agen AI dan kontributor manusia |
 | 0.2 | 2026-11-29 | Bagian 13 lisensi diselaraskan dengan `LICENSE` (GPL-3.0 untuk kode; cerita dan aset masih terbuka) |
+| 0.3 | 2026-11-30 | D0.4: urutan baca bagian 2 dilengkapi `DESIGN.md` dan dinyatakan bahwa `design-token.json`, `PRODUCT.md`, dan `LICENSE` berada di akar repositori (rujukan dari `docs/` tanpa `../` sebelumnya tidak resolvable); prasyarat bagian 4 diperbaiki — versi Ren'Py **belum** dikunci, 8.5.3 hanya versi yang tercatat pernah dipakai |

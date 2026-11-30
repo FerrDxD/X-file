@@ -50,40 +50,50 @@ catat berkas baru di tabel ini dan hapus yang lama.
 
 ---
 
-## 2. Gambar dan audio (belum ada aset, tabel disiapkan sejak awal)
+## 2. Gambar dan audio (belum ada aset produksi, tabel disiapkan sejak awal)
 
-| Berkas | Jenis | Asal | Alat/pembuat | Lisensi | Tanggal | Penyunting | Keterangan |
+| Berkas | Jenis | Asal | Alat/pembuat | Licen | Tanggal | Penyunting | Keterangan |
 |---|---|---|---|---|---|---|---|
 | — | bg | | | | | | |
 | — | sprite | | | | | | |
 | — | ui | | | | | | |
 | — | audio | | | | | | |
 
-### Lembar rujukan karakter (ADA, catatan sumber belum lengkap)
+### Lembar rujukan karakter (catatan sumber SUDAH dicatat pemilik proyek)
 
 Kedua berkas di bawah adalah **lembar rujukan karakter** (turnaround: depan, samping,
-belakang, ekspresi, detail seragam) — **bukan** sprite siap-pakai. Sesuai keputusan
+belakang, ekspresi, detail seragam), **bukan** sprite siap-pakai. Sesuai keputusan
 pemilik proyek, keduanya tinggal di `assets-src/` sebagai acuan gaya untuk M10; sprite
 per-ekspresi dibuat kemudian dengan catatan sumbernya sendiri.
 
-| Berkas | Ukuran | Dimensi | SHA256 | Asal | Alat | Lisensi | Tanggal | Penyunting |
+| Berkas | Ukuran | Dimensi | SHA256 | Asal | Alat | Licen | Tanggal | Penyunting |
 |---|---|---|---|---|---|---|---|---|
-| `Zayn P. Character.webp` | 81.672 B | 941 × 1672 | `667691CCEACC494AA72C2751A773B771A49A46008D9EF7DB2CE5C2BCCFEC00D2` | — | — | — | 2026-12-01 | pemilik proyek |
-| `Lithia S. Character.webp` | 79.848 B | 941 × 1672 | `D46CDF2267A38234920DFCD188FED6621E8B4B855F79DF9770D2A4C0E482AF0F` | — | — | — | 2026-12-01 | pemilik proyek |
+| `Zayn P. Character.webp` | 81.672 B | 941 x 1672 | `667691CCEACC494AA72C2751A773B771A49A46008D9EF7DB2CE5C2BCCFEC00D2` | figur generatif; seragam dibuat sendiri | DALL-E via ChatGPT (model gpt-6-sol); seragam via Canva | CC (varian belum ditentukan) | 2026-12-01 | pemilik proyek, tanpa suntingan manual |
+| `Lithia S. Character.webp` | 79.848 B | 941 x 1672 | `D46CDF2267A38234920DFCD188FED6621E8B4B855F79DF9770D2A4C0E482AF0F` | figur generatif; seragam dibuat sendiri | DALL-E via ChatGPT (model gpt-6-sol); seragam via Canva | CC (varian belum ditentukan) | 2026-12-01 | pemilik proyek, tanpa suntingan manual |
 
-**Kolom yang WAJIB diisi pemilik proyek sebelum berkas ini di-commit:**
+**Pengungkapan generatif (kewajiban `GOVERNANCE.md` bagian 8.2): TERPENUHI.** Alat,
+tanggal, dan status suntingan manual (tidak ada) sudah tercatat di tabel. Pengungkapan
+yang sama harus muncul juga di halaman rilis M12, bukan hanya di repo.
 
-1. **Asal** — dibuat langsung, hasil generatif, atau adaptasi dari karya lain.
-2. **Alat** — bila generatif, nama alat dan versinya; ini kewajiban pengungkapan
-   `GOVERNANCE.md` bagian 8.2, bukan formalitas.
-3. **Lisensi** — hak cipta penuh, CC, atau lainnya; menentukan apakah boleh masuk
-   build dan bagaimana dikreditkan.
-4. **Suntingan manual** — apa yang diubah setelah hasil awal (kalau ada).
+**Catatan asal yang lebih terinci menurut pemilik proyek:** keduanya menggabungkan dua
+asal, jadi jangan disederhanakan menjadi "generatif" saja: **rancangan seragam dibuat
+sendiri lewat Canva**, sedangkan **figur karakternya hasil generatif**.
 
-Sampai keempat kolom itu terisi, berkas keduanya **tidak di-commit**. Aturannya sama
-seperti font: `AGENTS.md` bagian 8 melarang aset tanpa catatan sumber.
+**Yang MASIH terbuka sebelum aset ini boleh masuk build (M10/M12) — bukan sebelum masuk repo:**
 
-**Materi merek yang terbaca dari kedua lembar ini dan BELUM ada di dokumen mana pun**
+1. **Varian CC belum ditentukan.** "CC" saja tidak cukup: CC0, CC-BY, CC-BY-SA,
+   CC-BY-NC punya konsekuensi berbeda, khususnya apakah orang lain boleh memakai ulang
+   secara komersial dan apakah karya turunan wajib berlisensi sama. `GOVERNANCE.md`
+   bagian 9.2 (lisensi aset) dan bagian 14 butir 1 masih terbuka, dan bagian 9 melarang
+   klaim lisensi selama itu belum diputuskan. Karena itu tabel menulis
+   "CC (varian belum ditentukan)" bukan menebak variannya.
+2. **Ketentuan alat generatif.** Figur berasal dari DALL-E; hak dan batas pemakaian
+   ditentukan ketentuan penyedia alat, bukan hanya pilihan pemilik proyek. Saya bukan
+   penasihat hukum dan `GOVERNANCE.md` bagian 8.3 sendiri menyarankan berkonsultasi
+   bila perlu — ini dicatat untuk diperiksa, bukan saya putuskan.
+
+### Materi merek yang terbaca dari kedua lembar ini dan BELUM ada di dokumen mana pun
+
 (dicatat sebagai temuan, belum dipakai di layar mana pun):
 
 - **Logo IHM** — ikon mata di dalam bentuk berlian/hexagon + tulisan "IHM"

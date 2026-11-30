@@ -513,14 +513,59 @@ screen main_menu():
                     spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
                     style_prefix "menu_utama"
 
-                    textbutton _("MULAI BARU"):
+                    ## Penanda item aktif: batang amber kecil di kiri teks,
+                    ## muncul saat kursor menyentuh item (satu-satunya keadaan
+                    ## "aktif" yang dimiliki menu utama Ren'Py). Batang dipakai
+                    ## alih-alih glyph ⪧ dari rancangan HTML karena glyph itu
+                    ## tidak ada di font Inter dan akan tampil sebagai kotak
+                    ## rusak. Lebar batang tidak punya padanan token hari ini.
+                    button:
                         action Start()
+                        style "menu_utama_button"
+                        has hbox
+                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                        xalign 1.0
 
-                    textbutton _("MUAT GAME"):
+                        frame:
+                            xsize 4
+                            ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+                            background None
+                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+
+                        text _("MULAI BARU"):
+                            style "menu_utama_button_text"
+
+                    button:
                         action ShowMenu("load")
+                        style "menu_utama_button"
+                        has hbox
+                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                        xalign 1.0
 
-                    textbutton _("PENGATURAN"):
+                        frame:
+                            xsize 4
+                            ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+                            background None
+                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+
+                        text _("MUAT GAME"):
+                            style "menu_utama_button_text"
+
+                    button:
                         action ShowMenu("preferences")
+                        style "menu_utama_button"
+                        has hbox
+                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                        xalign 1.0
+
+                        frame:
+                            xsize 4
+                            ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+                            background None
+                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+
+                        text _("PENGATURAN"):
+                            style "menu_utama_button_text"
 
 
 ## Sisa template Ren'Py yang dihapus: blok `if gui.show_name` (nama + versi
@@ -544,11 +589,18 @@ style menu_utama_label is gui_text:
     color TOKEN_PRIMITIVE_COLOR_AMBER__300
     yalign 1.0
 
+## Judul: Merriweather, warna kertas terang, dan drop shadow seperti rancangan
+## HTML (text-shadow 2px 2px 8px hitam). Ren'Py memakai `outlines` untuk shadow:
+## tuple (0, warna, xoffset, yoffset) = tanpa garis tepi, hanya bayangan.
+## Warna bayangan diambil dari token hitam; ukuran offset (2px) TIDAK punya
+## padanan token hari ini - dicatat di sini, bukan dirahasiakan sebagai nilai
+## karangan (lihat catatan M1.5 di bawah).
 style menu_utama_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_PRIMITIVE_FONTSIZE__3XL[:-2])
     color TOKEN_PRIMITIVE_COLOR_PAPER__50
     yalign 1.0
+    outlines [ (0, TOKEN_PRIMITIVE_COLOR_BLACK, 2, 2) ]
 
 ## Tombol teks murni: latar transparan, warna teks berubah saat kena kursor
 ## (abu-abu redup menjadi amber). Padding-y 12px, bukan component.button.padding-y

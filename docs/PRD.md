@@ -8,8 +8,8 @@
 | **Platform MVP** | Web browser (HTML5) di itch.io, bisa dimainkan di PC dan HP |
 | **Bahasa** | Indonesia |
 | **Cakupan dokumen** | MVP (1 kasus penuh) + arah pasca-MVP |
-| **Status** | Draf 0.6 — seluruh §15 diputuskan; §7.5 rantai petunjuk ditetapkan |
-| **Tanggal** | 2026-11-29 |
+| **Status** | Draf 0.7 — keputusan lisensi kode dan hosting repositori masuk dari `GOVERNANCE.md`; batas lingkup §15 dibatasi (pertanyaan produk vs teknis/aset) |
+| **Tanggal** | 2026-11-30 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran awal yang belum diputuskan pemilik proyek dan boleh diubah. Semua yang tidak bertanda adalah keputusan yang sudah ditetapkan.
 
@@ -305,7 +305,7 @@ Kasus 1 penuh, loop inti lengkap, dua meteran, layar telepon/pesan koordinator, 
 
 ## 15. Pertanyaan Terbuka
 
-### Sudah diputuskan (draf 0.4–0.5)
+### Sudah diputuskan (draf 0.4–0.7)
 
 1. **Sumber audio** — Kombinasi: efek kelistrikan dan ambient **dibuat sendiri**; musik latar dari sumber **bebas berlisensi jelas** (CC0/CC-BY) dengan catatan sumber di `GOVERNANCE.md`. Komisi hanya jika standar bebas tidak memenuhi.
 2. **Efek meteran terhadap gameplay** — Mengikuti angka awal `ARCHITECT.md` §6.3: rasionalitas ≤ 30 menyempitkan opsi analisis; ketakutan ≥ 70 melemahkan firasat dan memperkuat efek layar; salah satu meteran di titik ekstrem memicu ending buruk. Semua angka tetap di `tuning.rpy` untuk di-tuning lewat playtest.
@@ -313,12 +313,19 @@ Kasus 1 penuh, loop inti lengkap, dua meteran, layar telepon/pesan koordinator, 
 4. **Nama koordinator IHM** — **Tanpa nama.** Hanya sebutan netral "Koordinator" di layar pesan. Nama baru bisa diperkenalkan pasca-MVP sebagai benang merah.
 5. **Latar waktu** — Adegan "sekarang" dalam game: **2023**. **2008** adalah tahun kejadian sekaligus tahun Suhendra mulai mencoba menjual hotelnya — artinya hotel sudah gagal dijual ±15 tahun, yang memperkuat premis "tidak pernah laku". Influencer dan pemasaran digital (bagian 5, 7.1) masuk akal untuk 2023. Season 1 sepenuhnya berlatar 2023.
 6. **Model rilis di itch.io** — **Gratis** agar playtest mudah dibagikan; opsi *bayar sesukanya* bisa dinyalakan kapan saja tanpa mengubah build. Keputusan berbayar ditunda sampai ada umpan balik playtest.
+7. **Lisensi kode** — Skrip Ren'Py di `game/` dan alat di `tools/` berlisensi **GNU GPL v3** (teks lengkap di `LICENSE` pada akar repositori; keputusan dicatat di `GOVERNANCE.md` bagian 9.1). Kontribusi kode baru memakai lisensi yang sama. **Lisensi cerita, karakter, dan aset (gambar, audio, font) masih terpisah dan belum ditetapkan** — jangan menambahkan klaim atau header lisensi pada berkas tersebut.
+8. **Hosting repositori** — Repositori proyek di **GitHub**: `github.com/FerrDxD/X-file` (diputuskan di `GOVERNANCE.md` bagian 14). Repositori publik menjadi rumah kode dan dokumen; build pemain tetap dirilis di itch.io seperti poin 6.
 
 ### Masih terbuka
 
-Belum ada. Seluruh pertanyaan di bagian ini sudah diputuskan; pertanyaan baru ditambahkan di sini bila muncul.
+**Batas lingkup:** daftar "Sudah diputuskan" di atas menutup **pertanyaan produk**. Tidak ada pertanyaan produk yang masih terbuka. Item di bawah ini tetap terbuka, tetapi keputusannya sengaja dimiliki dokumen lain — **jangan diperlakukan sebagai fakta**:
 
-> **Riwayat keputusan:** draf 0.4 (2026-11-29) — poin 1–6 diputuskan pemilik proyek; poin 5 direvisi dari "adegan 2008–2010" menjadi **adegan 2023, kejadian dan mulai dijual 2008** setelah ketegangan premis (jangka jual dan influencer) teridentifikasi.
+1. **Pilihan font final** — Inter, Merriweather, dan JetBrains Mono masih **asumsi** di `design-token.json` (akar repositori); lisensi dan ketersediaannya diperiksa sebelum M10 (`MILESTONES.md` bagian 8). Bukan pertanyaan produk.
+2. **Pertanyaan teknis terbuka** (`ARCHITECT.md` bagian 13): versi Ren'Py yang dikunci, data kasus di `.rpy` atau JSON, format audio final, perlu-tidaknya build desktop paralel, dan apakah layar sentuh memakai varian khusus atau satu layout adaptif.
+3. **Lisensi cerita dan aset** (`GOVERNANCE.md` bagian 9.2): termasuk apakah karya turunan/fanwork dan penggunaan komersial oleh pihak lain diizinkan.
+4. **Bukan daftar terbuka — canon:** identitas pelaku, identitas korban, dan cara jasad sampai di ruang listrik **sengaja dibiarkan tanpa jawaban** (bagian 7.2). Mengisinya adalah pelanggaran canon, bukan "menuntaskan daftar terbuka".
+
+> **Riwayat keputusan:** draf 0.4 (2026-11-29) — poin 1–6 diputuskan pemilik proyek; poin 5 direvisi dari "adegan 2008–2010" menjadi **adegan 2023, kejadian dan mulai dijual 2008** setelah ketegangan premis (jangka jual dan influencer) teridentifikasi. draf 0.7 (2026-11-30) — poin 7 dan 8 diambil dari `GOVERNANCE.md` (bagian 9.1 dan 14); bagian "Masih terbuka" dibatasi lingkupnya agar font yang masih asumsi, pertanyaan teknis, dan lisensi cerita/aset tidak terbaca sebagai hal yang sudah diputuskan.
 
 ## 16. Dokumen Terkait
 
@@ -338,3 +345,4 @@ Belum ada. Seluruh pertanyaan di bagian ini sudah diputuskan; pertanyaan baru di
 | 0.4 | 2026-11-29 | 5 dari 6 pertanyaan §15 diputuskan: audio (buat sendiri + bebas lisensi), efek meteran (ikut ARCHITECT §6.3), warna meteran (biru/merah di token), koordinator tanpa nama, rilis gratis di itch.io. Latar waktu: kejadian & mulai dijual 2008, adegan kasus 2023 — §15.5a (tahun adegan) ikut tertutup |
 | 0.5 | 2026-11-29 | Operasional hotel: Suhendra mengurus sampai 2008, operasional menurun lalu berhenti; penghuni gedung kini "kru sisa" (penjaga + mantan staf). §5 dan §7.4 menyesuaikan; nama resepsionis di contoh ARCHITECT diganti |
 | 0.6 | 2026-11-29 | §7.5 rantai petunjuk ditetapkan (bukan Usulan): 5 butir per babak, menutup 2 simpul analisis; bukti bau busuk diganti karat/apek/anyir listrik; arsip dijelaskan sebagai kotak milik kru sisa |
+| 0.7 | 2026-11-30 | D0.1: keputusan dari `GOVERNANCE.md` masuk ke §15 (poin 7 lisensi kode GPL-3.0, poin 8 hosting GitHub); bagian "Masih terbuka" diperjelas batas lingkupnya — font masih asumsi (`MILESTONES.md` bagian 8), pertanyaan teknis ada di `ARCHITECT.md` bagian 13, lisensi cerita/aset terbuka (`GOVERNANCE.md` bagian 9.2), dan misteri canon ditegaskan bukan daftar terbuka |

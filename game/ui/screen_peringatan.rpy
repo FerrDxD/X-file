@@ -89,7 +89,7 @@ style peringatan_button is button:
     idle_color TOKEN_COMPONENT_BUTTON_FG
     hover_color TOKEN_COMPONENT_BUTTON_FG
     ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
-                    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
+    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
 

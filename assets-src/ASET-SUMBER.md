@@ -7,28 +7,50 @@ Kewajibannya ada di `docs/AGENTS.md` bagian 8 dan `docs/GOVERNANCE.md` bagian 8:
 - Aset mentah disimpan di `assets-src/`, **bukan** di `game/`.
 - Tidak boleh ada aset berhak cipta pihak lain tanpa lisensi yang jelas dan tercatat.
 - Font tidak boleh dimasukkan tanpa catatan lisensi; nama font di `design-token.json`
-  (Inter, Merriweather, JetBrains Mono) masih **asumsi** sampai baris lisensinya di bawah diisi.
+  (Inter, Merriweather, JetBrains Mono) masih **asumsi** sampai keputusan final di M10.
 
-> **Status: belum lengkap.** Baris berkolom `—` belum diisi dan **belum boleh** dipakai
-> sebagai pembenaran. Ketiga berkas font di `game/font/` masih *untracked* dan tidak boleh
-> di-commit sebelum kolom lisensinya terisi (lihat `MILESTONES.md` bagian 8 dan M10.2).
+---
 
-## Font (sudah ada di `game/font/`, lisensi belum dicatat)
+## 1. Font (lengkap — cocok hash, lisensi tercatat)
 
-| Berkas | Ukuran | SHA256 | Asal | Lisensi | Tanggal perolehan | Penyunting | Catatan |
-|---|---|---|---|---|---|---|---|
-| `Inter-VariableFont_opsz,wght.ttf` | 874.708 B | `0BE2399EA925F1F83FF974764761DA9860EC50742ED29A5D4C1FFD0C5C7AC3A8` | — | — | — | — | Variable font, sumbu `opsz,wght`. Cocokkan hash dengan berkas sumber resmi sebelum mengisi lisensi. |
-| `JetBrainsMono-VariableFont_wght.ttf` | 189.028 B | `192A3158A926768D1FA520164F0FB0F40A6AD085435AA854E43EB14CB40D1AAB` | — | — | — | — | Variable font, sumbu `wght`. |
-| `Merriweather-VariableFont_opsz,wdth,wght.ttf` | 4.598.556 B | `74F80C64C921EFA4557BE52E76608B25A36CB7EE8E9AAF1EC505DEB408EFE6A5` | — | — | — | — | Variable font, sumbu `opsz,wdth,wght`. Berkas terbesar (~4,5 MB) — tinjau bobot build web (M10.5). |
+Asal: bundel unduhan **Google Fonts** (variable font), disimpan pemilik proyek di
+`C:\Users\Hype GLK\Downloads\Inter,JetBrains_Mono,Merriweather\<keluarga>\`.
+Setiap keluarga membawa `README.txt` dan `OFL.txt`; teks lisensi lengkap disalin ke
+`assets-src/font-lisensi/`. Berkas dipakai **apa adanya** — tidak ada suntingan.
 
-**Yang harus diputuskan pemilik proyek untuk tiap baris:**
+| # | Berkas di `game/font/` | Ukuran | SHA256 | Asal | Lisensi | Tanggal | Penyunting | Catatan |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `Inter-VariableFont_opsz,wght.ttf` | 874.708 B | `0BE2399EA925F1F83FF974764761DA9860EC50742ED29A5D4C1FFD0C5C7AC3A8` | Google Fonts, keluarga Inter (`rsms/inter`) | **SIL OFL 1.1** (`OFL-Inter.txt`) | 2026-11-30 | pemilik proyek (tanpa suntingan) | Sumbu `opsz,wght`. Copyright 2020 The Inter Project Authors. |
+| 2 | `JetBrainsMono-VariableFont_wght.ttf` | 189.028 B | `192A3158A926768D1FA520164F0FB0F40A6AD085435AA854E43EB14CB40D1AAB` | Google Fonts, keluarga JetBrains Mono (`JetBrains/JetBrainsMono`) | **SIL OFL 1.1** (`OFL-JetBrainsMono.txt`) | 2026-11-30 | pemilik proyek (tanpa suntingan) | Sumbu `wght`. Copyright 2020 The JetBrains Mono Project Authors. |
+| 3 | `Merriweather-VariableFont_opsz,wdth,wght.ttf` | 4.598.556 B | `74F80C64C921EFA4557BE52E76608B25A36CB7EE8E9AAF1EC505DEB408EFE6A5` | Google Fonts, keluarga Merriweather (`EbenSorkin/Merriweather4`) | **SIL OFL 1.1** (`OFL-Merriweather.txt`) | 2026-11-30 | pemilik proyek (tanpa suntingan) | Sumbu `opsz,wdth,wght`. Copyright 2020 The Merriweather Project Authors, **dengan Reserved Font Name "Merriweather"**. |
 
-1. **Asal unduhan** (misalnya `fonts.google.com`, rilis GitHub `rsms/inter@…`), lengkap dengan versi rilis.
-2. **Lisensi** dan apakah izin penyematan/penyajian ulang dalam build web diperoleh.
-3. **Tanggal perolehan** dan siapa yang mengunduh/menyunting.
-4. Bila ingin mengganti variable font dengan static weight, catat alasannya di sini.
+Hash SHA256 di atas identik dengan berkas di folder sumber (diverifikasi 2026-11-30),
+jadi yang masuk `game/` adalah berkas asli, bukan turunan.
 
-## Gambar dan audio (belum ada aset, tabel disiapkan sejak awal)
+### Kewajiban OFL 1.1 yang harus dipenuhi kelak
+
+Lisensi ini **bukan** "bebas tanpa syarat". Catatan untuk milestone berikutnya:
+
+1. **Atribusi wajib.** Saat build dirilis, lisensi dan pemberitahuan hak cipta font harus
+   ikut (layar kredit dalam game atau halaman itch.io). Belum ada tempatnya —
+   jadwalkan di **M1** (layar kredit) atau **M12** (halaman rilis), jangan sampai terlewat.
+2. **Reserved Font Name.** Versi turunan tidak boleh memakai nama "Merriweather"
+   (dan nama lain yang ditentukan pemegang hak cipta). Projek ini memakai berkas asli
+   tanpa diubah, jadi aman.
+3. **Tidak boleh menjual font itu sendiri.** Font tidak boleh dijual berdiri sendiri;
+   memakainya sebagai bagian build game diperbolehkan.
+4. **Bobot build.** Merriweather ~4,5 MB dan Inter ~0,9 MB. Tiru batas "file >50MB tidak
+   di-cache" (`ARCHITECT.md` bagian 3) saat menambah aset lain; bila bobot jadi masalah
+   (M10.5), opsi mengganti variable font dengan static weight sudah tersedia di folder
+   sumber (`static/`) dan cukup dicatat ulang di tabel ini.
+
+Berkas `static/` dan `README.txt` di folder sumber sengaja **tidak** disalin ke repo:
+hanya berkas siap-build yang masuk `game/` (`AGENTS.md` bagian 5). Bila font final berganti,
+catat berkas baru di tabel ini dan hapus yang lama.
+
+---
+
+## 2. Gambar dan audio (belum ada aset, tabel disiapkan sejak awal)
 
 | Berkas | Jenis | Asal | Alat/pembuat | Lisensi | Tanggal | Penyunting | Keterangan |
 |---|---|---|---|---|---|---|---|

@@ -68,6 +68,7 @@ components:
     padding: "8px 24px"
     height: "48px"
     typography: "{typography.body}"
+    fontSize: "20px"
   button-primary-hover:
     backgroundColor: "{colors.primary-hover}"
   dialog-box:
@@ -85,9 +86,9 @@ components:
     padding: "24px"
     typography: "{typography.headline}"
   sticky-note:
-    backgroundColor: "{colors.warning}"
+    backgroundColor: "{colors.primary-hover}"
     textColor: "{colors.paper-foreground}"
-    rounded: "{rounded.none}"
+    rounded: "0px"
     padding: "16px"
     typography: "{typography.body}"
   hotspot:
@@ -143,7 +144,7 @@ The palette is anchored in ink (dark UI) and paper (dossier surfaces), with a si
 ### Meters (color-differentiated only, no labels or icons)
 - **Rationality Blue** (#3B82F6): Zayn's rationality meter fill — starts full, decreases on error.
 - **Rationality Low** (#60A5FA): rationality meter at low state.
-- **Fear Crimson** (#DC2626): Lily's fear meter fill — starts empty, increases on "Ask Lily". Also the dossier stamp color.
+- **Fear Crimson** (#DC2626): Lily's fear meter fill — starts empty, increases on "Ask Lily" and with each investigation action. Also the dossier stamp color.
 - **Fear High** (#F87171): fear meter at high state.
 - **Meter Track** (#1E2128): unfilled meter track, ink-dark.
 
@@ -185,10 +186,10 @@ This system uses **no shadows**. Depth is conveyed entirely through tonal layeri
 ## Shapes
 
 Form language is a dossier of rectangles with deliberate exceptions:
-- **Buttons and dialog boxes:** gently curved edges (4px sm radius) — approachable but formal.
+- **Buttons and dialog boxes:** gently curved edges (buttons 4px sm radius; dialog box 8px md radius, per `design-token.json`) — approachable but formal.
 - **Dossier cards:** gently curved edges (4px sm radius) with crease-border edges.
 - **Meters:** pill-shaped (9999px full radius) — the only fully rounded form, marking them as distinct measurement instruments.
-- **Sticky notes:** sharp corners (0px none radius) — temporary, utilitarian marks.
+- **Sticky notes:** sharp corners (0px radius) — temporary, utilitarian marks.
 - Borders are 1px crease lines (paper-border #C4B79B) on paper; dark separator (#2C303A) on ink. No colored border-left/right decoration above 1px.
 
 ## Components
@@ -197,7 +198,7 @@ For each component: shape, color assignment, states, and distinctive behavior.
 
 ### Buttons
 - **Shape:** gently curved (4px radius), minimum 48px height (touch floor).
-- **Primary:** Evidence Amber (#D97706) background, Electric Vault Black (#0B0C0E) text, padding 8px vertical / 24px horizontal, body typography at 20px. Hover shifts to Sticky Note Amber (#FCD34D).
+- **Primary:** Evidence Amber (#D97706) background, Electric Vault Black (#0B0C0E) text, padding 8px vertical / 24px horizontal, 20px control typography (`component.button.font-size` = `fontSize.sm`, not the 24px body level). Hover shifts to Sticky Note Amber (#FCD34D).
 - **Hover / Focus:** background color shift (Evidence Amber → Sticky Note Amber); no shadow, no transform — color is the only state signal.
 - **Secondary / Ghost:** not yet defined in the token system; do not invent.
 
@@ -239,4 +240,4 @@ Content Warning screen: Electric Vault Black (#0B0C0E) background, Primary Text 
 
 ---
 
-*Generated from `design-token.json` (3-layer: primitive → semantic → component) and `PRODUCT.md` brand commitments. Re-run `/impeccable document` after implementation changes to refresh tokens. The `.impeccable/design.json` sidecar carries the renderable component snippets and tonal ramps for the live design panel.*
+*Generated from `design-token.json` (3-layer: primitive → semantic → component) and `PRODUCT.md` brand commitments — both live at the repository root, as does the `.impeccable/design.json` sidecar referenced here. Re-run `/impeccable document` after implementation changes to refresh tokens. Bahasa dokumen ini masih Inggris sambil keputusan bahasa dokumentasi (`GOVERNANCE.md` bagian 14 butir 9) masih terbuka; bila perusahaan memilih Indonesia, terjemahan dimasukkan sekaligus dengan keputusan itu, bukan sekarang.*

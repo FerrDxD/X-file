@@ -25,8 +25,16 @@ style gui_text:
     properties gui.text_properties("interface")
 
 
+## Tombol ######################################################################
+##
+## Latar tombol bawaan (gui/button/*.png) diganti warna token: permukaan gelap
+## saat diam, permukaan terangkat saat kena kursor. Warna teks tetap dari
+## gui.button_text_*_color yang sudah memakai token lewat gui.rpy (M1.2).
+## Sudut membulat dan tekstur kertas menunggu aset M10.
 style button:
     properties gui.button_properties("button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
 
 style button_text is gui_text:
     properties gui.text_properties("button")
@@ -40,40 +48,44 @@ style prompt_text is gui_text:
     properties gui.text_properties("prompt")
 
 
+## Bilah, bilah guler, dan geser: gambar gui/*.png bawaan diganti warna token.
+## left_bar/top_bar = bagian terisi (amber aksen), base/right = jalur kosong
+## (permukaan gelap). Ukurannya sudah dibuat minimal 48px di gui.rpy demi target
+## sentuh (PRD bagian 9). Efek meteran sendiri milik M5, bukan gaya ini.
 style bar:
     ysize gui.bar_size
-    left_bar Frame("gui/bar/left.png", gui.bar_borders, tile=gui.bar_tile)
-    right_bar Frame("gui/bar/right.png", gui.bar_borders, tile=gui.bar_tile)
+    left_bar Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+    right_bar Solid(TOKEN_PRIMITIVE_COLOR_INK__800)
 
 style vbar:
     xsize gui.bar_size
-    top_bar Frame("gui/bar/top.png", gui.vbar_borders, tile=gui.bar_tile)
-    bottom_bar Frame("gui/bar/bottom.png", gui.vbar_borders, tile=gui.bar_tile)
+    top_bar Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+    bottom_bar Solid(TOKEN_PRIMITIVE_COLOR_INK__800)
 
 style scrollbar:
     ysize gui.scrollbar_size
-    base_bar Frame("gui/scrollbar/horizontal_[prefix_]bar.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/scrollbar/horizontal_[prefix_]thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
+    base_bar Solid(TOKEN_PRIMITIVE_COLOR_INK__800)
+    thumb Solid(TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND)
 
 style vscrollbar:
     xsize gui.scrollbar_size
-    base_bar Frame("gui/scrollbar/vertical_[prefix_]bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    base_bar Solid(TOKEN_PRIMITIVE_COLOR_INK__800)
+    thumb Solid(TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND)
 
 style slider:
     ysize gui.slider_size
-    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/horizontal_[prefix_]thumb.png"
+    base_bar Solid(TOKEN_PRIMITIVE_COLOR_INK__800)
+    thumb Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
 
 style vslider:
     xsize gui.slider_size
-    base_bar Frame("gui/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/vertical_[prefix_]thumb.png"
+    base_bar Solid(TOKEN_PRIMITIVE_COLOR_INK__800)
+    thumb Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
 
 
 style frame:
     padding gui.frame_borders.padding
-    background Frame("gui/frame.png", gui.frame_borders, tile=gui.frame_tile)
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
 
 
 
@@ -130,13 +142,16 @@ style namebox is default
 style namebox_label is say_label
 
 
+## Kotak dialog dan kotak nama: gambar gui/textbox.png dan gui/namebox.png
+## diganti warna token (permukaan gelap) sebagai placeholder; tekstur kertas
+## berkas kasus datang dengan aset M10.
 style window:
     xalign 0.5
     xfill True
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
 
 style namebox:
     xpos gui.name_xpos
@@ -145,8 +160,8 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
-    padding gui.namebox_borders.padding
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    padding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
 
 style say_label:
     properties gui.text_properties("name", accent=True)
@@ -353,18 +368,65 @@ style navigation_button_text:
 
 screen main_menu():
 
+    ## Menu utama (M1.2). Susunan mengikuti rancangan pemilik proyek
+    ## (main-menu.html): nama lembaga + judul besar di kiri bawah, daftar menu
+    ## lurus kanan di kanan bawah. Tombol hanya yang dicantumkan FR-02 (mulai,
+    ## muat, pengaturan) — galeri akhir (FR-15) dan kredit menunggu keputusan
+    ## lain, dan tombol Keluar perlu diuji di web lebih dulu (ARCHITECT bagian 3).
+    ##
+    ## Latar memakai warna gelap dari token sebagai placeholder: foto latar pada
+    ## rancangan HTML berasal dari tautan pihak ketiga yang lisensinya belum
+    ## tercatat, jadi tidak masuk repo (AGENTS.md bagian 8). Aset latar final
+    ## dibuat di M10.
+    ##
+    ## Semua warna dan ukuran dibaca dari game/ui/tokens.rpy (aturan M1.5).
+
     ## Ini Memastikan Layar Menu Yang Lain Telah Di Timpa
     tag menu
 
-    add gui.main_menu_background
-
-    ## Frame kosong ini menggelap di menu utama.
     frame:
-        style "main_menu_frame"
+        background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+        xfill True
+        yfill True
+        padding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
 
-    ## Pernyataan 'use' mengikutsertakan layar lain ke layar ini. Isi sebenarnya
-    ## dari menu utama adalah layar navigasi.
-    use navigation
+        vbox:
+            xfill True
+            yfill True
+            yalign 1.0
+
+            hbox:
+                xfill True
+                yfill True
+                spacing int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+
+                ## Kiri bawah: nama lembaga lalu judul
+                vbox:
+                    xalign 0.0
+                    yalign 1.0
+                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+
+                    text "INVESTIGASI HAL MISTIS (IHM)":
+                        style "menu_utama_label"
+
+                    text "BERKAS MISTIS":
+                        style "menu_utama_judul"
+
+                ## Kanan bawah: daftar menu lurus kanan
+                vbox:
+                    xalign 1.0
+                    yalign 1.0
+                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                    style_prefix "menu_utama"
+
+                    textbutton _("MULAI BARU"):
+                        action Start()
+
+                    textbutton _("MUAT GAME"):
+                        action ShowMenu("load")
+
+                    textbutton _("PENGATURAN"):
+                        action ShowMenu("preferences")
 
     if gui.show_name:
 
@@ -384,11 +446,47 @@ style main_menu_text is gui_text
 style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
-style main_menu_frame:
-    xsize 420
-    yfill True
+## Gaya menu utama (M1.2). Semua nilai dari token (M1.5); token berbentuk
+## string ("48px") sementara sebagian properti Ren'Py butuh angka, jadi dipakai
+## int(TOKEN_...[:-2]) — dievaluasi saat gaya dipakai, bukan saat berkas
+## di-init, agar tidak bergantung pada urutan pemuatan berkas.
+##
+## Judul memakai Merriweather (font berkas) dan label/menu memakai Inter, sesuai
+## rancangan font proyek. Rasa "mesin tik" (Special Elite) pada rancangan HTML
+## sengaja tidak ditiru: JetBrains Mono hanya untuk data, bukan kostum teknis
+## (DESIGN.md), dan menambah font baru adalah keputusan yang belum diambil.
 
-    background "gui/overlay/main_menu.png"
+style menu_utama_label is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    color TOKEN_PRIMITIVE_COLOR_AMBER__300
+    yalign 1.0
+
+style menu_utama_judul is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
+    size int(TOKEN_PRIMITIVE_FONTSIZE__3XL[:-2])
+    color TOKEN_PRIMITIVE_COLOR_PAPER__50
+    yalign 1.0
+
+## Tombol teks murni: latar transparan, warna teks berubah saat kena kursor
+## (abu-abu redup menjadi amber). Padding-y 12px, bukan component.button.padding-y
+## (8px), karena target sentuh minimum proyek 48px (PRD bagian 9). Ketegangan
+## token ini dicatat untuk diputuskan di design-token.json (M1.4).
+style menu_utama_button is button:
+    background None
+    hover_background None
+    idle_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
+    hover_color TOKEN_SEMANTIC_COLOR_PRIMARY
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    padding (int(TOKEN_PRIMITIVE_SPACING__3[:-2]), int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
+    xalign 1.0
+
+style menu_utama_button_text is button_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    textalign 1.0
+    xalign 1.0
 
 style main_menu_vbox:
     xalign 1.0
@@ -505,7 +603,7 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    background "gui/overlay/game_menu.png"
+    background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
 
 style game_menu_navigation_frame:
     xsize 420
@@ -718,11 +816,25 @@ style page_button:
 style page_button_text:
     properties gui.text_properties("page_button")
 
+## Slot simpan/muat dibuat seperti kartu berkas kasus: permukaan kertas
+## (component.dossier-card) di atas latar tinta, teks tinta cetak, tepi garis
+## lipatan kertas. Ini mengikuti aturan "Paper over Ink" (DESIGN.md): kertas
+## selalu di atas tinta, bukan sebaliknya. Gambar mini (screenshot) tetap
+## berjalan normal karena hanya ditumpuk di dalam tombol.
 style slot_button:
     properties gui.button_properties("slot_button")
+    background Solid(TOKEN_COMPONENT_DOSSIER_CARD_BG)
+    hover_background Solid(TOKEN_COMPONENT_DOSSIER_CARD_BORDER)
+    idle_color TOKEN_COMPONENT_DOSSIER_CARD_FG
+    hover_color TOKEN_COMPONENT_DOSSIER_CARD_FG
+    padding int(TOKEN_COMPONENT_DOSSIER_CARD_PADDING[:-2])
+    xsize 414
+    ysize 309
 
 style slot_button_text:
     properties gui.text_properties("slot_button")
+    color TOKEN_COMPONENT_DOSSIER_CARD_FG
+    hover_color TOKEN_COMPONENT_DOSSIER_CARD_FG
 
 
 ## Layar preferensi/opsi #######################################################

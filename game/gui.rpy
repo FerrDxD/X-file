@@ -25,72 +25,88 @@ define config.check_conflicting_properties = True
 ##
 ## Warna text pada antarmuka.
 
+## Warna #######################################################################
+##
+## Nilai-nilai di bawah diambil dari token proyek (game/ui/tokens.rpy, hasil
+## generator dari design-token.json) — M1.2, aturan M1.5: tidak ada warna yang
+## ditulis langsung di luar token. Token berbentuk string ("#0B0C0E"), jadi
+## dipakai apa adanya untuk properti warna.
+
 ## Warna aksen yang digunakan sepanjang interface sampai pewarnaan text.
-define gui.accent_color = '#cc6600'
+define gui.accent_color = TOKEN_SEMANTIC_COLOR_PRIMARY
 
 ## Warna yang di gunakan untuk warna tombol text jika di pilih atau di tekan.
-define gui.idle_color = '#888888'
+define gui.idle_color = TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
 
 ## Warna kecil yang di gunakan untuk text kecil, yang membutuhkan lebih terang/
 ## lebih gelap untuk mencapai efek yang sama
-define gui.idle_small_color = '#aaaaaa'
+define gui.idle_small_color = TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
 
 ## Warna yang di gunakan untuk tombol dan bar yang di pilih.
-define gui.hover_color = '#e0a366'
+define gui.hover_color = TOKEN_SEMANTIC_COLOR_PRIMARY
 
 ## Warna yang digunakan untuk text tombol ketika di pijit tapi tidak di fokus.
 ## Tombol di pilih jika terdapat di layar saat ini atau value preferensi.
-define gui.selected_color = '#ffffff'
+define gui.selected_color = TOKEN_SEMANTIC_COLOR_FOREGROUND
 
 ## Warna yang di gunakan untuk tombol text ketika tidak bisa di pilih.
-define gui.insensitive_color = '#8888887f'
+define gui.insensitive_color = TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND + '7f'
 
 ## Warna yang di gunakan untuk beberapa bagian dari bar yang tidak terisi. Ini
 ## tidak di gunakan secara langsung, Tapi di gunakan ketika me regenerasi file
 ## gambar bar.
-define gui.muted_color = '#512800'
-define gui.hover_muted_color = '#7a3d00'
+define gui.muted_color = TOKEN_PRIMITIVE_COLOR_INK__800
+define gui.hover_muted_color = TOKEN_PRIMITIVE_COLOR_INK__700
 
 ## Warna yang di gunakan untuk dialog dan text pilihan menu.
-define gui.text_color = '#ffffff'
-define gui.interface_text_color = '#ffffff'
+define gui.text_color = TOKEN_SEMANTIC_COLOR_FOREGROUND
+define gui.interface_text_color = TOKEN_SEMANTIC_COLOR_FOREGROUND
 
 
 ## Font dan ukuran Font ########################################################
 
 ## Font yang digunakan untuk text in-game.
-define gui.text_font = "DejaVuSans.ttf"
+## Font proyek (M1.2): Inter untuk teks/UI, Merriweather untuk suara berkas
+## (nama karakter). Sumber dan lisensi OFL 1.1: assets-src/ASET-SUMBER.md.
+## Catatan: ketiganya variable font; bila rendering web bermasalah, alternatif
+## static weight-nya ada di folder unduhan pemilik proyek.
+define gui.text_font = "font/Inter-VariableFont_opsz,wght.ttf"
 
 ## Font yang di gunakan untuk nama karakter.
-define gui.name_text_font = "DejaVuSans.ttf"
+define gui.name_text_font = "font/Merriweather-VariableFont_opsz,wdth,wght.ttf"
 
 ## Font yang digunakan untuk text di luar permainan.
-define gui.interface_text_font = "DejaVuSans.ttf"
+define gui.interface_text_font = "font/Inter-VariableFont_opsz,wght.ttf"
 
-## Ukuran normal dialog text.
-define gui.text_size = 33
+## Ukuran teks mengikuti token tipografi (design-token.json): body 24px,
+## kontrol kecil 20px, caption 16px, judul 56px. Token berbentuk string
+## ("24px") sementara Ren'Py butuh angka, jadi dipakai int(TOKEN_...[:-2]).
+define gui.text_size = int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
 
 ## Ukuran dari nama karakter.
-define gui.name_text_size = 45
+define gui.name_text_size = int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
 
 ## Ukuran text antarmuka permainan.
-define gui.interface_text_size = 33
+define gui.interface_text_size = int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
 
 ## Ukuran label di antarmuka permainan.
-define gui.label_text_size = 36
+define gui.label_text_size = int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
 
 ## Ukuran dari text di layar notifikasi.
-define gui.notify_text_size = 24
+define gui.notify_text_size = int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
 
 ## Ukuran judul permainan.
-define gui.title_text_size = 75
+define gui.title_text_size = int(TOKEN_PRIMITIVE_FONTSIZE__3XL[:-2])
 
 
 ## Menu utama dan Menu permainan. ##############################################
 
-## Gambar yang di gunakan untuk Menu utama dan Menu permainan.
-define gui.main_menu_background = "gui/main_menu.png"
-define gui.game_menu_background = "gui/game_menu.png"
+## Latar menu utama dan menu permainan. Berkas gui/*.png bawaan Ren'Py tidak
+## dipakai: latarnya dibuat dari token (ink gelap) sebagai placeholder, mengikuti
+## aturan "Paper over Ink" — permukaan kertas di atas latar tinta (DESIGN.md).
+## Aset latar final dibuat di M10 (AGENTS.md bagian 8).
+define gui.main_menu_background = Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+define gui.game_menu_background = Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
 
 
 ## Dialog ######################################################################
@@ -148,8 +164,13 @@ define gui.dialogue_text_xalign = 0.0
 
 ## Lebar dan tinggi tombol, dalam piksel. Jika tidak ada, Ren'Py akan menghitung
 ## ukuran.
+##
+## Tinggi minimum diambil dari token touchTarget.min (48px) supaya SETIAP tombol
+## teks di menu aman disentuh di HP (PRD bagian 9, AGENTS.md bagian 5).
+## Tombol bertipe khusus (slot, pilihan, dll.) punya ukurannya sendiri, jadi
+## nilai ini hanya jadi tanah bawah umum.
 define gui.button_width = None
-define gui.button_height = None
+define gui.button_height = int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
 
 ## Batas di setiap sisi tombol, dalam urutan kiri, atas, kanan, bawah.
 define gui.button_borders = Borders(6, 6, 6, 6)
@@ -256,22 +277,26 @@ define gui.skip_ypos = 15
 define gui.notify_ypos = 68
 
 ## Jarak spasi di antara pilihan menu.
-define gui.choice_spacing = 33
+## Jarak dan ukuran sentuh memakai token (touchTarget.min 48px,
+## touchTarget.comfortable 64px, spacing). Target minimum 48px adalah syarat
+## PRD bagian 9 dan AGENTS.md bagian 5; untuk itu slider/scrollbar dibuat
+## minimal 48px, bukan 18–38px bawaan Ren'Py.
+define gui.choice_spacing = int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
 
 ## Buttons in the navigation section of the main and game menus.
-define gui.navigation_spacing = 6
+define gui.navigation_spacing = int(TOKEN_PRIMITIVE_SPACING__3[:-2])
 
 ## Mengontrol jumlah spasi di antara preferensi.
-define gui.pref_spacing = 15
+define gui.pref_spacing = int(TOKEN_PRIMITIVE_SPACING__6[:-2])
 
 ## Mengontrol jumlah spasi di antara tombol preferensi.
-define gui.pref_button_spacing = 0
+define gui.pref_button_spacing = int(TOKEN_PRIMITIVE_SPACING__2[:-2])
 
 ## Jarak antara tombol halaman file.
-define gui.page_spacing = 0
+define gui.page_spacing = int(TOKEN_PRIMITIVE_SPACING__3[:-2])
 
 ## Jarak antara slot file.
-define gui.slot_spacing = 15
+define gui.slot_spacing = int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
 ## posisi text menu utama.
 define gui.main_menu_text_xalign = 1.0
@@ -307,9 +332,9 @@ define gui.frame_tile = False
 
 ## Ketinggian bilah horizontal, bilah gulir, dan penggeser. Lebar bilah
 ## vertikal, bilah gulir, dan penggeser.
-define gui.bar_size = 38
-define gui.scrollbar_size = 18
-define gui.slider_size = 38
+define gui.bar_size = int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+define gui.scrollbar_size = int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+define gui.slider_size = int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
 
 ## Benar jika gambar batang harus diubin. Salah jika gambar harus diskalakan
 ## secara linier.

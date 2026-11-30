@@ -254,8 +254,12 @@ define gui.slot_button_text_selected_idle_color = gui.selected_color
 define gui.slot_button_text_selected_hover_color = gui.hover_color
 
 ## Lebar dan tinggi gambar mini yang digunakan oleh slot penyimpanan.
-define config.thumbnail_width = 384
-define config.thumbnail_height = 216
+## Ukurannya dibuat pas dengan ruang dalam kartu berkas kasus: kartu 414×309
+## dengan padding 24px menyisakan 366×261, dan rasio tangkapan layar 16:9
+## sehingga tinggi 206px. Sebelumnya 384 px, lebih lebar dari ruang kartu
+## sehingga gambir mini meluber keluar tepi kertas.
+define config.thumbnail_width = 366
+define config.thumbnail_height = 206
 
 ## Jumlah kolom dan baris dalam kisi-kisi slot penyimpanan.
 define gui.file_slot_cols = 3

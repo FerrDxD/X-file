@@ -327,6 +327,8 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
@@ -375,6 +377,8 @@ style quick_menu:
 
 style quick_button:
     properties gui.button_properties("quick_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
@@ -441,6 +445,8 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
@@ -898,6 +904,8 @@ style page_label_text:
 
 style page_button:
     properties gui.button_properties("page_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
 
 style page_button_text:
     properties gui.text_properties("page_button")
@@ -907,6 +915,11 @@ style page_button_text:
 ## lipatan kertas. Ini mengikuti aturan "Paper over Ink" (DESIGN.md): kertas
 ## selalu di atas tinta, bukan sebaliknya. Gambar mini (screenshot) tetap
 ## berjalan normal karena hanya ditumpuk di dalam tombol.
+## Ukuran kartu hanya dari gui.slot_button_width/_height (satu sumber kebenaran):
+## dulu nomor 414/309 ditulis ulang di sini dan bisa berbeda dari gui.rpy.
+## padding sengaja memakai token dossier-card, bukan gui.slot_button_borders.
+## Gambar mini disesuaikan di gui.rpy (config.thumbnail_*) agar muat di dalam
+## ruang kartu setelah padding, jadi gambarnya tidak meluber keluar tepi kertas.
 style slot_button:
     properties gui.button_properties("slot_button")
     background Solid(TOKEN_COMPONENT_DOSSIER_CARD_BG)
@@ -914,8 +927,6 @@ style slot_button:
     idle_color TOKEN_COMPONENT_DOSSIER_CARD_FG
     hover_color TOKEN_COMPONENT_DOSSIER_CARD_FG
     padding int(TOKEN_COMPONENT_DOSSIER_CARD_PADDING[:-2])
-    xsize 414
-    ysize 309
 
 style slot_button_text:
     properties gui.text_properties("slot_button")
@@ -1064,6 +1075,8 @@ style radio_vbox:
 
 style radio_button:
     properties gui.button_properties("radio_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     foreground "gui/button/radio_[prefix_]foreground.png"
 
 style radio_button_text:
@@ -1074,6 +1087,8 @@ style check_vbox:
 
 style check_button:
     properties gui.button_properties("check_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     foreground "gui/button/check_[prefix_]foreground.png"
 
 style check_button_text:
@@ -1084,6 +1099,8 @@ style slider_slider:
 
 style slider_button:
     properties gui.button_properties("slider_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     yalign 0.5
     left_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
@@ -1331,6 +1348,8 @@ style help_text is gui_text
 
 style help_button:
     properties gui.button_properties("help_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     xmargin int(TOKEN_PRIMITIVE_SPACING__3[:-2])
 
 style help_button_text:
@@ -1411,6 +1430,8 @@ style confirm_prompt_text:
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
@@ -1622,6 +1643,8 @@ style nvl_thought:
 
 style nvl_button:
     properties gui.button_properties("nvl_button")
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     xpos gui.nvl_button_xpos
     xanchor gui.nvl_button_xalign
 

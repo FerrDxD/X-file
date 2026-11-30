@@ -140,7 +140,7 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 ### M0 — Fondasi proyek dan pipeline web
 
 - [ ] **M0.1** Inisialisasi proyek Ren'Py dengan versi yang dikunci.
-- [ ] **M0.2** Buat struktur folder sesuai `ARCHITECT.md` bagian 4 dan `.gitignore`.
+- [x] **M0.2** Buat struktur folder sesuai `ARCHITECT.md` bagian 4 dan `.gitignore`. → selesai 2026-11-30: `game/core/`, `game/cases/case01/`, `game/images/{bg,sprite,ui}/`, `game/audio/{music,sfx,ambient}/` dibuat sebagai direktori ber-`.gitkeep` (tanpa berkas `.rpy` kosong, sesuai R6); `.gitignore` mendapat `__pycache__/`, `*.pyc`, dan artefak build web. `game/font/` belum di-commit karena catatan lisensinya belum ada.
 - [ ] **M0.3** `characters.rpy` (Zayn, Lily, sebutan "Koordinator" tanpa nama, dan NPC). → butuh M0.1
 - [ ] **M0.4** `script.rpy` sebagai titik masuk: `label start` → `splashscreen` (sementara sebagai stub, R6). → butuh M0.3
 - [ ] **M0.5** Build web kosong berhasil dan terunggah ke halaman itch.io privat. → butuh M0.1–M0.4

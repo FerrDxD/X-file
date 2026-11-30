@@ -14,7 +14,8 @@ label start:
     return
 
 label splashscreen:
-    # Stub sementara (R6). M1.3 mengganti isinya dengan screen peringatan_konten
-    # (docs/ARCHITECT.md bagian 7.9). Interaksi pertama inilah yang memungkinkan
-    # audio berbunyi di build web (docs/ARCHITECT.md bagian 3); jangan dihapus.
+    # Peringatan konten wajib (FR-01, M1.3). Interaksi pertama pemain di layar
+    # ini-lah yang memungkinkan audio berbunyi di build web (ARCHITECT bagian 3);
+    # jangan dihapus atau dilemahkan (AGENTS.md bagian 7.2).
+    call screen peringatan_konten
     return

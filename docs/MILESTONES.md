@@ -143,13 +143,13 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 - [x] **M0.2** Buat struktur folder sesuai `ARCHITECT.md` bagian 4 dan `.gitignore`. → selesai 2026-11-30: `game/core/`, `game/cases/case01/`, `game/images/{bg,sprite,ui}/`, `game/audio/{music,sfx,ambient}/` dibuat sebagai direktori ber-`.gitkeep` (tanpa berkas `.rpy` kosong, sesuai R6); `.gitignore` mendapat `__pycache__/`, `*.pyc`, dan artefak build web. `game/font/` belum di-commit karena catatan lisensinya belum ada.
 - [x] **M0.3** `characters.rpy` (Zayn, Lily, sebutan "Koordinator" tanpa nama, dan NPC). → butuh M0.1 → selesai 2026-11-30: `z`, `l`, `koordinator`, dan `suhendra` didefinisikan. "Koordinator" hanya sebutan netral — tanpa sprite, tanpa nama (PRD bagian 4.2 dan 15.4). Tanpa warna per karakter; warna mengikuti token UI milik M1.
 - [x] **M0.4** `script.rpy` sebagai titik masuk: `label start` → `splashscreen` (sementara sebagai stub, R6). → butuh M0.3 → selesai 2026-11-30: scaffold starter Ren'Py (`define e`, `image bg blck`, dialog "Kamu telah membuat game Ren'Py baru") dibuang; `label start` memanggil `splashscreen`; `splashscreen` masih stub kosong untuk diganti layar peringatan konten di M1.3.
-- [ ] **M0.5** Build web kosong berhasil dan terunggah ke halaman itch.io privat. → butuh M0.1–M0.4
+- [ ] **M0.5** Build web kosong berhasil dan terunggah ke halaman itch.io privat. → butuh M0.1–M0.4 → **sebagian (2026-11-30):** lint bersih dan `renpy.exe --compile` berhasil (tanpa `errors.txt`/`traceback.txt`); **belum** — build web hanya bisa lewat Launcher (CLI 8.5.3 tidak menyediakannya, `AGENTS.md` bagian 4), lalu unggah ke itch.io privat dan uji di satu browser HP. Tiga langkah terakhir milik pemilik proyek.
 - **Selesai bila:** lint bersih, game kosong berjalan, dan build web berhasil dimainkan di browser desktop **dan** satu browser HP.
 - **Alasan di awal:** risiko terbesar proyek ini adalah build web (Beta); jebakan di sini harus ketahuan sebelum ada konten.
 
 ### M1 — Token desain dan UI dasar
 
-- [ ] **M1.1** `design-token.json` dan `tools/gen_tokens.py` menghasilkan `ui/tokens.rpy`. → butuh M0.2
+- [x] **M1.1** `design-token.json` dan `tools/gen_tokens.py` menghasilkan `ui/tokens.rpy`. → butuh M0.2 → selesai 2026-11-30: `tools/gen_tokens.py` menghasilkan `game/ui/tokens.rpy` 267 baris / 127 token; hasil generator **identik** dengan berkas yang ada di repo (0 selisih, mode `--check` = OK).
 - [ ] **M1.2** Menu utama, simpan/muat, pengaturan (kecepatan teks, volume terpisah, skip, ukuran teks).
 - [ ] **M1.3** Layar peringatan konten dan `splashscreen`. → butuh M1.1
 - [ ] **M1.4** Ukuran target sentuh sesuai token.

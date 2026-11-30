@@ -21,7 +21,8 @@ screen peringatan_konten():
 
     frame:
         background Solid(TOKEN_COMPONENT_CONTENT_WARNING_BG)
-        padding int(TOKEN_COMPONENT_CONTENT_WARNING_PADDING[:-2])
+        xpadding int(TOKEN_COMPONENT_CONTENT_WARNING_PADDING[:-2])
+        ypadding int(TOKEN_COMPONENT_CONTENT_WARNING_PADDING[:-2])
         xfill True
         yfill True
 
@@ -47,7 +48,8 @@ screen peringatan_konten():
             # latarnya dibuat oleh frame pembungkus.
             frame:
                 background TOKEN_COMPONENT_STICKY_NOTE_BG
-                padding int(TOKEN_COMPONENT_STICKY_NOTE_PADDING[:-2])
+                xpadding int(TOKEN_COMPONENT_STICKY_NOTE_PADDING[:-2])
+                ypadding int(TOKEN_COMPONENT_STICKY_NOTE_PADDING[:-2])
 
                 text "Permainan ini ditujukan untuk pemain berusia 17 tahun ke atas.":
                     color TOKEN_COMPONENT_STICKY_NOTE_FG
@@ -86,7 +88,8 @@ style peringatan_button is button:
     hover_background TOKEN_COMPONENT_BUTTON_HOVER_BG
     idle_color TOKEN_COMPONENT_BUTTON_FG
     hover_color TOKEN_COMPONENT_BUTTON_FG
-    padding (int(TOKEN_PRIMITIVE_SPACING__3[:-2]), int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2]))
+    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
+                    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
 

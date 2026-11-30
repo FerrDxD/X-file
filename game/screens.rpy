@@ -247,7 +247,8 @@ style namebox:
     ysize gui.namebox_height
 
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
-    padding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
 
 style say_label:
     properties gui.text_properties("name", accent=True)
@@ -480,7 +481,8 @@ screen main_menu():
         background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
         xfill True
         yfill True
-        padding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+        xpadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+        ypadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
 
         vbox:
             xfill True
@@ -571,7 +573,8 @@ style menu_utama_button is button:
     hover_color TOKEN_SEMANTIC_COLOR_PRIMARY
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-    padding (int(TOKEN_PRIMITIVE_SPACING__3[:-2]), int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
+    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
     xalign 1.0
 
 style menu_utama_button_text is button_text:
@@ -926,7 +929,8 @@ style slot_button:
     hover_background Solid(TOKEN_COMPONENT_DOSSIER_CARD_BORDER)
     idle_color TOKEN_COMPONENT_DOSSIER_CARD_FG
     hover_color TOKEN_COMPONENT_DOSSIER_CARD_FG
-    padding int(TOKEN_COMPONENT_DOSSIER_CARD_PADDING[:-2])
+    xpadding int(TOKEN_COMPONENT_DOSSIER_CARD_PADDING[:-2])
+    ypadding int(TOKEN_COMPONENT_DOSSIER_CARD_PADDING[:-2])
 
 style slot_button_text:
     properties gui.text_properties("slot_button")

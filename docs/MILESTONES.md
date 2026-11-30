@@ -150,7 +150,7 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 ### M1 — Token desain dan UI dasar
 
 - [x] **M1.1** `design-token.json` dan `tools/gen_tokens.py` menghasilkan `ui/tokens.rpy`. → butuh M0.2 → selesai 2026-11-30: `tools/gen_tokens.py` menghasilkan `game/ui/tokens.rpy` 267 baris / 127 token; hasil generator **identik** dengan berkas yang ada di repo (0 selisih, mode `--check` = OK).
-- [ ] **M1.2** Menu utama, simpan/muat, pengaturan (kecepatan teks, volume terpisah, skip, ukuran teks).
+- [x] **M1.2** Menu utama, simpan/muat, pengaturan (kecepatan teks, volume terpisah, skip, ukuran teks). → selesai 2026-11-30: menu utama mengikuti rancangan `main-menu.html` (judul Merriweather kiri bawah, menu lurus kanan, 3 tombol FR-02); tema token diterapkan ke tombol, bilah, geser, kotak dialog, dan kartu slot simpan/muat (kertas berkas kasus); ukuran teks pemain dibuat sebagai keputusan A10 di `ARCHITECT.md` karena Ren'Py 8.5.3 tidak punya preferensi bawaan.
 - [ ] **M1.3** Layar peringatan konten dan `splashscreen`. → butuh M1.1
 - [ ] **M1.4** Ukuran target sentuh sesuai token.
 - [ ] **M1.5** Periksa tidak ada warna atau ukuran yang ditulis langsung di luar token. → butuh M1.2–M1.4

@@ -10,7 +10,17 @@
 label start:
     call splashscreen
 
+    # Terapkan ukuran teks yang tersimpan di save (PRD bagian 9);
+    # mekanismenya ada di screens.rpy, bagian "Ukuran teks pemain".
+    $ terapkan_ukuran_teks()
+
     # Kasus 1 masuk di sini pada M9 (cases/case01/b0_penugasan.rpy).
+    return
+
+## Dipanggil Ren'Py setiap kali save dimuat: ukuran teks ikut save, jadi
+## perlu diterapkan ulang setelah pemuatan (PRD bagian 9).
+label after_load:
+    $ terapkan_ukuran_teks()
     return
 
 label splashscreen:

@@ -88,6 +88,92 @@ style frame:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
 
 
+## Ukuran teks pemain #########################################################
+##
+## PRD bagian 9 (aksesibilitas) mensyaratkan "ukuran teks bisa diatur".
+## Ren'Py 8.5.3 tidak punya preferensi ukuran teks bawaan: preferences.font_size
+## hanya mengatur ketebalan karet penulisan, dan tidak ada API pengikat
+## style-preferences. Karena itu mekanismenya dibuat di sini (M1.2):
+##
+##   1. ukuran teks inti dibaca sekali dari token saat init,
+##   2. pemain memilih KECIL / SEDANG / BESAR di layar pengaturan,
+##   3. ukuran gaya teks inti diskalakan, lalu layar disegarkan ulang.
+##
+## Keputusan ini dicatat di docs/ARCHITECT.md (A10) karena menyentuh cara tema
+## bekerja. Bila Ren'Py kelak menawarkan mekanisme resmi, ganti yang ini dan
+## hapus catatannya — jangan biarkan dua mekanisme hidup bersamaan (R2).
+##
+## Catatan tempat: `default ukuran_teks` seharusnya pindah ke core/state.rpy saat
+## M2 membuatnya (state yang berubah tinggal di modul pemiliknya, R1/R8). Sampai
+## itu, ia tinggal di sini bersama layar yang memakainya.
+
+default ukuran_teks = "sedang"
+
+## Skala tiap tingkat. Titik awal, satu tempat saja; jangan menyalin angka ini
+## ke layar atau ke tengah skrip (aturan angka penyeimbang tetap di satu modul).
+define SKALA_UKURAN_TEKS = {
+    "kecil": 0.85,
+    "sedang": 1.0,
+    "besar": 1.15,
+}
+
+## Gaya teks yang dirasakan pemain, bukan teks antarmuka Ren'Py internal.
+## Nama-nama ini mengikuti gaya yang sudah ada di gui.rpy dan screens.rpy.
+define GAYA_TEKS_PEMAIN = (
+    "say_dialogue",
+    "say_label",
+    "gui_text",
+    "button_text",
+    "label_text",
+    "choice_button_text",
+    "slot_button_text",
+    "page_label_text",
+    "pref_label_text",
+    "history_text",
+    "nvl_dialogue",
+    "about_text",
+    "notify_text",
+)
+
+init python:
+    ## Ukuran dasar dibaca sekali, sebelum perubahan apa pun, supaya penskalaan
+    ## tidak pernah bertumpuk (skala dikalikan dari ukuran asli, bukan dari
+    ## ukuran yang sudah pernah diskalakan).
+    BASIS_UKURAN_TEKS = {}
+
+    for _nama in GAYA_TEKS_PEMAIN:
+        _gaya = renpy.style.get_style(_nama)
+        if _gaya is not None and _gaya.size is not None:
+            BASIS_UKURAN_TEKS[_nama] = _gaya.size
+
+    def terapkan_ukuran_teks(nilai=None):
+        """Terapkan ukuran teks sesuai pilihan pemain (PRD bagian 9)."""
+        if nilai is None:
+            nilai = ukuran_teks
+
+        skala = SKALA_UKURAN_TEKS.get(nilai, 1.0)
+
+        for nama, basis in BASIS_UKURAN_TEKS.items():
+            renpy.style.get_style(nama).size = max(1, int(round(basis * skala)))
+
+        renpy.restart_interaction()
+
+
+    class PilihUkuranTeks(object):
+        """Aksi pilih ukuran teks; laporan selected untuk gaya tombol radio."""
+
+        def __init__(self, nilai):
+            self.nilai = nilai
+
+        def __call__(self):
+            global ukuran_teks
+            ukuran_teks = self.nilai
+            terapkan_ukuran_teks(self.nilai)
+
+        def get_selected(self):
+            return ukuran_teks == self.nilai
+
+
 
 ################################################################################
 ## Layar In-game
@@ -600,7 +686,7 @@ style return_button is navigation_button
 style return_button_text is navigation_button_text
 
 style game_menu_outer_frame:
-    bottom_padding 45
+    bottom_padding int(TOKEN_PRIMITIVE_SPACING__12[:-2])
     top_padding 180
 
     background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
@@ -611,8 +697,8 @@ style game_menu_navigation_frame:
 
 style game_menu_content_frame:
     left_margin 60
-    right_margin 30
-    top_margin 15
+    right_margin int(TOKEN_PRIMITIVE_SPACING__8[:-2])
+    top_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
 style game_menu_viewport:
     xsize 1380
@@ -621,7 +707,7 @@ style game_menu_vscrollbar:
     unscrollable gui.unscrollable
 
 style game_menu_side:
-    spacing 15
+    spacing int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
 style game_menu_label:
     xpos 75
@@ -801,8 +887,8 @@ style slot_time_text is slot_button_text
 style slot_name_text is slot_button_text
 
 style page_label:
-    xpadding 75
-    ypadding 5
+    xpadding 64
+    ypadding int(TOKEN_PRIMITIVE_SPACING__1[:-2])
     xalign 0.5
 
 style page_label_text:
@@ -873,6 +959,17 @@ screen preferences():
                 ## Tipe tambahan vboxes "radio_pref" atau "check_pref" dapat di
                 ## tambahkan disini, untuk menambahkan tambahan preferensi yang
                 ## dibuat creator.
+
+            ## Ukuran teks pemain (PRD bagian 9). Mekanismenya ada di bagian
+            ## "Ukuran teks pemain" di atas berkas ini: pilihan ini mengubah
+            ## ukuran gaya teks inti, bukan mengambil pengaturan Ren'Py bawaan
+            ## yang tidak menyediakan ukuran teks.
+            vbox:
+                style_prefix "radio"
+                label _("Ukuran Teks")
+                textbutton _("Kecil") action PilihUkuranTeks("kecil")
+                textbutton _("Sedang") action PilihUkuranTeks("sedang")
+                textbutton _("Besar") action PilihUkuranTeks("besar")
 
             null height (4 * gui.pref_spacing)
 
@@ -954,7 +1051,7 @@ style mute_all_button_text is check_button_text
 
 style pref_label:
     top_margin gui.pref_spacing
-    bottom_margin 3
+    bottom_margin int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
 style pref_label_text:
     yalign 1.0
@@ -988,7 +1085,7 @@ style slider_slider:
 style slider_button:
     properties gui.button_properties("slider_button")
     yalign 0.5
-    left_margin 15
+    left_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
 style slider_button_text:
     properties gui.text_properties("slider_button")
@@ -1105,7 +1202,7 @@ screen help():
         style_prefix "help"
 
         vbox:
-            spacing 23
+            spacing int(TOKEN_PRIMITIVE_SPACING__6[:-2])
 
             hbox:
 
@@ -1234,14 +1331,14 @@ style help_text is gui_text
 
 style help_button:
     properties gui.button_properties("help_button")
-    xmargin 12
+    xmargin int(TOKEN_PRIMITIVE_SPACING__3[:-2])
 
 style help_button_text:
     properties gui.text_properties("help_button")
 
 style help_label:
     xsize 375
-    right_padding 30
+    right_padding int(TOKEN_PRIMITIVE_SPACING__8[:-2])
 
 style help_label_text:
     size gui.text_size
@@ -1279,7 +1376,7 @@ screen confirm(message, yes_action, no_action):
         vbox:
             xalign .5
             yalign .5
-            spacing 45
+            spacing int(TOKEN_PRIMITIVE_SPACING__12[:-2])
 
             label _(message):
                 style "confirm_prompt"
@@ -1334,7 +1431,7 @@ screen skip_indicator():
     frame:
 
         hbox:
-            spacing 9
+            spacing int(TOKEN_PRIMITIVE_SPACING__2[:-2])
 
             text _("Melompati")
 
@@ -1569,23 +1666,24 @@ style bubble_who is default
 style bubble_what is default
 
 style bubble_window:
-    xpadding 30
-    top_padding 5
-    bottom_padding 5
+    xpadding int(TOKEN_PRIMITIVE_SPACING__8[:-2])
+    top_padding int(TOKEN_PRIMITIVE_SPACING__1[:-2])
+    bottom_padding int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
 style bubble_namebox:
     xalign 0.5
 
+## Warna teks gelembung mengikuti token antarmuka, bukan hitam lokal (M1.5).
 style bubble_who:
     xalign 0.5
     textalign 0.5
-    color "#000"
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND
 
 style bubble_what:
     align (0.5, 0.5)
     text_align 0.5
     layout "subtitle"
-    color "#000"
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND
 
 define bubble.frame = Frame("gui/bubble.png", 55, 55, 55, 95)
 define bubble.thoughtframe = Frame("gui/thoughtbubble.png", 55, 55, 55, 55)

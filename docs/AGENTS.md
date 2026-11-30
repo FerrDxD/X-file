@@ -7,7 +7,7 @@ Panduan untuk **agen AI apa pun** (asisten kode, agen otomatis, alat bantu penul
 | | |
 |---|---|
 | **Proyek** | Berkas Mistis |
-| **Status** | Draf 0.4 |
+| **Status** | Draf 0.5 |
 | **Tanggal** | 2026-11-30 |
 
 ---
@@ -52,8 +52,11 @@ Berkas `design-token.json`, `PRODUCT.md`, dan `LICENSE` berada di **akar reposit
 | Lint | `renpy.sh <folder-proyek> lint` (di Windows: `renpy.exe <folder-proyek> lint` — terverifikasi pada SDK 8.5.3, keluaran lint ditulis ke `log.txt`) |
 | Hasilkan token UI | `python tools/gen_tokens.py` (membaca `design-token.json`, menulis `game/ui/tokens.rpy`) |
 | Build web | Di Launcher: **Web (Beta) → Build Web Application**, lalu unggah `web.zip` |
+| Kompilasi cepat | `renpy.exe <folder-proyek> --compile` (terverifikasi pada SDK 8.5.3) |
 
 > Verifikasi perintah di versi Ren'Py yang dipakai; opsi baris perintah bisa berubah antarversi.
+>
+> Terverifikasi pada SDK 8.5.3 (2026-11-30): baris perintah `renpy.exe` hanya mengenal `lint` dan `--compile`. **Build web tidak tersedia lewat baris perintah** — hanya lewat Launcher. Jadi agen atau otomasi bisa menjalankan lint dan `--compile`, tetapi build web tetap langkah manual pemilik proyek.
 
 ## 5. Struktur dan "Taruh di Mana"
 
@@ -197,3 +200,4 @@ Lisensi **kode** proyek sudah ditetapkan: **GNU General Public License v3** — 
 | 0.2 | 2026-11-29 | Bagian 13 lisensi diselaraskan dengan `LICENSE` (GPL-3.0 untuk kode; cerita dan aset masih terbuka) |
 | 0.3 | 2026-11-30 | D0.4: urutan baca bagian 2 dilengkapi `DESIGN.md` dan dinyatakan bahwa `design-token.json`, `PRODUCT.md`, dan `LICENSE` berada di akar repositori (rujukan dari `docs/` tanpa `../` sebelumnya tidak resolvable); prasyarat bagian 4 diperbaiki — versi Ren'Py **belum** dikunci, 8.5.3 hanya versi yang tercatat pernah dipakai |
 | 0.4 | 2026-11-30 | M0.1: prasyarat bagian 4 kini menyebut Ren'Py **8.5.3 yang sudah dikunci** (keputusan A9 di `ARCHITECT.md`); tabel perintah bagian 4 mencatat bentuk Windows `renpy.exe <folder-proyek> lint` yang sudah terverifikasi di SDK 8.5.3 |
+| 0.5 | 2026-11-30 | M0.5: tabel perintah bagian 4 mendapat baris `--compile`; dicatat bahwa baris perintah 8.5.3 **tidak** menyediakan build web, sehingga build web tetap langkah Launcher manual |

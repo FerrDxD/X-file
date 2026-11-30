@@ -329,11 +329,16 @@ Kasus 1 penuh, loop inti lengkap, dua meteran, layar telepon/pesan koordinator, 
 
 ## 16. Dokumen Terkait
 
+Dokumen di `docs/` dirujuk dengan nama pendek. `PRODUCT.md`, `design-token.json`, dan `LICENSE` berada di **akar repositori**, bukan di `docs/`.
+
 - `ARCHITECT.md` — arsitektur teknis proyek
-- `AGENTS.md` — panduan untuk agen/asisten AI
+- `AGENTS.md` — panduan untuk agen/asisten AI dan kontributor
 - `GOVERNANCE.md` — tata kelola proyek
 - `MILESTONES.md` — tahapan dan target
-- `design-token.json` — token desain UI
+- `DESIGN.md` — sistem desain dan token tampilan; turunan dari `design-token.json` dan komitmen merek di dokumen ini, tidak memegang keputusan produk
+- `PRODUCT.md` — ringkasan produk untuk pembaca luar
+- `design-token.json` — token desain UI (akar repositori)
+- `LICENSE` — lisensi kode, GNU GPL v3 (akar repositori)
 
 ## 17. Riwayat Revisi
 
@@ -345,4 +350,4 @@ Kasus 1 penuh, loop inti lengkap, dua meteran, layar telepon/pesan koordinator, 
 | 0.4 | 2026-11-29 | 5 dari 6 pertanyaan §15 diputuskan: audio (buat sendiri + bebas lisensi), efek meteran (ikut ARCHITECT §6.3), warna meteran (biru/merah di token), koordinator tanpa nama, rilis gratis di itch.io. Latar waktu: kejadian & mulai dijual 2008, adegan kasus 2023 — §15.5a (tahun adegan) ikut tertutup |
 | 0.5 | 2026-11-29 | Operasional hotel: Suhendra mengurus sampai 2008, operasional menurun lalu berhenti; penghuni gedung kini "kru sisa" (penjaga + mantan staf). §5 dan §7.4 menyesuaikan; nama resepsionis di contoh ARCHITECT diganti |
 | 0.6 | 2026-11-29 | §7.5 rantai petunjuk ditetapkan (bukan Usulan): 5 butir per babak, menutup 2 simpul analisis; bukti bau busuk diganti karat/apek/anyir listrik; arsip dijelaskan sebagai kotak milik kru sisa |
-| 0.7 | 2026-11-30 | D0.1: keputusan dari `GOVERNANCE.md` masuk ke §15 (poin 7 lisensi kode GPL-3.0, poin 8 hosting GitHub); bagian "Masih terbuka" diperjelas batas lingkupnya — font masih asumsi (`MILESTONES.md` bagian 8), pertanyaan teknis ada di `ARCHITECT.md` bagian 13, lisensi cerita/aset terbuka (`GOVERNANCE.md` bagian 9.2), dan misteri canon ditegaskan bukan daftar terbuka |
+| 0.7 | 2026-11-30 | D0.1: keputusan dari `GOVERNANCE.md` masuk ke §15 (poin 7 lisensi kode GPL-3.0, poin 8 hosting GitHub); bagian "Masih terbuka" diperjelas batas lingkupnya — font masih asumsi (`MILESTONES.md` bagian 8), pertanyaan teknis ada di `ARCHITECT.md` bagian 13, lisensi cerita/aset terbuka (`GOVERNANCE.md` bagian 9.2), dan misteri canon ditegaskan bukan daftar terbuka. D0.2: rujukan §16 diverifikasi (salah tulis `GONERVANCE.md` sudah tidak ada sejak draf 0.3) dan dilengkapi `DESIGN.md`, `PRODUCT.md`, `LICENSE`, serta catatan bahwa `design-token.json` dan `LICENSE` berada di akar repositori |

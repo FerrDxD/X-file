@@ -126,6 +126,42 @@ init python:
         TOKEN_PRIMITIVE_FONTFAMILY_MONO: gui.code_font,
     })
 
+    ## Gerbang font (hanya saat developer) ######################################
+    ##
+    ## `renpy.exe lint` TIDAK memeriksa properti font di dalam layar: renpy/lint.py
+    ## hanya memeriksa gaya global, bukan properti `font` pada statement di dalam
+    ## screen. Itulah sebabnya galat "Could not find font '…'" lolos lint dan hanya
+    ## muncul sebagai crash saat pemain membuka layar.
+    ##
+    ## Pemeriksaan ini memuat setiap font yang dirujuk berkas ini (langsung maupun
+    ## lewat peta) sekali, saat boot. Kalau salah satu tidak bisa dimuat, pesannya
+    ## jelas dan muncul jauh sebelum ada yang bermain — bukan di tengah permainan.
+    ## Pada build rilis (config.developer False) pemeriksaan ini tidak berjalan,
+    ## jadi tidak menambah biaya apa pun untuk pemain.
+    if renpy.config.developer:
+
+        _font_diperiksa = [
+            gui.text_font,
+            gui.name_text_font,
+            gui.interface_text_font,
+            gui.code_font,
+        ]
+        _font_diperiksa.extend(config.font_name_map.values())
+
+        for _fn in _font_diperiksa:
+            if not _fn:
+                continue
+            try:
+                renpy.text.font.get_font(_fn, 24, False, False, 0, True,
+                                         False, 0, 1, "harfbuzz",
+                                         "regular", {}, {})
+            except Exception as _e:
+                raise Exception(
+                    "Gerbang font: font tidak bisa dimuat: %r (%s). "
+                    "Periksa nama berkas dan config.font_name_map di game/gui.rpy."
+                    % (_fn, _e)
+                )
+
 
 ## Menu utama dan Menu permainan. ##############################################
 

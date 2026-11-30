@@ -4,8 +4,8 @@
 |---|---|
 | **Proyek** | Berkas Mistis |
 | **Model tata kelola** | Maintainer tunggal (saat ini) |
-| **Status** | Draf 0.3 |
-| **Tanggal** | 2026-11-29 |
+| **Status** | Draf 0.4 |
+| **Tanggal** | 2026-11-30 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran yang belum diputuskan pemilik proyek. Bagian bertanda **(Belum diputuskan)** adalah keputusan yang sengaja dibiarkan terbuka dan dicatat di bagian 14.
 >
@@ -111,7 +111,7 @@ Kasus 1 menyentuh kekerasan seksual dan pembunuhan. Proyek ini menanganinya deng
 Canon (premis, karakter, lingkup IHM, hal yang sengaja dibiarkan misteri) dimiliki maintainer. Kontributor tidak mengubah canon lewat pull request biasa; perubahan canon harus lewat proses di bagian 4.
 
 ### 7.4 Rilis dan pelabelan
-Rilis di itch.io memakai peringatan konten dan pelabelan konten sensitif sesuai opsi yang tersedia di platform (Usulan: rating 17+, sesuai PRD).
+Rilis di itch.io memakai peringatan konten dan pelabelan konten sensitif sesuai opsi yang tersedia di platform (rating 17+, sesuai `PRD.md` bagian 3 — sudah ditetapkan, bukan Usulan).
 
 ## 8. Kebijakan Aset
 
@@ -209,11 +209,16 @@ Saat ini maintainer tunggal. Peran bisa diperluas jika:
 
 ## 15. Dokumen Terkait
 
+Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md` dan `design-token.json` berada di **akar repositori**.
+
 - `PRD.md` — kebutuhan produk
 - `ARCHITECT.md` — arsitektur teknis
 - `AGENTS.md` — panduan agen AI dan kontributor
 - `MILESTONES.md` — tahapan dan target
-- `design-token.json` — token desain UI
+- `DESIGN.md` — sistem desain dan token tampilan; turunan dari `design-token.json`, bukan sumber keputusan
+- `PRODUCT.md` — ringkasan produk untuk pembaca luar (akar repositori)
+- `design-token.json` — token desain UI (akar repositori)
+- `LICENSE` — lisensi kode, GNU GPL v3 (akar repositori)
 
 ## 16. Riwayat Revisi
 
@@ -222,3 +227,4 @@ Saat ini maintainer tunggal. Peran bisa diperluas jika:
 | 0.1 | 2026-11-29 | Draf awal; maintainer tunggal, lisensi belum ditetapkan |
 | 0.2 | 2026-11-29 | Lisensi kode ditetapkan: **GNU GPL v3** (`LICENSE` di akar repositori); lisensi cerita dan aset tetap terbuka (bagian 9) |
 | 0.3 | 2026-11-29 | Platform hosting repositori ditetapkan: **GitHub** (`FerrDxD/X-file`), bagian 14 |
+| 0.4 | 2026-11-30 | D0.4: §7.4 penanda (Usulan) pada rating 17+ dihapus (sudah ditetapkan di `PRD.md` bagian 3); §15 dilengkapi `DESIGN.md`, `PRODUCT.md`, `LICENSE`, dan catatan bahwa `design-token.json`/`PRODUCT.md`/`LICENSE` berada di akar repositori |

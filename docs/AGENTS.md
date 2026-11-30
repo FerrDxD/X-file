@@ -57,6 +57,8 @@ Berkas `design-token.json`, `PRODUCT.md`, dan `LICENSE` berada di **akar reposit
 > Verifikasi perintah di versi Ren'Py yang dipakai; opsi baris perintah bisa berubah antarversi.
 >
 > Terverifikasi pada SDK 8.5.3 (2026-11-30): baris perintah `renpy.exe` hanya mengenal `lint` dan `--compile`. **Build web tidak tersedia lewat baris perintah** — hanya lewat Launcher. Jadi agen atau otomasi bisa menjalankan lint dan `--compile`, tetapi build web tetap langkah manual pemilik proyek.
+>
+> Catatan `--compile` di mesin **tanpa layar** (headless): kompilasi **berhasil** — bytecode `*.rpyc` diperbarui dan tidak ada `errors.txt` atau `traceback.txt`. Tetapi prosesnya lalu mencoba menyalakan renderer dan **menggantung**, karena SDL tak punya OpenGL di lingkungan ini (`log.txt` mencatat kegagalan gl2/angle2/gles2). Karena itu bukti "kompilasi lolos" dibaca dari artefak (`*.rpyc` baru + ketiadaan `errors.txt`), **bukan** dari status keluar proses. `lint` tidak punya masalah ini: prosesnya keluar normal.
 
 ## 5. Struktur dan "Taruh di Mana"
 

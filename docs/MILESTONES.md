@@ -4,9 +4,9 @@
 |---|---|
 | **Proyek** | Berkas Mistis |
 | **Jenis dokumen** | Urutan pengerjaan (tanpa tanggal dan tanpa estimasi waktu) |
-| **Merujuk ke** | `PRD.md` v0.6, `ARCHITECT.md` v0.1, `GOVERNANCE.md` v0.1, `AGENTS.md` v0.1 |
-| **Status** | Draf 0.3 |
-| **Tanggal** | 2026-11-29 |
+| **Merujuk ke** | `PRD.md` v0.7, `ARCHITECT.md` v0.4, `GOVERNANCE.md` v0.4, `AGENTS.md` v0.3 |
+| **Status** | Draf 0.4 |
+| **Tanggal** | 2026-11-30 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran yang belum diputuskan pemilik proyek. Urutan di sini ditentukan oleh **dependensi**, bukan oleh perkiraan waktu.
 
@@ -94,9 +94,9 @@ Setiap baris punya **satu** pemilik. Ini rujukan utama untuk menghindari tumpang
 
 ---
 
-## 5. Kontrak Antarmuka Inti (Usulan)
+## 5. Kontrak Antarmuka Inti (dibekukan)
 
-Fungsi dan data publik yang boleh dipakai milestone lain. **Dibekukan sebelum konsumennya mulai (R4).** Nama di tabel ini perlu disalin ke `ARCHITECT.md` saat sinkronisasi dokumen (D0).
+Fungsi dan data publik yang boleh dipakai milestone lain. **Dibekukan sebelum konsumennya mulai (R4).** Nama di tabel ini sudah disalin ke `ARCHITECT.md` bagian 7.10 (D0.3 selesai, 2026-11-30); di sana kolom Pemilik memakai nama modul dan aturan beku (R4) beserta larangan menghitung ulang (R2) dicatat. Perubahan nama atau parameter kontrak dilakukan di `ARCHITECT.md`, bukan di dokumen ini.
 
 | API | Pemilik | Dipakai oleh |
 |---|---|---|
@@ -131,10 +131,10 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### D0 — Sinkronisasi dokumen
 
-- [ ] **D0.1** Perbarui `PRD.md` ke versi berikutnya dengan keputusan dari `ARCHITECT.md`, `AGENTS.md`, `GOVERNANCE.md`, dan dokumen ini.
-- [ ] **D0.2** Perbaiki rujukan nama berkas keempat di `PRD.md` bagian 16 menjadi `GOVERNANCE.md`.
-- [ ] **D0.3** Salin kontrak antarmuka (bagian 5) ke `ARCHITECT.md`. → butuh D0.1
-- [ ] **D0.4** Pastikan tidak ada pertentangan antar-dokumen (aturan prioritas: PRD → ARCHITECT → AGENTS). → butuh D0.1–D0.3
+- [x] **D0.1** Perbarui `PRD.md` ke versi berikutnya dengan keputusan dari `ARCHITECT.md`, `AGENTS.md`, `GOVERNANCE.md`, dan dokumen ini. → selesai 2026-11-30: `PRD.md` naik ke Draf 0.7 — §15 poin 7 (lisensi kode GPL-3.0) dan poin 8 (hosting GitHub) diambil dari `GOVERNANCE.md`, ruang lingkup "Masih terbuka" diperjelas.
+- [x] **D0.2** Perbaiki rujukan nama berkas keempat di `PRD.md` bagian 16 menjadi `GOVERNANCE.md`. → selesai 2026-11-30: salah tulis `GONERVANCE.md` sudah tidak ada sejak `PRD.md` Draf 0.3, jadi sisanya verifikasi; §16 diverifikasi dan dilengkapi `DESIGN.md`, `PRODUCT.md`, `LICENSE` serta catatan bahwa `design-token.json` dan `LICENSE` berada di akar repositori.
+- [x] **D0.3** Salin kontrak antarmuka (bagian 5) ke `ARCHITECT.md`. → butuh D0.1 → selesai 2026-11-30: kontrak disalin ke `ARCHITECT.md` bagian 7.10 dengan kolom Pemilik berupa nama modul; tidak ada nomor bagian lain yang bergeser.
+- [x] **D0.4** Pastikan tidak ada pertentangan antar-dokumen (aturan prioritas: PRD → ARCHITECT → AGENTS). → butuh D0.1–D0.3 → selesai 2026-11-30: 69 rujukan "bagian N" diperiksa dan tetap valid (tidak ada nomor yang bergeser); kontradiksi ditutup di PRD, ARCHITECT, GOVERNANCE, AGENTS, PRODUCT.md, dan DESIGN.md (status rating 17+, aturan meteran/rollback/firasat, contoh kode §7.4–7.5, versi rujukan, klaim keberadaan DESIGN.md/font, dan path berkas akar repo); rujukan `design-token.json` dari dalam `docs/` dinyatakan sebagai berkas akar repo di setiap daftar dokumen terkait.
 - **Selesai bila:** semua dokumen konsisten dan versinya naik.
 
 ### M0 — Fondasi proyek dan pipeline web
@@ -276,8 +276,8 @@ Bukan bagian dari urutan kode, tetapi **harus lulus sebelum repositori dipublika
 | Penulisan naskah kasus 1 | Sejak M0 | Ditulis sebagai teks; dimasukkan ke skrip hanya di M9 |
 | Panduan gaya visual | Sejak M0 | Palet, pencahayaan, sudut kamera; dipakai di M10 |
 | Produksi dan kurasi aset | Setelah panduan gaya selesai | Simpan di `assets-src/`; aset sementara dipakai sampai M10 |
-| Keputusan produk (audio, warna meteran, koordinator, latar waktu) | Selesai | Semua sudah diputuskan di `PRD.md` v0.6 bagian 15 |
-| Pilihan font final (lisensi dan ketersediaan) | Sebelum M10 | Font di `design-token.json` (Inter, Merriweather, JetBrains Mono) masih asumsi |
+| Keputusan produk (audio, warna meteran, koordinator, latar waktu) | Selesai | Semua sudah diputuskan di `PRD.md` v0.7 bagian 15 |
+| Pilihan font final (lisensi dan ketersediaan) | Sebelum M10 | Font di `design-token.json` (Inter, Merriweather, JetBrains Mono) masih asumsi; ketiga berkas sudah ada di `game/font/` tetapi catatan lisensi dan sumbernya belum ada, sementara `AGENTS.md` bagian 8 mewajibkannya |
 | Dokumentasi dan tata kelola | Sepanjang jalan | Perbarui dokumen saat perilaku berubah |
 
 ## 9. Pasca-MVP
@@ -306,3 +306,4 @@ Sebelum memulai pekerjaan baru, tanyakan:
 | 0.1 | 2026-11-29 | Draf awal: urutan pengerjaan berbasis dependensi, tanpa tanggal |
 | 0.2 | 2026-11-29 | Selaraskan dengan keputusan `PRD.md` v0.6: rujukan versi, koordinator tanpa nama, daftar keputusan terbuka diganti (sisa: pilihan font) |
 | 0.3 | 2026-11-29 | Bagian 6: setiap milestone dipecah menjadi task kecil bernomor `M<n>.<urutan>` (total 4+5+5+6+4+3+3+3+4+9+5+5+4 task), dengan ketergantungan antar-task eksplisit; gerbang tetap per milestone (R7) |
+| 0.4 | 2026-11-30 | D0: keempat task sinkronisasi dokumen dikerjakan dan dicentang — judul bagian 5 diubah dari (Usulan) menjadi (dibekukan) setelah kontrak disalin ke `ARCHITECT.md` §7.10; header "Merujuk ke" dan baris bagian 8 diselaraskan dengan versi nyata (PRD v0.7, ARCHITECT v0.4, GOVERNANCE v0.4, AGENTS v0.3); baris font di bagian 8 mencatat tiga berkas font sudah ada di `game/font/` tanpa catatan lisensi/sumber |

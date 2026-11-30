@@ -65,7 +65,7 @@ Mekanisme yang tidak bisa ditiru tetangga sekelasnya:
 - **Dokumen:** `docs/PRD.md` (draf 0.7, seluruh §15 diputuskan), `docs/ARCHITECT.md` (0.4), `docs/AGENTS.md` (0.3), `docs/GOVERNANCE.md` (0.4), `docs/MILESTONES.md` (0.4), `docs/DESIGN.md` (turunan token, berbahasa Inggris sambil keputusan bahasa dokumentasi di `GOVERNANCE.md` bagian 14 masih terbuka).
 - **Token UI:** `design-token.json` (3 lapis, sudah berisi warna meteran, tema kertas, touch target) → `game/ui/tokens.rpy` (hasil generator).
 - **Kode:** scaffold Ren'Py awal (`game/script.rpy` masih starter default), `game/gui/` berisi aset GUI default Ren'Py + varian `phone/`; belum ada konten kasus, karakter, atau cerita.
-- **Aset:** **belum ada** latar, sprite, dan audio buatan proyek (`game/images/` dan `assets-src/` belum ada). Tiga font sudah tersimpan di `game/font/` (Inter, JetBrains Mono, Merriweather) tetapi **catatan lisensi dan sumbernya belum ada**, sementara `AGENTS.md` bagian 8 mewajibkannya. Semua aset generatif harus bercatatan sumber (`GOVERNANCE.md`).
+- **Aset:** **belum ada** latar, sprite, dan audio buatan proyek (`game/images/` dan `assets-src/` belum ada). Tiga font sudah tersimpan di `game/font/` (Inter, JetBrains Mono, Merriweather) — **SIL Open Font License 1.1**, asal dan hash tercatat di `assets-src/ASET-SUMBER.md`, dipakai tanpa suntingan; atribusi OFL wajib ikut saat rilis. Semua aset generatif harus bercatatan sumber (`GOVERNANCE.md`).
 - **Ketiadaan yang wajib dipertahankan:** tidak ada testimonial, angka playtest, press, atau performa yang boleh diklaim; belum ada umpan balik playtest. (`DESIGN.md` sudah ada di `docs/` sebagai dokumen turunan `design-token.json`, bukan sumber keputusan.)
 
 ## Product Principles

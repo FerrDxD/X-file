@@ -277,7 +277,7 @@ Bukan bagian dari urutan kode, tetapi **harus lulus sebelum repositori dipublika
 | Panduan gaya visual | Sejak M0 | Palet, pencahayaan, sudut kamera; dipakai di M10 |
 | Produksi dan kurasi aset | Setelah panduan gaya selesai | Simpan di `assets-src/`; aset sementara dipakai sampai M10 |
 | Keputusan produk (audio, warna meteran, koordinator, latar waktu) | Selesai | Semua sudah diputuskan di `PRD.md` v0.7 bagian 15 |
-| Pilihan font final (lisensi dan ketersediaan) | Sebelum M10 | Font di `design-token.json` (Inter, Merriweather, JetBrains Mono) masih asumsi; ketiga berkas sudah ada di `game/font/` tetapi catatan lisensi dan sumbernya belum ada, sementara `AGENTS.md` bagian 8 mewajibkannya |
+| Pilihan font final (lisensi dan ketersediaan) | Sebelum M10 | Font di `design-token.json` (Inter, Merriweather, JetBrains Mono) masih asumsi sebagai **pilihan final**; ketiga berkas sudah ada di `game/font/` dengan licen **SIL OFL 1.1** dan catatan sumber di `assets-src/ASET-SUMBER.md` (hash cocok, tidak disunting). Sisa: keputusan final + atribusi OFL yang wajib ikut saat rilis (lihat `MILESTONES.md` bagian 8 dan catatan OFL di berkas itu) |
 | Dokumentasi dan tata kelola | Sepanjang jalan | Perbarui dokumen saat perilaku berubah |
 
 ## 9. Pasca-MVP

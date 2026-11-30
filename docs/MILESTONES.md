@@ -141,8 +141,8 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 - [x] **M0.1** Inisialisasi proyek Ren'Py dengan versi yang dikunci. → selesai 2026-11-30: versi dikunci di **8.5.3** (keputusan A9, `ARCHITECT.md`); proyek diverifikasi dengan `renpy.exe lint` pada SDK 8.5.3 — keluar 0, satu-satunya keluhan `bg blck` berasal dari scaffold starter dan menjadi pekerjaan M0.4.
 - [x] **M0.2** Buat struktur folder sesuai `ARCHITECT.md` bagian 4 dan `.gitignore`. → selesai 2026-11-30: `game/core/`, `game/cases/case01/`, `game/images/{bg,sprite,ui}/`, `game/audio/{music,sfx,ambient}/` dibuat sebagai direktori ber-`.gitkeep` (tanpa berkas `.rpy` kosong, sesuai R6); `.gitignore` mendapat `__pycache__/`, `*.pyc`, dan artefak build web. `game/font/` belum di-commit karena catatan lisensinya belum ada.
-- [ ] **M0.3** `characters.rpy` (Zayn, Lily, sebutan "Koordinator" tanpa nama, dan NPC). → butuh M0.1
-- [ ] **M0.4** `script.rpy` sebagai titik masuk: `label start` → `splashscreen` (sementara sebagai stub, R6). → butuh M0.3
+- [x] **M0.3** `characters.rpy` (Zayn, Lily, sebutan "Koordinator" tanpa nama, dan NPC). → butuh M0.1 → selesai 2026-11-30: `z`, `l`, `koordinator`, dan `suhendra` didefinisikan. "Koordinator" hanya sebutan netral — tanpa sprite, tanpa nama (PRD bagian 4.2 dan 15.4). Tanpa warna per karakter; warna mengikuti token UI milik M1.
+- [x] **M0.4** `script.rpy` sebagai titik masuk: `label start` → `splashscreen` (sementara sebagai stub, R6). → butuh M0.3 → selesai 2026-11-30: scaffold starter Ren'Py (`define e`, `image bg blck`, dialog "Kamu telah membuat game Ren'Py baru") dibuang; `label start` memanggil `splashscreen`; `splashscreen` masih stub kosong untuk diganti layar peringatan konten di M1.3.
 - [ ] **M0.5** Build web kosong berhasil dan terunggah ke halaman itch.io privat. → butuh M0.1–M0.4
 - **Selesai bila:** lint bersih, game kosong berjalan, dan build web berhasil dimainkan di browser desktop **dan** satu browser HP.
 - **Alasan di awal:** risiko terbesar proyek ini adalah build web (Beta); jebakan di sini harus ketahuan sebelum ada konten.

@@ -16,14 +16,14 @@ web
 
 **Berkas Mistis** adalah visual novel horor investigasi berbahasa Indonesia (engine Ren'Py, MVP di-build HTML5 untuk itch.io). Pemain memerankan **Zayn Pagani**, staf lembaga swasta **Investigasi Hal Mistis (IHM)**, yang menyelidiki gangguan supranatural bersama rekannya **Lily (Lithia Safira)**.
 
-Keberhasilan MVP: satu kasus lengkap yang tamat sampai salah satu dari 3 ending tanpa error di browser PC dan HP; loop inti (penugasan → briefing → survei → wawancara → riset → analisis → penyelesaian → laporan) dan duo Zayn–Lily (metode vs firasat) terbukti; seluruh petunjuk kasus dapat ditemukan; mudah dibagikan untuk playtesting lewat tautan.
+Keberhasilan MVP: satu kasus lengkap yang tamat sampai salah satu dari 3 ending tanpa error di browser PC dan HP; loop inti (penugasan → briefing → survei → wawancara → riset → analisis → penyelesaian → laporan → pencairan bayaran) dan duo Zayn–Lily (metode vs firasat) terbukti; seluruh petunjuk kasus dapat ditemukan; mudah dibagikan untuk playtesting lewat tautan.
 
 ## Positioning
 
 Mekanisme yang tidak bisa ditiru tetangga sekelasnya:
 
 - **Supranatural, bukan kriminal.** Gaya investigasi ala *Criminal Case*, tetapi yang diselidiki bukan kasus pidana — IHM hanya menangani hal supranatural, tanpa otoritas resmi, hanya menenangkan entitas.
-- **Logika bertemu firasat.** Dua meteran yang selalu terlihat — **rasionalitas** (Zayn, mulai penuh, berkurang saat salah) dan **ketakutan** (Lily, mulai kosong, bertambah saat "Tanya Lily" dipakai) — memaksa pemain menyeimbangkan bukti dan indra keenam.
+- **Logika bertemu firasat.** Dua meteran yang selalu terlihat — **rasionalitas** (Zayn, mulai penuh, berkurang saat salah) dan **ketakutan** (Lily, mulai kosong, bertambah tiap aksi investigasi di lokasi dan setiap kali "Tanya Lily" dipakai) — memaksa pemain menyeimbangkan bukti dan indra keenam.
 - **Manusia sering lebih seram dari hantunya.** Akar horor adalah ketidakadilan dan rahasia; **misteri boleh tidak tuntas** (pelaku, identitas korban, dan cara jasad ditempatkan sengaja tidak pernah dijawab).
 - **Show, don't tell.** Latar belakang karakter dan organisasi tersamar, terungkap lewat petunjuk kecil.
 
@@ -51,7 +51,7 @@ Mekanisme yang tidak bisa ditiru tetangga sekelasnya:
 
 **Kontrol:** target sentuh minimum 48px, tanpa ketergantungan keyboard; lanskap 16:9 (usulan).
 
-**Fakta produk yang belum diputuskan:** tidak ada — seluruh pertanyaan PRD §15 sudah ditutup (draf 0.6). **Lisensi cerita dan aset belum ditetapkan** (hanya kode GPL-3.0 via `LICENSE`); jangan mengklaim lisensi lain.
+- **Fakta produk yang belum diputuskan:** tidak ada — seluruh pertanyaan PRD §15 sudah ditutup (draf 0.7). **Lisensi cerita dan aset belum ditetapkan** (hanya kode GPL-3.0 via `LICENSE`); jangan mengklaim lisensi lain. Selain itu **pilihan font final masih asumsi** di `design-token.json` (lisensi dan ketersediaan diperiksa sebelum M10, `MILESTONES.md` bagian 8).
 
 ## Brand Commitments
 
@@ -62,11 +62,11 @@ Mekanisme yang tidak bisa ditiru tetangga sekelasnya:
 
 ## Evidence on Hand
 
-- **Dokumen:** `docs/PRD.md` (draf 0.6, seluruh §15 diputuskan), `docs/AGENTS.md` (0.2), `docs/ARCHITECT.md`, `docs/GOVERNANCE.md`, `docs/MILESTONES.md`.
+- **Dokumen:** `docs/PRD.md` (draf 0.7, seluruh §15 diputuskan), `docs/ARCHITECT.md` (0.4), `docs/AGENTS.md` (0.3), `docs/GOVERNANCE.md` (0.4), `docs/MILESTONES.md` (0.4), `docs/DESIGN.md` (turunan token, berbahasa Inggris sambil keputusan bahasa dokumentasi di `GOVERNANCE.md` bagian 14 masih terbuka).
 - **Token UI:** `design-token.json` (3 lapis, sudah berisi warna meteran, tema kertas, touch target) → `game/ui/tokens.rpy` (hasil generator).
 - **Kode:** scaffold Ren'Py awal (`game/script.rpy` masih starter default), `game/gui/` berisi aset GUI default Ren'Py + varian `phone/`; belum ada konten kasus, karakter, atau cerita.
-- **Aset:** **belum ada** latar, sprite, audio, atau font buatan proyek (`game/images/` kosong; `assets-src/` belum ada). Semua aset generatif harus berncatatan sumber (GOVERNANCE.md).
-- **Ketiadaan yang wajib dipertahankan:** tidak ada testimonial, angka playtest, press, atau performa yang boleh diklaim; belum ada umpan balik playtest; belum ada `DESIGN.md`.
+- **Aset:** **belum ada** latar, sprite, dan audio buatan proyek (`game/images/` dan `assets-src/` belum ada). Tiga font sudah tersimpan di `game/font/` (Inter, JetBrains Mono, Merriweather) tetapi **catatan lisensi dan sumbernya belum ada**, sementara `AGENTS.md` bagian 8 mewajibkannya. Semua aset generatif harus bercatatan sumber (`GOVERNANCE.md`).
+- **Ketiadaan yang wajib dipertahankan:** tidak ada testimonial, angka playtest, press, atau performa yang boleh diklaim; belum ada umpan balik playtest. (`DESIGN.md` sudah ada di `docs/` sebagai dokumen turunan `design-token.json`, bukan sumber keputusan.)
 
 ## Product Principles
 

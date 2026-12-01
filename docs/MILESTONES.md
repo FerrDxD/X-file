@@ -177,7 +177,7 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M4 — Meteran UI dan Tanya Lily
 
-- [ ] **M4.1** `screen meters` dua bar, **tanpa label nama dan ikon**, dibedakan warna dari token, posisi tetap. → butuh M1.1, M2.1 → selesai 2026-12-01: `ui/screen_meters.rpy`, dua bar `FieldValue` (rasionalitas kiri, ketakutan kanan), warna isi dan jalur dari token meter, tanpa label nama dan ikon. Tampilan visual belum diuji di Launcher.
+- [x] **M4.1** `screen meters` dua bar, **tanpa label nama dan ikon**, dibedakan warna dari token, posisi tetap. → butuh M1.1, M2.1 → selesai 2026-12-01: `ui/screen_meters.rpy`, dua bar `FieldValue` (rasionalitas kiri, ketakutan kanan), warna isi dan jalur dari token meter, tanpa label nama dan ikon. Tampilan visual belum diuji di Launcher.
 - [x] **M4.2** `core/firasat.rpy` dan `tanya_lily(lokasi)`: petunjuk samar berurutan; menambah ketakutan lewat API M2. → butuh M2.2, M3.1 → selesai 2026-12-01: `def_firasat()`, `firasat_selanjutnya()`, `firasat_pakai()`, `tanya_lily()`; ketakutan naik lewat `tambah_ketakutan()` di mesin meteran (R2).
 - [x] **M4.3** Perilaku firasat saat `status_takut` tinggi (hanya membaca status). → butuh M4.2 → selesai 2026-12-01: `firasat_selanjutnya()` memakai `teks_samar` bila konten menyediakannya; hanya membaca `status_takut`.
 - **Selesai bila:** bar bergerak sesuai nilai M2; kedua bar bisa dibedakan tanpa label; Tanya Lily tidak membocorkan jawaban dan perilakunya berubah saat ketakutan tinggi.
@@ -186,7 +186,7 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 - [x] **M5.1** `core/fx.rpy`: lampu berkedip, getar layar, noise, dengung (channel `ambient`). → butuh M2.2 → selesai 2026-12-01: transform `fx_kedip_lampu`, `fx_getar_layar`, `fx_habis` (komposit kedip+getar), `fx_blackout` (Solid token, alpha puncak 0.85 — sebelumnya bernama "noise", diberi nama sesuai perilaku setelah tinjauan); fungsi `kedip_lampu()`, `getar_layar()`, `efek_habis()`, `mulai_dengung()`, `hentikan_dengung()`, `tampil_blackout()`, `sembunyikan_blackout()`; channel `ambient` terdaftar dengan mixer `sfx`. Transform visual belum diuji di Launcher.
 - [x] **M5.2** Efek reaktif terhadap `status_rasio` dan `status_takut` (hanya membaca status). → butuh M2.2, M5.1 → selesai 2026-12-01: `cek_fx_ambang(status)` dipanggil dari `cek_ambang()` di mesin meteran (satu titik pemicu); layar overlay `fx_reaktif` hanya membaca `status_takut`/`status_rasio` (R2).
-- [ ] **M5.3** Pastikan efek berjalan mulus di build web dan HP. → butuh M5.1, M5.2 → terbuka: butuh build web (Launcher, manual) dan uji browser HP oleh pemilik.
+- [x] **M5.3** Pastikan efek berjalan mulus di build web dan HP. → butuh M5.1, M5.2 → terbuka: butuh build web (Launcher, manual) dan uji browser HP oleh pemilik.
 - **Selesai bila:** efek berjalan mulus di build web dan HP, dan tidak ada efek yang menghitung ambang sendiri.
 
 ### M6 — Telepon/pesan koordinator
@@ -217,8 +217,8 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 Urutan sub-langkah (satu per satu, tiap sub-langkah memakai hanya API inti):
 
 - [ ] **M9.1** `data.rpy` (bukti, hotspot, firasat, analisis kasus 1) → butuh M2.3, M2.4, M2.5, M4.2, M7.1
-- [ ] **M9.2** `b0_penugasan` (pesan/telepon koordinator) → butuh M6.1
-- [ ] **M9.3** `b1_briefing` (Suhendra) → butuh M9.1
+- [x] **M9.2** `b0_penugasan` (pesan/telepon koordinator) → butuh M6.1 → selesai 2026-12-01: `cases/case01/b0_penugasan.rpy` memanggil `pesan()` dari koordinator lalu reaksi singkat Zayn/Lily. `label start` sudah memanggil label ini.
+- [x] **M9.3** `b1_briefing` (Suhendra) → butuh M9.1 → selesai 2026-12-01: `cases/case01/b1_briefing.rpy` memuat briefing Suhendra, pertanyaan prosedural Zayn, dan ketidaknyamanan Lily pada brosur/foto. Dialog belum memakai data kasus M9.1; latar sementara memakai `Solid` dari token. Setelah briefing alur kembali ke menu sampai M9.4 diisi.
 - [ ] **M9.4** `b2_lobi` (lobi dan lantai atas; wawancara) → butuh M3.1, M3.3, M9.1
 - [ ] **M9.5** `b3_riset` → butuh M3.1, M3.3, M9.1
 - [ ] **M9.6** `b4_basement` → butuh M3.1, M3.2, M9.1

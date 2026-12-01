@@ -6,6 +6,9 @@ default ketakutan = Meter(TAKUT_AWAL, 0, TAKUT_MAKS)
 default bukti_ditemukan = set()
 default aksi_di_lokasi = 0
 
+## Lokasi yang sedang disurvei; diisi pemanggil sebelum `call investigasi_lokasi`.
+default lokasi_survei = ""
+
 ## Hasil dari cek_ambang(); hanya dibaca oleh pemanggil (ARCHITECT 7.10).
 default status_rasio = "normal"
 default status_takut = "normal"

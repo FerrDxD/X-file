@@ -169,9 +169,9 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M3 — Investigasi dan berkas kasus
 
-- [ ] **M3.1** `core/investigation.rpy` dan `screen survei` (hotspot, area sentuh, kondisi tampil). → butuh M1.1, M2.1–M2.3
-- [ ] **M3.2** Loop survei lokasi memanggil `on_aksi_investigasi()` (bukan menghitung ketakutan sendiri). → butuh M2.2, M3.1
-- [ ] **M3.3** `screen berkas` (daftar bukti dan kesaksian). → butuh M2.3, M3.1
+- [x] **M3.1** `core/investigation.rpy` dan `screen survei` (hotspot, area sentuh, kondisi tampil). → butuh M1.1, M2.1–M2.3 → selesai 2026-12-01: `def_hotspot()` dan `daftar_hotspot()` di `core/investigation.rpy`; `screen survei` di `ui/screen_survei.rpy` memakai `area` 1920×1080. Area sentuh dan tampilan di HP belum diuji.
+- [x] **M3.2** Loop survei lokasi memanggil `on_aksi_investigasi()` (bukan menghitung ketakutan sendiri). → butuh M2.2, M3.1 → selesai 2026-12-01: `label investigasi_lokasi` di `core/investigation.rpy` memanggil `on_aksi_investigasi()` dan tidak menghitung ketakutan sendiri.
+- [x] **M3.3** `screen berkas` (daftar bukti dan kesaksian). → butuh M2.3, M3.1 → selesai 2026-12-01: `ui/screen_berkas.rpy` menampilkan bukti yang sudah ditemukan lewat `daftar_berkas()`. Kesaksian belum ada sebagai jenis terpisah; saat ini hanya bukti.
 - [ ] **M3.4** Uji satu lokasi (dengan aset sementara): jelajahi, temukan bukti, baca di berkas, gerbang membuka area baru. → butuh M3.1–M3.3
 - **Selesai bila:** satu lokasi uji (dengan aset sementara) bisa dijelajahi, bukti bisa ditemukan dan dibaca di berkas, gerbang membuka area baru, semua jalan di HP bisa disentuh.
 

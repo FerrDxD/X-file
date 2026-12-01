@@ -16,3 +16,6 @@ init -40 python:
 
     def punya_bukti(id):
         return id in bukti_ditemukan
+
+    def daftar_berkas():
+        return [(id, BUKTI[id]) for id in BUKTI if id in bukti_ditemukan]

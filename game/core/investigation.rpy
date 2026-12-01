@@ -1,0 +1,38 @@
+## Survei lokasi (ARCHITECT 7.3, 7.4; kontrak 7.10). Konten hanya mendaftarkan
+## hotspot lewat def_hotspot(). Penyaringan syarat dan loop aksi ada di sini.
+
+init -40 python:
+    HOTSPOT = {}
+
+    def def_hotspot(lokasi, id, area, aksi, syarat=None):
+        HOTSPOT.setdefault(lokasi, []).append(dict(id=id, area=area, aksi=aksi, syarat=syarat))
+
+    def daftar_hotspot(lokasi):
+        return [h for h in HOTSPOT.get(lokasi, []) if h["syarat"] is None or h["syarat"]()]
+
+    def aksi_hotspot(lokasi, id):
+        for h in HOTSPOT.get(lokasi, []):
+            if h["id"] == id:
+                return h["aksi"]
+        raise KeyError("Hotspot tidak terdaftar: " + lokasi + "/" + id)
+
+
+## Pemanggil mengisi lokasi_survei lebih dulu, lalu `call investigasi_lokasi`.
+## Ketakutan naik lewat on_aksi_investigasi(); skrip ini tidak menghitungnya sendiri.
+label investigasi_lokasi:
+    $ aksi_di_lokasi = 0
+
+label .loop:
+    call screen survei(lokasi_survei)
+
+    if _return == "keluar":
+        return
+
+    if _return == "berkas":
+        call screen berkas
+        jump .loop
+
+    $ aksi_di_lokasi += 1
+    $ on_aksi_investigasi()
+    call expression aksi_hotspot(lokasi_survei, _return)
+    jump .loop

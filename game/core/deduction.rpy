@@ -43,18 +43,6 @@ init python:
             analisis_pilihan[nama] = None
         analisis_slot_aktif = None
 
-    def reset_analisis(kasus):
-        ## Kosongkan pilihan untuk mulai dari nol (dipakai konten kasus yang
-        ## ingin mengulang kesimpulan tanpa keluar dari layar).
-        global analisis_aktif, analisis_slot_aktif
-        if kasus not in ANALISIS:
-            raise KeyError("Analisis tidak terdaftar: " + kasus)
-        analisis_aktif = kasus
-        analisis_pilihan.clear()
-        for nama, _wajib in ANALISIS[kasus]["slots"]:
-            analisis_pilihan[nama] = None
-        analisis_slot_aktif = None
-
     def bukti_slot(nama_slot):
         ## Bukti yang dipilih pemain untuk slot ini (tanpa cek kepemilikan;
         ## layar hanya menawarkan bukti milik pemain).
@@ -94,17 +82,20 @@ init python:
         return "salah"
 
     def proses_analisis():
-        ## Evaluasi lalu terapkan efeknya. Sesi analisis ditutup SETELAH
-        ## setiap simpulan: memasuki layar analisis lagi harus memulai dari
-        ## nol, bukan memutar ulang keputusan lama (mencegah penalti berulang
-        ## tanpa pemikiran baru — tinjauan M7 minor 3). Salah → penalti lewat
-        ## API mesin meteran (A8: block rollback); benar/sebagian → penyelesaian
-        ## terbuka (flag dibaca konten; endings ditangani M2/M9).
-        global analisis_aktif
+        ## Evaluasi lalu terapkan efeknya, lalu TUTUP sesi: pilihan dan slot
+        ## aktif dikosongkan supaya masuk lagi ke layar analisis memulai dari
+        ## nol (ARCHITECT 7.7 "pemain boleh mencoba lagi" = keputusan baru),
+        ## bukan menahan simpulan lama yang bisa memicu penalti berulang tanpa
+        ## pemikiran baru (tinjauan M7). Salah → penalti lewat API mesin meteran
+        ## (A8: block rollback); benar/sebagian → penyelesaian terbuka (flag
+        ## dibaca konten; endings ditangani M2/M9).
+        global analisis_aktif, analisis_slot_aktif
         hasil = evaluasi_analisis()
         if hasil == "salah":
             terapkan_penalti()
         analisis_aktif = ""
+        analisis_pilihan.clear()
+        analisis_slot_aktif = None
         return hasil
 
     def opsi_analisis(opsi):
@@ -130,9 +121,10 @@ init python:
             renpy.restart_interaction()
 
     class SetSlotBukti(Action):
-        ## Set analisis_pilihan[slot aktif] = bukti (pola Action SDK; SetDict
-        ## tidak ada di SDK 8.5.3, diverifikasi). Setelah mengisi, slot aktif
-        ## dilepas supaya pemilihannya sadar.
+        ## Set analisis_pilihan[slot] = bukti. SetDict bawaan SDK (00action_data.rpy)
+        ## bisa menyetel pasangan dict+kunci, tetapi tidak melepas slot aktif;
+        ## itu sebabnya kelas ini ada. Setelah mengisi, slot aktif dilepas
+        ## supaya pemilihan pemain sadar bahwa tombol bukti kembali mati.
         identity_fields = ("slot",)
         equality_fields = ("bukti",)
 

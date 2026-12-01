@@ -19,10 +19,13 @@ init python:
         simpan_rasio_nilai = rasionalitas.nilai
         simpan_rasio_status = status_rasio
         simpan_ambang = set(ambang_tercapai)
-        ## Simpan isi registry definisi seperti uji_m4 memulihkan FIRASAT
-        ## (temuan tinjauan M7 minor 2): ANALISIS bukan default, jadi isinya
-        ## tidak bisa dipulihkan rollback/save — harus eksplisit.
-        simpan_analisis = {k: dict(v) for k, v in ANALISIS.items()}
+        ## Simpan isi registry definisi seperti uji_m4 memulihkan FIRASAT (temuan
+        ## tinjauan M7 minor 2): ANALISIS bukan default, jadi isinya tidak bisa
+        ## dipulihkan rollback/save — harus eksplisit, DAN salinannya harus
+        ## dalam: slots/sebagian adalah list of tuple/dict, dict dangkal akan
+        ## berbagi objek dengan registry asal.
+        import copy as _copy
+        simpan_analisis = _copy.deepcopy(ANALISIS)
 
         try:
             ANALISIS.clear()
@@ -44,10 +47,6 @@ init python:
             mulai_analisis("uji_kasus")
             cek("mulai ulang tidak mengosongkan pilihan",
                 analisis_pilihan["entitas"] == "b1")
-
-            ## reset_analisis memang mengosongkan (untuk konten yang mengulang).
-            reset_analisis("uji_kasus")
-            cek("reset mengosongkan", analisis_pilihan == {"entitas": None, "jangkar": None})
 
             ## Kasus tidak terdaftar menimbulkan KeyError.
             try:
@@ -117,6 +116,14 @@ init python:
             cek("proses salah lagi", proses_analisis() == "salah")
             mulai_analisis("uji_kasus")
             cek("pilihan kosong setelah salah", analisis_pilihan == {"entitas": None, "jangkar": None})
+
+            ## Slot aktif juga dilepas saat sesi ditutup (temuan tinjauan M7
+            ## kedua, mayor 2): masuk kembali tidak boleh menampilkan slot
+            ## yang tersorot padahal belum ada pilihan dibuat.
+            analisis_pilihan["entitas"] = "b1"
+            analisis_pilihan["jangkar"] = "b3"
+            proses_analisis()
+            cek("slot aktif dilepas setelah simpulan", analisis_slot_aktif is None)
             rasionalitas.nilai = 100
 
             ## M7.3: opsi_analisis hanya membaca status_rasio.
@@ -130,7 +137,7 @@ init python:
             cek("opsi teliti hilang saat habis", opsi_analisis("~b2") is False)
         finally:
             ANALISIS.clear()
-            ANALISIS.update({k: dict(v) for k, v in simpan_analisis.items()})
+            ANALISIS.update(_copy.deepcopy(simpan_analisis))
             analisis_pilihan.clear()
             analisis_pilihan.update(simpan_pilihan)
             analisis_aktif = simpan_aktif

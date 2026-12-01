@@ -5,9 +5,10 @@
 ##   "benar"/"sebagian"/"salah" — hasil evaluasi (Function, ketika diklik),
 ##   "berkas"                    — pemain ingin membuka layar berkas dulu,
 ##   None                        — pemain keluar tanpa menyimpulkan.
-## Kontrak siklus hidup (ARCHITECT 7.7): setelah hasil "salah", pilihan
-## dikosongkan otomatis (proses_analisis → reset_analisis) supaya "coba lagi"
-## memakai keputusan baru.
+## Kontrak siklus hidup (ARCHITECT 7.7): setelah simpulan diklik, proses_analisis()
+## menutup sesi — pilihan DAN slot aktif dikosongkan — untuk semua hasil
+## (benar/sebagian/salah). Memasuki layar analisis lagi memulai dari nol,
+## jadi "coba lagi" memakai keputusan baru, bukan simpulan lama.
 ##
 ## xsize 400 dan tinggi minimum tombol: nilai tanpa token, ditandai di sini
 ## sampai M1.4/M1.5 memutuskan padanannya (pola M1.2-M1.3).

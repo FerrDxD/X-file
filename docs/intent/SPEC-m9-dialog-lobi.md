@@ -49,7 +49,7 @@ Build web tetap manual lewat Launcher (`Web (Beta) → Build Web Application`).
 |---|---|
 | `game/cases/case01/b2_lobi.rpy` | Label `c01_b2_lobi` + label aksi hotspot + dialog lobi (baru) |
 | `game/cases/case01/data.rpy` | `def_bukti`, `def_hotspot`, `def_firasat`, `def_analisis` kasus 1 (baru, menyusul dari dialog) |
-| `game/characters.rpy` | Definisi `Character` untuk Penjaga dan Mantan housekeeping bila dialog memerlukannya |
+| `game/characters.rpy` | Tidak berubah: kru sisa tanpa label nama, dialog lewat narasi |
 | `game/script.rpy` | Merangkai `call c01_b2_lobi` setelah briefing (satu baris) |
 | `docs/intent/` | Intent, spec, plan, dan todo M9 lobi |
 
@@ -83,12 +83,12 @@ Konvensi: indentasi 4 spasi; label `c01_b2_lobi`, `c01_lobi_<objek>`; ID bukti `
 
 ## Success Criteria
 
-- [ ] `game/cases/case01/b2_lobi.rpy` memuat dialog lobi yang bisa dimainkan dari `c01_b2_lobi`.
-- [ ] Label aksi hotspot memanggil `temukan_bukti()` untuk `c01_keluhan_tamu` dan `c01_kehilangan_2008`.
-- [ ] `game/cases/case01/data.rpy` mendaftarkan kedua bukti, hotspot lobi, dan 3 firasat lewat `def_*` yang sudah ada, tanpa mengubah tanda tangan fungsi.
-- [ ] `periksa_label_hotspot("c01_lobi")` lolos di developer mode.
-- [ ] Lint bersih dan smoke test headless tanpa traceback.
-- [ ] Alur briefing → lobi → berkas kasus terbukti bisa dimainkan di Launcher.
+- [x] `game/cases/case01/b2_lobi.rpy` memuat dialog lobi yang bisa dimainkan dari `c01_b2_lobi`.
+- [x] Label aksi hotspot memanggil `temukan_bukti()` untuk `c01_keluhan_tamu` dan `c01_kehilangan_2008`.
+- [x] `game/cases/case01/data.rpy` mendaftarkan kedua bukti, hotspot lobi, dan 3 firasat lewat `def_*` yang sudah ada, tanpa mengubah tanda tangan fungsi.
+- [x] `periksa_label_hotspot("c01_lobi")` lolos di developer mode.
+- [x] Lint bersih dan smoke test headless tanpa traceback.
+- [ ] Alur briefing → lobi → berkas kasus terbukti bisa dimainkan di Launcher. *(Menunggu uji manual pemilik proyek; lingkungan agen headless.)*
 
 ## Out of Scope (Deferred)
 

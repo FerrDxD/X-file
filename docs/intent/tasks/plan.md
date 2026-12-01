@@ -79,13 +79,13 @@ Task 1 dan 2 menyentuh `b2_lobi.rpy` dan `data.rpy`; keduanya harus berurutan. T
   - `b1_briefing.rpy`: hapus penanda `"Bersambung."`.
   - Commit + push.
 
-- [ ] **Task 5 — Verifikasi dan catatan milestone**
-  - Lint, smoke test headless, manual Launcher.
+- [x] **Task 5 — Verifikasi dan catatan milestone**
+  - Lint, smoke test headless, manual Launcher (manual menunggu pemilik).
   - `docs/MILESTONES.md`: catat kemajuan M9.4 bagian lobi; lantai atas menyusul.
   - Commit + push.
 
 ### Checkpoint: Selesai
-- [ ] Semua Success Criteria spec terpenuhi.
+- [x] Semua Success Criteria spec yang bisa diverifikasi otomatis terpenuhi; uji Launcher menunggu pemilik.
 - [ ] Human review sebelum commit/push terakhir.
 
 ## Risks and Mitigations

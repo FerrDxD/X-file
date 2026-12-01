@@ -100,16 +100,18 @@ Plan: `docs/intent/tasks/plan.md` · Spec: `docs/intent/SPEC-m9-dialog-lobi.md`
 
 ## Task 5 — Verifikasi dan catatan milestone
 
+**Status:** Selesai 2026-12-01 untuk verifikasi agen; uji manual Launcher menunggu pemilik proyek.
+
 **Description:** Verifikasi akhir di Launcher dan perbarui `docs/MILESTONES.md` untuk kemajuan M9.4 bagian lobi (jangan menandai M9.4 lengkap karena lantai atas masih tertunda).
 
 **Acceptance criteria:**
-- [ ] Semua Success Criteria spec tercentang.
-- [ ] MILESTONES mencatat dialog lobi selesai, lantai atas menyusul.
-- [ ] Tidak ada berkas sementara `zz_*` tersisa.
+- [x] Semua Success Criteria spec yang bisa diverifikasi tanpa GUI tercentang; satu kriteria Launcher ditandai menunggu pemilik.
+- [x] MILESTONES mencatat dialog lobi selesai, lantai atas menyusul.
+- [x] Tidak ada berkas sementara `zz_*` tersisa.
 
 **Verification:**
-- [ ] Manual Launcher: klik hotspot buku dan kru, buka Berkas, pastikan deskripsi tampil.
-- [ ] `git status --short` hanya menampilkan berkas yang disengaja.
+- [ ] Manual Launcher: klik hotspot buku dan kru, buka Berkas, pastikan deskripsi tampil. *(Menunggu pemilik proyek; lingkungan agen headless.)*
+- [x] `git status --short` hanya menampilkan berkas yang disengaja.
 
 **Dependencies:** Task 4
 **Files likely touched:** `docs/MILESTONES.md`

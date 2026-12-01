@@ -216,10 +216,10 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 Urutan sub-langkah (satu per satu, tiap sub-langkah memakai hanya API inti):
 
-- [ ] **M9.1** `data.rpy` (bukti, hotspot, firasat, analisis kasus 1) → butuh M2.3, M2.4, M2.5, M4.2, M7.1
+- [ ] **M9.1** `data.rpy` (bukti, hotspot, firasat, analisis kasus 1) → butuh M2.3, M2.4, M2.5, M4.2, M7.1 → **sebagian**: `cases/case01/data.rpy` sudah memuat data lobi (2 bukti, 3 hotspot, 3 firasat); analisis dan data babak lain menyusul.
 - [x] **M9.2** `b0_penugasan` (pesan/telepon koordinator) → butuh M6.1 → selesai 2026-12-01: `cases/case01/b0_penugasan.rpy` memanggil `pesan()` dari koordinator lalu reaksi singkat Zayn/Lily. `label start` sudah memanggil label ini.
 - [x] **M9.3** `b1_briefing` (Suhendra) → butuh M9.1 → selesai 2026-12-01: `cases/case01/b1_briefing.rpy` memuat briefing Suhendra, pertanyaan prosedural Zayn, dan ketidaknyamanan Lily pada brosur/foto. Dialog belum memakai data kasus M9.1; latar sementara memakai `Solid` dari token. Setelah briefing alur kembali ke menu sampai M9.4 diisi.
-- [ ] **M9.4** `b2_lobi` (lobi dan lantai atas; wawancara) → butuh M3.1, M3.3, M9.1
+- [ ] **M9.4** `b2_lobi` (lobi dan lantai atas; wawancara) → butuh M3.1, M3.3, M9.1 → **sebagian selesai 2026-12-01 (lobi)**: `cases/case01/b2_lobi.rpy` memuat `c01_b2_lobi`, dialog pembuka, `c01_lobi_buku_keluhan`, `c01_lobi_penjaga`, dan `c01_lobi_housekeeping`. `data.rpy` mendaftarkan dua bukti (`c01_keluhan_tamu`, `c01_kehilangan_2008`), tiga hotspot, dan tiga firasat lobi. `label start` sudah menyambung briefing ke lobi. **Lantai atas belum dikerjakan.**
 - [ ] **M9.5** `b3_riset` → butuh M3.1, M3.3, M9.1
 - [ ] **M9.6** `b4_basement` → butuh M3.1, M3.2, M9.1
 - [ ] **M9.7** `b5_analisis` → butuh M7.1, M9.1

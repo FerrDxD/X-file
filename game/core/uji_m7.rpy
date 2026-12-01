@@ -19,6 +19,10 @@ init python:
         simpan_rasio_nilai = rasionalitas.nilai
         simpan_rasio_status = status_rasio
         simpan_ambang = set(ambang_tercapai)
+        ## Simpan isi registry definisi seperti uji_m4 memulihkan FIRASAT
+        ## (temuan tinjauan M7 minor 2): ANALISIS bukan default, jadi isinya
+        ## tidak bisa dipulihkan rollback/save — harus eksplisit.
+        simpan_analisis = {k: dict(v) for k, v in ANALISIS.items()}
 
         try:
             ANALISIS.clear()
@@ -80,16 +84,40 @@ init python:
             hasil = proses_analisis()
             cek("proses salah mengembalikan salah", hasil == "salah")
             cek("penalti diterapkan", rasionalitas.nilai == 100 - RASIO_PENALTI_SALAH)
+            cek("sesi ditutup setelah salah", pilihan_lengkap() is False)
 
-            ## proses_analisis benar/sebagian: tanpa penalti.
+            ## Alur nyata: konten memanggil screen analisis lagi untuk "coba
+            ## lagi" → mulai_analisis menyiapkan slot kosong dengan keputusan baru.
+            mulai_analisis("uji_kasus")
+            cek("coba lagi mulai kosong", analisis_pilihan == {"entitas": None, "jangkar": None})
+            analisis_pilihan["entitas"] = "b1"
+            analisis_pilihan["jangkar"] = "b3"
+
+            ## proses_analisis benar/sebagian: tanpa penalti, sesi tetap ditutup.
             rasionalitas.nilai = 100
             analisis_pilihan["entitas"] = "b1"
             analisis_pilihan["jangkar"] = "b3"
             cek("proses benar tanpa penalti", proses_analisis() == "benar" and rasionalitas.nilai == 100)
+            cek("sesi ditutup setelah benar", pilihan_lengkap() is False)
+
+            ## Kontras: benar/sebagian juga menutup sesi (masuk lagi = keputusan baru).
+            mulai_analisis("uji_kasus")
+            rasionalitas.nilai = 100
             analisis_pilihan["entitas"] = "b2"
             analisis_pilihan["jangkar"] = "b3"
             cek("proses sebagian tanpa penalti",
                 proses_analisis() == "sebagian" and rasionalitas.nilai == 100)
+            cek("sesi ditutup setelah sebagian", pilihan_lengkap() is False)
+
+            ## Proses lagi setelah salah: "coba lagi" dari nol (minor 3).
+            mulai_analisis("uji_kasus")
+            rasionalitas.nilai = 100
+            analisis_pilihan["entitas"] = "b9"
+            analisis_pilihan["jangkar"] = "b9"
+            cek("proses salah lagi", proses_analisis() == "salah")
+            mulai_analisis("uji_kasus")
+            cek("pilihan kosong setelah salah", analisis_pilihan == {"entitas": None, "jangkar": None})
+            rasionalitas.nilai = 100
 
             ## M7.3: opsi_analisis hanya membaca status_rasio.
             status_rasio = "normal"
@@ -102,6 +130,7 @@ init python:
             cek("opsi teliti hilang saat habis", opsi_analisis("~b2") is False)
         finally:
             ANALISIS.clear()
+            ANALISIS.update({k: dict(v) for k, v in simpan_analisis.items()})
             analisis_pilihan.clear()
             analisis_pilihan.update(simpan_pilihan)
             analisis_aktif = simpan_aktif

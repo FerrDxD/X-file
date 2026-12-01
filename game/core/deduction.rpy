@@ -60,17 +60,27 @@ init python:
         ## layar hanya menawarkan bukti milik pemain).
         return analisis_pilihan.get(nama_slot)
 
+    def kasus_analisis_aktif():
+        ## Entri ANALISIS untuk kasus aktif, atau None bila tidak ada
+        ## (mis. sesi analisis sudah disimpulkan/direset).
+        return ANALISIS.get(analisis_aktif)
+
     def pilihan_lengkap():
-        ## True bila semua slot terisi.
-        return analisis_pilihan and all(
+        ## True bila semua slot kasus aktif terisi.
+        kasus = kasus_analisis_aktif()
+        if kasus is None or not analisis_pilihan:
+            return False
+        return all(
             analisis_pilihan.get(nama) is not None
-            for nama, _wajib in ANALISIS[analisis_aktif]["slots"]
+            for nama, _wajib in kasus["slots"]
         )
 
     def evaluasi_analisis():
         ## Evaluasi pilihan pemain terhadap ANALISIS[analisis_aktif].
         ## Mengembalikan ("benar", "sebagian", atau "salah").
         ## Murni logika: tidak mengubah meteran, tidak menampilkan apa pun.
+        if kasus_analisis_aktif() is None:
+            raise ValueError("Belum ada sesi analisis aktif.")
         if not pilihan_lengkap():
             raise ValueError("Pilihan analisis belum lengkap.")
 
@@ -84,12 +94,17 @@ init python:
         return "salah"
 
     def proses_analisis():
-        ## Evaluasi lalu terapkan efeknya. Salah → penalti lewat API mesin
-        ## meteran (A8: block rollback). Benar/sebagian → penyelesaian terbuka
-        ## (flag yang dibaca konten; endings ditangani M2/M9).
+        ## Evaluasi lalu terapkan efeknya. Sesi analisis ditutup SETELAH
+        ## setiap simpulan: memasuki layar analisis lagi harus memulai dari
+        ## nol, bukan memutar ulang keputusan lama (mencegah penalti berulang
+        ## tanpa pemikiran baru — tinjauan M7 minor 3). Salah → penalti lewat
+        ## API mesin meteran (A8: block rollback); benar/sebagian → penyelesaian
+        ## terbuka (flag dibaca konten; endings ditangani M2/M9).
+        global analisis_aktif
         hasil = evaluasi_analisis()
         if hasil == "salah":
             terapkan_penalti()
+        analisis_aktif = ""
         return hasil
 
     def opsi_analisis(opsi):
@@ -102,10 +117,6 @@ init python:
         ## Set slot aktif: bukti berikutnya yang dipilih pemain masuk slot ini.
         global analisis_slot_aktif
         analisis_slot_aktif = nama_slot
-
-    def aksi_slot(nama_slot):
-        ## Action: pilih bukti untuk slot aktif (screen language Action).
-        return SetSlotBukti(nama_slot)
 
     class PilihSlot(Action):
         ## Set analisis_slot_aktif (pola Action SDK).

@@ -1,10 +1,16 @@
 ## Layar analisis (FR-10, M7.1-M7.3; ARCHITECT 7.7). Tampilan saja (R3): slot
 ## kesimpulan, pilihan bukti dari berkas pemain, dan hasil. Semua logika di
-## core/deduction.rpy. Dibuka konten kasus dengan `call screen analisis("c01")`;
-## kembali dengan hasil evaluasi ("benar"/"sebagian"/"salah") atau None bila
-## pemain keluar tanpa menyimpulkan.
+## core/deduction.rpy. Dibuka konten kasus dengan `call screen analisis("c01")`
+## dan kembali dengan salah satu:
+##   "benar"/"sebagian"/"salah" — hasil evaluasi (Function, ketika diklik),
+##   "berkas"                    — pemain ingin membuka layar berkas dulu,
+##   None                        — pemain keluar tanpa menyimpulkan.
+## Kontrak siklus hidup (ARCHITECT 7.7): setelah hasil "salah", pilihan
+## dikosongkan otomatis (proses_analisis → reset_analisis) supaya "coba lagi"
+## memakai keputusan baru.
 ##
-## Angka tampilan tanpa token ditandai: tinggi kartu, ukuran grid bukti.
+## xsize 400 dan tinggi minimum tombol: nilai tanpa token, ditandai di sini
+## sampai M1.4/M1.5 memutuskan padanannya (pola M1.2-M1.3).
 
 screen analisis(kasus):
 
@@ -73,11 +79,11 @@ screen analisis(kasus):
                 textbutton _("Simpulkan"):
                     style "survei_tombol"
                     sensitive pilihan_lengkap()
-                    action Return(proses_analisis())
+                    action Function(proses_analisis)
 
                 textbutton _("Berkas"):
                     style "survei_tombol"
-                    action Return(None)
+                    action Return("berkas")
 
                 textbutton _("Keluar"):
                     style "survei_tombol"
@@ -102,13 +108,15 @@ style analisis_judul is gui_text:
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_TITLE[:-2])
     color TOKEN_COMPONENT_DOSSIER_CARD_FG
 
+## Sorotan slot aktif memakai properti selected_idle_background (mekanisme
+## status tombol SDK 8.5.3), bukan gaya "<base>_selected" yang tidak dikenal
+## mesin (temuan tinjauan M7 minor 5).
 style analisis_slot_tombol is button:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    selected_idle_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     padding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
     xsize 400
-
-style analisis_slot_tombol_selected is analisis_slot_tombol:
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
 
 style analisis_slot_nama is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
@@ -120,6 +128,7 @@ style analisis_bukti_tombol is button:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
     padding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
     xsize 400
+    ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
 
 style analisis_bukti_tombol_text is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI

@@ -1,5 +1,7 @@
 ## Logika meteran (ARCHITECT 7.1, 8.1, 8.3; kontrak di 7.10).
 ## Ambang hanya dihitung di cek_ambang(). Pemanggil lain membaca status_*.
+## Efek atmosferik (fx.rpy, M5) dipicu dari sini, satu-satunya titik pemicu;
+## fx sendiri hanya membaca status dan tidak menghitung ambang (R2).
 
 init -50 python:
     class Meter:
@@ -39,6 +41,18 @@ init python:
             if status != "normal" and status not in ambang_tercapai:
                 ambang_tercapai.add(status)
                 baru.append(status)
+
+        ## Pemicu efek atmosferik (M5.2): satu-satunya titik yang memanggil
+        ## fx. Meters tidak memanggil fungsi fx jika fx belum terdefinisi
+        ## (mis. saat uji init sebelum semua modul termuat).
+        if baru:
+            for status in baru:
+                if status in ("tinggi", "penuh", "rendah", "habis"):
+                    try:
+                        cek_fx_ambang(status)
+                    except NameError:
+                        pass
+
         return baru
 
     def on_aksi_investigasi():
@@ -47,7 +61,7 @@ init python:
 
     def terapkan_penalti(n=RASIO_PENALTI_SALAH):
         rasionalitas.ubah(-n)
-        # Penalti tidak boleh hilang lewat rollback (A8, ARCHITECT 8.1).
+        # Penalti tidak bisa dibatalkan lewat rollback (A8, ARCHITECT 8.1).
         renpy.block_rollback()
         return cek_ambang()
 

@@ -66,3 +66,4 @@ style meteran_bar_takut is bar:
 ## Meteran tampil sebagai overlay saat dialog di dalam permainan.
 init python:
     config.overlay_screens.append("layar_meteran")
+    config.overlay_screens.append("fx_reaktif")

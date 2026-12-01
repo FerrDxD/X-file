@@ -184,9 +184,9 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M5 — Efek atmosferik
 
-- [ ] **M5.1** `core/fx.rpy`: lampu berkedip, getar layar, noise, dengung (channel `ambient`).
-- [ ] **M5.2** Efek reaktif terhadap `status_rasio` dan `status_takut` (hanya membaca status). → butuh M2.2, M5.1
-- [ ] **M5.3** Pastikan efek berjalan mulus di build web dan HP. → butuh M5.1, M5.2
+- [x] **M5.1** `core/fx.rpy`: lampu berkedip, getar layar, noise, dengung (channel `ambient`). → butuh M2.2 → selesai 2026-12-01: transform `fx_kedip_lampu`, `fx_getar_layar`, `fx_noise_overlay` (image noise dari Solid token, tanpa aset), fungsi `kedip_lampu()`, `getar_layar()`, `mulai_dengung()`, `hentikan_dengung()`, `tampil_noise()`; channel `ambient` terdaftar dengan mixer `sfx`. Transform visual belum diuji di Launcher.
+- [x] **M5.2** Efek reaktif terhadap `status_rasio` dan `status_takut` (hanya membaca status). → butuh M2.2, M5.1 → selesai 2026-12-01: `cek_fx_ambang(status)` dipanggil dari `cek_ambang()` di mesin meteran (satu titik pemicu); layar overlay `fx_reaktif` hanya membaca `status_takut`/`status_rasio` (R2).
+- [ ] **M5.3** Pastikan efek berjalan mulus di build web dan HP. → butuh M5.1, M5.2 → terbuka: butuh build web (Launcher, manual) dan uji browser HP oleh pemilik.
 - **Selesai bila:** efek berjalan mulus di build web dan HP, dan tidak ada efek yang menghitung ambang sendiri.
 
 ### M6 — Telepon/pesan koordinator

@@ -191,9 +191,9 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M6 — Telepon/pesan koordinator
 
-- [ ] **M6.1** `core/comms.rpy`, `screen pesan`, `pesan()` dan `telepon()`. → butuh M1.1, M2.1
-- [ ] **M6.2** Koordinator tanpa sprite, hanya teks dengan sebutan "Koordinator" (tanpa nama). → butuh M6.1
-- [ ] **M6.3** Uji: pesan dan panggilan tampil, tersimpan di `riwayat_pesan`, ikut save/load, nyaman di layar kecil. → butuh M6.2
+- [x] **M6.1** `core/comms.rpy`, `screen pesan`, `pesan()` dan `telepon()`. → butuh M1.1, M2.1 → selesai 2026-12-01: `catat_pesan()` (logika murni), `pesan()`, `telepon()` (indikator layar `panggilan`, tanpa sprite), `riwayat_terbalik()`; layar `pesan` = gelembung chat dari `riwayat_pesan` dengan viewport yang bisa digulir mouse/sentuh/keyboard. Visual belum diuji di Launcher.
+- [x] **M6.2** Koordinator tanpa sprite, hanya teks dengan sebutan "Koordinator" (tanpa nama). → butuh M6.1 → selesai 2026-12-01: memakai karakter `koordinator` yang sudah ada (characters.rpy), tanpa karakter/nama baru; uji M6 memverifikasi `koordinator.name == "Koordinator"`.
+- [ ] **M6.3** Uji: pesan dan panggilan tampil, tersimpan di `riwayat_pesan`, ikut save/load, nyaman di layar kecil. → butuh M6.2 → sebagian: pencatatan dan urutan riwayat lulus uji otomatis ("Semua uji M6 lulus."); `riwayat_pesan` adalah `default` jadi struktur save/rollback otomatis, tapi tampil di layar, save/load nyata, dan kenyamanan layar kecil masih perlu uji Launcher.
 - **Selesai bila:** pesan dan panggilan bisa ditampilkan, tersimpan di `riwayat_pesan`, ikut save/load, dan nyaman di layar kecil.
 
 ### M7 — Analisis bukti

@@ -103,11 +103,7 @@ style frame:
 ## bekerja. Bila Ren'Py kelak menawarkan mekanisme resmi, ganti yang ini dan
 ## hapus catatannya — jangan biarkan dua mekanisme hidup bersamaan (R2).
 ##
-## Catatan tempat: `default ukuran_teks` seharusnya pindah ke core/state.rpy saat
-## M2 membuatnya (state yang berubah tinggal di modul pemiliknya, R1/R8). Sampai
-## itu, ia tinggal di sini bersama layar yang memakainya.
-
-default ukuran_teks = "sedang"
+## `default ukuran_teks` ada di core/state.rpy (M2, R1/R8).
 
 ## Skala tiap tingkat. Titik awal, satu tempat saja; jangan menyalin angka ini
 ## ke layar atau ke tengah skrip (aturan angka penyeimbang tetap di satu modul).

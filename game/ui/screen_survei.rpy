@@ -1,6 +1,7 @@
 ## Layar survei lokasi (FR-05, M3.1). Setiap hotspot adalah tombol transparan
 ## dengan area koordinat 1920x1080 (gui.init di gui.rpy). Hanya hotspot yang lolos
-## syarat yang tampil. Hasil dikembalikan lewat Return: id hotspot, atau "keluar".
+## syarat yang tampil. Hasil dikembalikan lewat Return: id hotspot, "berkas"
+## (buka layar berkas), "lily" (Tanya Lily), atau "keluar".
 
 screen survei(lokasi):
 

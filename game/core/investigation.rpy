@@ -4,7 +4,7 @@
 init -40 python:
     HOTSPOT = {}
 
-    HOTSPOT_ID_CADANGAN = ("berkas", "keluar")
+    HOTSPOT_ID_CADANGAN = ("berkas", "keluar", "lily")
     HOTSPOT_MIN = int(TOKEN_COMPONENT_HOTSPOT_MIN_SIZE[:-2])
 
     def def_hotspot(lokasi, id, area, aksi, syarat=None):

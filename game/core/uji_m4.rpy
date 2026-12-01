@@ -20,6 +20,9 @@ init python:
                 gagal.append(nama)
 
         try:
+            ## Mengubah registry definisi (FIRASAT) hanya di uji developer dan
+            ## selalu dipulihkan di finally — pengecualian sadar terhadap aturan
+            ## "konstanta tidak berubah saat runtime" (AGENTS bagian 6).
             FIRASAT.clear()
             def_firasat("uji_kamar", "Petunjuk jelas.", "Petunjuk samar.")
             def_firasat("uji_kamar", "Petunjuk kedua.", "Petunjuk kedua samar.")
@@ -33,13 +36,17 @@ init python:
             cek("ketakutan naik TAKUT_PER_FIRASAT", ketakutan.nilai == TAKUT_PER_FIRASAT)
             cek("hitungan pemakaian bertambah", firasat_dipakai.get("uji_kamar") == 1)
 
-            ## Ketakutan tinggi: teks samar dipakai bila tersedia.
+            ## Ketakutan tinggi: teks samar dipakai bila tersedia. Cabang
+            ## "penuh" juga diuji (tinjauan M4, MINOR 4).
             ketakutan.nilai = TAKUT_AMBANG_TINGGI
             status_takut = "tinggi"
             cek("firasat berikutnya samar saat takut",
                 firasat_selanjutnya("uji_kamar") == "Petunjuk kedua samar.")
             cek("firasat tanpa versi samar tetap jelas",
                 firasat_selanjutnya("uji_dapur") == "Tanpa samar.")
+            status_takut = "penuh"
+            cek("firasat samar juga saat takut penuh",
+                firasat_selanjutnya("uji_kamar") == "Petunjuk kedua samar.")
 
             ## Habis: None, pemakaian tidak bertambah.
             firasat_dipakai["uji_kamar"] = len(FIRASAT["uji_kamar"])

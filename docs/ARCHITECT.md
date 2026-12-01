@@ -390,7 +390,7 @@ Aturan pemakaian:
 - **Bekukan (R4):** nama dan parameter di tabel ini tidak boleh diubah setelah milestone konsumennya mulai memakainya. Menambah boleh; mengganti nama merusak kode pemanggil dan save lama.
 - **Konten hanya memanggil (R3):** folder `cases/` tidak mendefinisikan fungsi, layar, atau mekanik baru; ia hanya memakai tabel ini.
 - **Konsumen membaca, tidak menghitung ulang (R2):** ambang, penalti, dan kondisi gerbang dihitung di modul pemiliknya; pemanggil hanya membaca `status_rasio` dan `status_takut`.
-- `cek_ambang()` dipanggil hanya dari dalam mesin meteran itu sendiri (lewat `on_aksi_investigasi()` dan `terapkan_penalti()`), bukan dari layar, efek, atau skrip kasus.
+- `cek_ambang()` dipanggil hanya dari dalam mesin meteran itu sendiri (lewat `on_aksi_investigasi()`, `terapkan_penalti()`, dan `tambah_ketakutan()`), bukan dari layar, efek, atau skrip kasus.
 - Contoh di 7.1–7.9 memakai antarmuka yang sama dengan tabel ini; bila sebuah contoh terlihat menyimpang, **tabel ini yang berlaku**.
 
 ## 8. Aturan Sistem

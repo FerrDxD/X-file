@@ -176,6 +176,7 @@ Semua dideklarasikan dengan `default` supaya ikut save dan rollback.
 | `status_rasio`, `status_takut` | `str` | Hasil `cek_ambang()`; hanya dibaca di luar mesin meteran |
 | `ambang_tercapai` | `set` | Ambang yang sudah pernah terdeteksi, supaya tiap ambang hanya dilaporkan sekali |
 | `ukuran_teks` | `str` | Pilihan ukuran teks pemain (A10); ada di `core/state.rpy` sejak M2 |
+| `lokasi_survei` | `str` | Lokasi yang sedang disurvei; diisi pemanggil sebelum `call investigasi_lokasi` (M3) |
 | `firasat_dipakai` | `dict` | Hitungan pemakaian Tanya Lily per lokasi |
 | `riwayat_pesan` | `list` | Pesan dan telepon koordinator |
 | `analisis_pilihan` | `dict` | Kesimpulan yang dipilih pemain |
@@ -266,29 +267,24 @@ init python:
 ```renpy
 # cases/case01/data.rpy
 init python:
-    HOTSPOT = {
-        "c01_lobi": [
-            dict(id="buku_keluhan", area=(420, 610, 260, 140), syarat=None),
-            dict(id="meja_penjaga", area=(900, 560, 380, 200), syarat=None),
-        ],
-    }
+    def_hotspot("c01_lobi", "buku_keluhan", (420, 610, 260, 140), "c01_lobi_buku_keluhan")
+    def_hotspot("c01_lobi", "meja_penjaga", (900, 560, 380, 200), "c01_lobi_meja_penjaga",
+        syarat=lambda: bukti_cukup(BUKTI_BASEMENT, 3))
 
-# ui/screen_survei.rpy
+# core/investigation.rpy (sudah diimplementasikan di M3)
 screen survei(lokasi):
-    for h in HOTSPOT[lokasi]:
-        if h["syarat"] is None or h["syarat"]():
-            button:
-                area h["area"]
-                background None
-                hover_background "#ffffff22"
-                action Return(h["id"])
+    for h in daftar_hotspot(lokasi):
+        button:
+            area h["area"]
+            style "survei_hotspot"
+            action Return(h["id"])
 
-    use meters_overlay
-    use tombol_berkas
-    use tombol_tanya_lily(lokasi)
+    hbox:
+        textbutton _("Berkas") action Return("berkas")
+        textbutton _("Kembali") action Return("keluar")
 ```
 
-Area hotspot memakai koordinat 1920×1080 dan akan ikut skala layar. Hotspot di HP harus cukup besar untuk disentuh.
+Area hotspot memakai koordinat 1920×1080 (`gui.init(1920, 1080)`). `def_hotspot` menolak area yang lebih kecil dari `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE`, supaya hotspot cukup besar untuk disentuh. Id `berkas` dan `keluar` dicadangkan untuk tombol layar.
 
 ### 7.4 Loop survei lokasi
 
@@ -296,18 +292,14 @@ Area hotspot memakai koordinat 1920×1080 dan akan ikut skala layar. Hotspot di 
 # cases/case01/b2_lobi.rpy
 label c01_b2_lobi:
     scene bg_c01_lobi with dissolve
-    $ aksi_di_lokasi = 0
+    $ lokasi_survei = "c01_lobi"
+    call investigasi_lokasi
+    return
 
-label .loop:
-    call screen survei("c01_lobi")
-
-    if _return == "pergi_basement":
-        jump c01_b4_basement
-
-    $ aksi_di_lokasi += 1
-    $ on_aksi_investigasi()
-    call expression "c01_lobi_" + _return
-    jump .loop
+# Loop ada di core/investigation.rpy (label investigasi_lokasi). Loop mereset
+# aksi_di_lokasi, memanggil on_aksi_investigasi() setiap aksi, lalu memanggil
+# label aksi milik hotspot lewat aksi_hotspot(). Pindah ke basement dilakukan
+# oleh label aksi itu sendiri dengan `jump`, karena label aksi dipanggil dengan `call`.
 
 label c01_lobi_buku_keluhan:
     z "Buku keluhan lama, dari jaman hotel masih buka. Hampir semuanya soal lampu dan hawa dingin."
@@ -383,6 +375,10 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `bukti_cukup(wajib, minimum)` | `core/gates.rpy` | `core/investigation.rpy` (syarat hotspot), konten kasus | Gerbang progres berbasis jumlah bukti (FR-09) |
 | `catat_ending(id)` | `core/endings.rpy` | alur ending | Mencatat ending ke `persistent` |
 | `call screen survei(lokasi)` | `ui/screen_survei.rpy`, `core/investigation.rpy` | konten kasus | Survei point-and-click sebuah lokasi (FR-05) |
+| `def_hotspot(lokasi, id, area, aksi, syarat=None)` | `core/investigation.rpy` | konten kasus | Mendaftarkan hotspot; menolak id cadangan (`berkas`, `keluar`), id ganda, dan area di bawah `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE` |
+| `daftar_hotspot(lokasi)`, `aksi_hotspot(lokasi, id)` | `core/investigation.rpy` | `ui/screen_survei.rpy`, `core/investigation.rpy` | Hotspot yang lolos syarat; label aksi dari id |
+| `call investigasi_lokasi` | `core/investigation.rpy` | konten kasus | Loop survei; pemanggil mengisi `lokasi_survei` dahulu |
+| `daftar_berkas()` | `core/evidence.rpy` | `ui/screen_berkas.rpy` | Bukti yang sudah ditemukan untuk layar berkas |
 | `tanya_lily(lokasi)` | `core/firasat.rpy` | tombol di layar survei, konten kasus | Firasat berurutan; penambahan ketakutan lewat API meteran, bukan dihitung sendiri |
 | `kedip_lampu()`, `getar_layar()`, efek lain | `core/fx.rpy` | konten kasus, dipicu oleh status meteran | Efek atmosferik (FR-14) |
 | `pesan(pengirim, teks)`, `telepon(pengirim, teks)` | `core/comms.rpy`, `ui/screen_pesan.rpy` | konten kasus | Menyimpan ke `riwayat_pesan`; koordinator tanpa sprite dan tanpa nama |

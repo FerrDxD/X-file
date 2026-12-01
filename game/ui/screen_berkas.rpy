@@ -35,10 +35,10 @@ screen berkas():
                         vbox:
                             spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
 
-                            text bukti["judul"]:
+                            text bukti["judul"] substitute False:
                                 style "berkas_judul_bukti"
 
-                            text bukti["deskripsi"]:
+                            text bukti["deskripsi"] substitute False:
                                 style "berkas_isi"
 
             textbutton _("Tutup"):

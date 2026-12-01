@@ -27,7 +27,7 @@ screen survei(lokasi):
 
 style survei_hotspot is button:
     background None
-    hover_background Transform(Solid(TOKEN_SEMANTIC_COLOR_PRIMARY), alpha=0.25)
+    hover_background TOKEN_COMPONENT_HOTSPOT_HOVER_BG
 
 style survei_tombol is button:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)

@@ -4,7 +4,16 @@
 init -40 python:
     HOTSPOT = {}
 
+    HOTSPOT_ID_CADANGAN = ("berkas", "keluar")
+    HOTSPOT_MIN = int(TOKEN_COMPONENT_HOTSPOT_MIN_SIZE[:-2])
+
     def def_hotspot(lokasi, id, area, aksi, syarat=None):
+        if id in HOTSPOT_ID_CADANGAN:
+            raise ValueError("Id hotspot dipakai tombol survei: " + id)
+        if any(h["id"] == id for h in HOTSPOT.get(lokasi, [])):
+            raise ValueError("Id hotspot ganda di " + lokasi + ": " + id)
+        if area[2] < HOTSPOT_MIN or area[3] < HOTSPOT_MIN:
+            raise ValueError("Hotspot " + id + " lebih kecil dari target sentuh minimum")
         HOTSPOT.setdefault(lokasi, []).append(dict(id=id, area=area, aksi=aksi, syarat=syarat))
 
     def daftar_hotspot(lokasi):

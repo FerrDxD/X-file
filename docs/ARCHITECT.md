@@ -6,8 +6,8 @@
 | **Engine** | Ren'Py **8.5.3** (dikunci, M0.1; rilis stabil terbaru yang mendukung build **Web (Beta)** saat penguncian) |
 | **Target MVP** | Web browser (HTML5) di itch.io, PC dan HP |
 | **Merujuk ke** | `PRD.md` v0.7 |
-| **Status** | Draf 0.6 |
-| **Tanggal** | 2026-11-30 |
+| **Status** | Draf 0.8 |
+| **Tanggal** | 2026-12-01 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran teknis yang belum dikunci. Angka-angka penyeimbang (nilai meteran, ambang) adalah titik awal untuk di-tuning lewat playtest.
 
@@ -298,10 +298,12 @@ label c01_b2_lobi:
     call investigasi_lokasi
     return
 
-# Loop ada di core/investigation.rpy (label investigasi_lokasi). Loop mereset
-# aksi_di_lokasi, memanggil on_aksi_investigasi() setiap aksi, lalu memanggil
-# label aksi milik hotspot lewat aksi_hotspot(). Pindah ke basement dilakukan
-# oleh label aksi itu sendiri dengan `jump`, karena label aksi dipanggil dengan `call`.
+# Loop ada di core/investigation.rpy (label investigasi_lokasi). Loop
+# memvalidasi label aksi hotspot tanpa-syarat lebih dulu (kandidat 5), mereset
+# aksi_di_lokasi, lalu memanggil on_aksi_investigasi() setiap aksi — tapi hanya
+# setelah label aksi terverifikasi ada — dan memanggil label aksi milik hotspot
+# lewat aksi_hotspot(). Pindah ke basement dilakukan oleh label aksi itu
+# sendiri dengan `jump`, karena label aksi dipanggil dengan `call`.
 
 label c01_lobi_buku_keluhan:
     z "Buku keluhan lama, dari jaman hotel masih buka. Hampir semuanya soal lampu dan hawa dingin."
@@ -379,7 +381,7 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `call screen survei(lokasi)` | `ui/screen_survei.rpy`, `core/investigation.rpy` | konten kasus | Survei point-and-click sebuah lokasi (FR-05) |
 | `def_hotspot(lokasi, id, area, aksi, syarat=None)` | `core/investigation.rpy` | konten kasus | Mendaftarkan hotspot; menolak id cadangan (`berkas`, `keluar`, `lily` — di `HOTSPOT_ID_CADANGAN`, diturunkan dari konstanta protokol survei), id ganda, dan area di bawah `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE` |
 | `daftar_hotspot(lokasi)`, `aksi_hotspot(lokasi, id)` | `core/investigation.rpy` | `ui/screen_survei.rpy`, `core/investigation.rpy` | Hotspot yang lolos syarat; label aksi dari id |
-| `call investigasi_lokasi` | `core/investigation.rpy` | konten kasus | Loop survei; pemanggil mengisi `lokasi_survei` dahulu |
+| `call investigasi_lokasi` | `core/investigation.rpy` | konten kasus | Loop survei; pemanggil mengisi `lokasi_survei` dahulu. Validasi dini: label aksi hotspot tanpa-syarat diperiksa saat masuk; di dev (`config.developer`) label yang tidak ada melempar `ValueError` — bug konten tidak dibayar pemain sebagai aksi + ketakutan |
 | `daftar_berkas()` | `core/evidence.rpy` | `ui/screen_berkas.rpy` | Bukti yang sudah ditemukan untuk layar berkas |
 | `tanya_lily(lokasi)` | `core/firasat.rpy` | tombol di layar survei, konten kasus | Firasat berurutan; penambahan ketakutan lewat API meteran, bukan dihitung sendiri |
 | `kedip_lampu()`, `getar_layar()`, efek lain | `core/fx.rpy` | konten kasus, dipicu oleh status meteran | Efek atmosferik (FR-14) |
@@ -517,6 +519,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 | Versi | Tanggal | Catatan |
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
+| 0.8 | 2026-12-01 | Kandidat 5: label aksi hotspot tanpa-syarat divalidasi saat masuk `investigasi_lokasi`; di developer mode label hilang melempar `ValueError`. Aksi dan ketakutan baru dihitung setelah label terverifikasi. `uji_m3` mencakup label hilang, label valid, hotspot bersyarat, dan lokasi kosong |
 | 0.7 | 2026-12-01 | M7 + kerangka uji: pohon §4 memuat berkas uji (`uji_kerangka.rpy`, `uji_m2..m7`); §7.10 baris `pesan/telepon` mendapat kontrak pemanggilan (hanya `$` dari label runtime); §11.2 mencatat `call uji_mN`/`call uji_semua`; baris `def_hotspot` disinkronkan dengan `HOTSPOT_ID_CADANGAN` yang kini menyertakan `lily` |
 | 0.2 | 2026-11-29 | Selaraskan dengan `PRD.md` v0.5–0.6: hotel berhenti beroperasi (kru sisa; contoh hotspot `meja_penjaga`), bukti keluhan jadi arsip 2008, koordinator tanpa nama, sumber audio diputuskan |
 | 0.3 | 2026-11-30 | D0.3: kontrak antarmuka inti dari `MILESTONES.md` bagian 5 disalin ke §7.10, dengan kolom Pemilik diubah dari nomor milestone menjadi nama modul; aturan beku (R4), pemakaian konten (R3), dan larangan menghitung ulang (R2) dicatat bersama tabel. Tidak ada nomor bagian lain yang bergeser |

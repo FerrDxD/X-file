@@ -36,10 +36,32 @@ init -40 python:
                 return h["aksi"]
         raise KeyError("Hotspot tidak terdaftar: " + lokasi + "/" + id)
 
+    def label_hotspot_hilang(lokasi):
+        ## Label aksi hotspot yang tidak ada di game (laporan arsitektur
+        ## 2026-12-01, kandidat 5). Hanya hotspot tanpa-syarat: yang bersyarat
+        ## belum bisa diklik pemain, jadi divalidasi saat syaratnya terbuka.
+        ## def_hotspot tidak bisa memvalidasi sendiri — urutan init tidak
+        ## dijamin, banyak label konten baru ada setelah modul ini termuat.
+        return [h["aksi"] for h in HOTSPOT.get(lokasi, [])
+                if h["syarat"] is None and not renpy.has_label(h["aksi"])]
+
+    def periksa_label_hotspot(lokasi):
+        ## Validasi dini: label aksi yang salah-ketik harus gagal keras saat
+        ## survei dimulai, bukan setelah pemain membayar aksi + ketakutan.
+        ## Di dev ValueError menghentikan sesi (bug konten ketahuan di titik
+        ## masuk); di rilis loop aksi tetap punya cabang notifikasi sendiri.
+        hilang = label_hotspot_hilang(lokasi)
+        if hilang and config.developer:
+            raise ValueError(
+                "Label aksi hotspot tidak ada di " + lokasi + ": " + ", ".join(hilang))
+
 
 ## Pemanggil mengisi lokasi_survei lebih dulu, lalu `call investigasi_lokasi`.
+## Label aksi hotspot divalidasi saat masuk (kandidat 5): bug konten gagal
+## keras di dev, pemain tidak membayar aksi untuk label yang tidak ada.
 ## Ketakutan naik lewat on_aksi_investigasi(); skrip ini tidak menghitungnya sendiri.
 label investigasi_lokasi:
+    $ periksa_label_hotspot(lokasi_survei)
     $ aksi_di_lokasi = 0
 
 label .loop:
@@ -56,9 +78,11 @@ label .loop:
         $ tanya_lily(lokasi_survei)
         jump .loop
 
-    $ aksi_di_lokasi += 1
-    $ on_aksi_investigasi()
+    ## Aksi dan ketakutan baru dihitung setelah label aksi dipastikan ada:
+    ## label hilang adalah bug konten, bukan kesalahan pemain (kandidat 5).
     if renpy.has_label(aksi_hotspot(lokasi_survei, _return)):
+        $ aksi_di_lokasi += 1
+        $ on_aksi_investigasi()
         call expression aksi_hotspot(lokasi_survei, _return)
     else:
         $ renpy.notify("Aksi hotspot belum tersedia: " + _return)

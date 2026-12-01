@@ -58,9 +58,12 @@ init python:
     renpy.image("fx_blackout", Solid(TOKEN_PRIMITIVE_COLOR_BLACK))
 
     def _fx_boleh():
-        ## Efek visual hanya sah di luar fase init: show/hide layer melempar
-        ## "Hide may not run while in init phase", dan ambang bisa terhitung
-        ## saat init (mis. uji developer). Di init, efek dilewati diam-diam.
+        ## Efek hanya sah di luar fase init, dengan alasan berbeda per fungsi
+        ## (tinjauan kerangka uji, minor): renpy.show/renpy.hide dan
+        ## renpy.music.play melempar saat init; renpy.show_layer_at tidak
+        ## melempar, tapi menulis scene list konteks init sehingga efeknya
+        ## nyangkut di state awal. Ambang bisa terhitung saat init (mis. uji
+        ## developer memicu cek_ambang), jadi setiap efek menjaga dirinya.
         return not renpy.is_init_phase()
 
     def kedip_lampu():
@@ -84,6 +87,8 @@ init python:
         renpy.music.play(berkas, channel="ambient", loop=True)
 
     def hentikan_dengung():
+        ## Guard di sini redundan (music.stop sudah diam saat init) — disimpan
+        ## untuk simetri dengan mulai_dengung() saja.
         if not _fx_boleh():
             return
         renpy.music.stop(channel="ambient")

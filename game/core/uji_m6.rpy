@@ -1,8 +1,4 @@
 ## Uji M6 (developer). Logika comms: pencatatan riwayat_pesan, urutan tampil
-## terbalik, dan format entri. pesan()/telepon() penuh (renpy.say, layar
-## panggilan) hanya bisa dicoba di Launcher (M6.1-M6.3).
-
-## Uji M6 (developer). Logika comms: pencatatan riwayat_pesan, urutan tampil
 ## terbalik, dan format entri. Snapshot state standar memakai kerangka bersama
 ## (uji_kerangka.rpy). pesan()/telepon() penuh (renpy.say, layar
 ## panggilan) hanya bisa dicoba di Launcher (M6.1-M6.3).

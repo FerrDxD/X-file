@@ -1,5 +1,5 @@
-## Kerangka uji bersama (internal; BUKAN kontrak 7.10 — lihat ARCHITECT 4.3).
-## Tujuan: satu pemilik untuk snapshot/pemulihan state permainan dan
+## Kerangka uji bersama (internal — bukan kontrak 7.10; lihat ARCHITECT 7.10
+## dan 11.2). Tujuan: satu pemilik untuk snapshot/pemulihan state permainan dan
 ## pelaporan, supaya tiap uji_mN tidak menyalin ulang scaffolding yang rapuh
 ## (laporan arsitektur 2026-12-01, kandidat 3 — Strong).
 ##
@@ -10,12 +10,15 @@
 ##         try:
 ##             u.cek("nama pemeriksaan", kondisi)
 ##         finally:
-##         u.pulihkan()
+##             u.pulihkan()
 ##         return u.laporan()
 ##
 ## Registry definisi (HOTSPOT, BUKTI, FIRASAT, ANALISIS) tidak ikut snapshot
 ## standar karena ukurannya bervariasi per uji; pakai salin_registry() dan
 ## pulihkan_registry().
+##
+## Kontrak laporan: lulus = laporan() berawalan "Semua". Satu-satunya penghasil
+## string itu adalah laporan(), jadi runner boleh mengandalkannya.
 
 init python:
     import copy as _copy_uji
@@ -53,6 +56,11 @@ init python:
             global rasionalitas, ketakutan, ambang_tercapai, bukti_ditemukan
             global firasat_dipakai, riwayat_pesan, analisis_pilihan
             global analisis_aktif, analisis_slot_aktif, status_rasio, status_takut
+
+            if not self._simpan:
+                ## Dipanggil tanpa simpan() (mis. try gagal sebelum snapshot);
+                ## pulihkan tanpa data hanya akan menyesatkan.
+                return
 
             rasionalitas = self._simpan["rasionalitas"]
             ketakutan = self._simpan["ketakutan"]
@@ -94,14 +102,19 @@ init python:
     )
 
     def jalankan_semua_uji():
-        ## Runner agregat (uji_semua). Uji yang tidak ada dilaporkan apa
-        ## adanya; exception dari satu uji tidak menghentikan uji lain.
+        ## Runner agregat (uji_semua). Aturan: uji terdaftar tapi TIDAK ADA =
+        ## gagal (kalau tidak, berkas yang terhapus/salah nama akan tetap
+        ## dilaporkan "Total gagal: 0" — temuan tinjauan mayor). Uji yang ada
+        ## di store tapi belum didaftarkan juga gagal, supaya M8/M9 tidak lupa
+        ## mendaftar di UJI_MILESTONE. Exception satu uji tidak menghentikan
+        ## uji lain.
         ringkasan = []
         gagal = 0
         for nama in UJI_MILESTONE:
             fungsi = globals().get(nama)
             if fungsi is None:
                 ringkasan.append(nama + ": tidak ada")
+                gagal += 1
                 continue
             try:
                 hasil = fungsi()
@@ -112,6 +125,16 @@ init python:
             ringkasan.append(hasil)
             if not hasil.startswith("Semua"):
                 gagal += 1
+
+        ## Deteksi fungsi uji di store yang belum terdaftar (hijau palsu).
+        terdaftar = set(UJI_MILESTONE)
+        semua_fungsi = set(
+            nama for nama in globals() if nama.startswith("jalankan_uji_")
+        )
+        for nama in sorted(semua_fungsi - terdaftar):
+            ringkasan.append(nama + ": tidak terdaftar di UJI_MILESTONE")
+            gagal += 1
+
         return "\n".join(ringkasan) + "\nTotal gagal: " + str(gagal)
 
 label uji_semua:

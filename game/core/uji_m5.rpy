@@ -96,6 +96,19 @@ init python:
             sembunyikan_blackout = asli["sembunyi"]
             u.pulihkan()
 
+        ## Cakupan guard fase init (temuan tinjauan: _fx_boleh tanpa uji):
+        ## fungsi efek NYATA (bukan tiruan) harus aman dipanggil saat init —
+        ## guard membuatnya no-op, bukan melempar "Hide may not run while in
+        ## init phase". Di runtime (label) efek benar-benar dijalankan.
+        try:
+            u.cek("guard fx sesuai fase", _fx_boleh() == (not renpy.is_init_phase()))
+            for fungsi_nyata in (kedip_lampu, getar_layar, efek_habis,
+                                 tampil_blackout, sembunyikan_blackout):
+                fungsi_nyata()
+            u.cek("fungsi fx nyata selesai tanpa exception", True)
+        except Exception:
+            u.cek("fungsi fx nyata selesai tanpa exception", False)
+
         return u.laporan()
 
 label uji_m5:

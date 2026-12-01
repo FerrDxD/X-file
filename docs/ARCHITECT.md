@@ -80,7 +80,9 @@ berkas-mistis/
 │   │   ├── deduction.rpy          # layar analisis bukti
 │   │   ├── comms.rpy              # telepon/pesan teks koordinator IHM
 │   │   ├── endings.rpy            # ending, laporan kasus, persistent
-│   │   └── fx.rpy                 # transform ATL: lampu berkedip, getar, noise
+│   │   ├── fx.rpy                 # transform ATL: lampu berkedip, getar, blackout
+│   │   ├── uji_kerangka.rpy       # kerangka uji internal (BUKAN kontrak 7.10)
+│   │   ├── uji_m2.rpy … uji_m7.rpy # uji logika mesin per milestone (dev-only)
 │   │
 │   ├── ui/
 │   │   ├── tokens.rpy             # DIHASILKAN dari design-token.json

@@ -27,8 +27,25 @@ default analisis_slot_aktif = None
 
 init python:
     def mulai_analisis(kasus):
-        ## Siapkan state pemilihan untuk satu kasus; hanya slot milik kasus
-        ## itu yang tersedia. Membaca ANALISIS, menulis analisis_pilihan.
+        ## Siapkan state pemilihan untuk satu kasus. IDEMPOTEN: layar analisis
+        ## mengevaluasi ulang isinya setiap restart_interaction (statement $
+        ## di dieksekusi ulang — slast.py:1872), dan Action tombol memanggil
+        ## restart_interaction. Tanpa guard ini, pilihan pemain terhapus tiap
+        ## klik. Memanggil ulang untuk kasus yang sama = tidak melakukan apa pun.
+        global analisis_aktif, analisis_slot_aktif
+        if kasus not in ANALISIS:
+            raise KeyError("Analisis tidak terdaftar: " + kasus)
+        if analisis_aktif == kasus:
+            return
+        analisis_aktif = kasus
+        analisis_pilihan.clear()
+        for nama, _wajib in ANALISIS[kasus]["slots"]:
+            analisis_pilihan[nama] = None
+        analisis_slot_aktif = None
+
+    def reset_analisis(kasus):
+        ## Kosongkan pilihan untuk mulai dari nol (dipakai konten kasus yang
+        ## ingin mengulang kesimpulan tanpa keluar dari layar).
         global analisis_aktif, analisis_slot_aktif
         if kasus not in ANALISIS:
             raise KeyError("Analisis tidak terdaftar: " + kasus)

@@ -34,6 +34,17 @@ init python:
             cek("mulai kosong", analisis_pilihan == {"entitas": None, "jangkar": None})
             cek("mulai belum lengkap", pilihan_lengkap() is False)
 
+            ## Idempotensi (temuan tinjauan M7): layar mengevaluasi ulang `$ mulai_analisis`
+            ## setiap restart_interaction; pilihan pemain tidak boleh terhapus.
+            analisis_pilihan["entitas"] = "b1"
+            mulai_analisis("uji_kasus")
+            cek("mulai ulang tidak mengosongkan pilihan",
+                analisis_pilihan["entitas"] == "b1")
+
+            ## reset_analisis memang mengosongkan (untuk konten yang mengulang).
+            reset_analisis("uji_kasus")
+            cek("reset mengosongkan", analisis_pilihan == {"entitas": None, "jangkar": None})
+
             ## Kasus tidak terdaftar menimbulkan KeyError.
             try:
                 mulai_analisis("tak_ada")

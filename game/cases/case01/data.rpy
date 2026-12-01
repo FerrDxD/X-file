@@ -1,0 +1,15 @@
+## Data kasus 1 (M9.1/M9.4). Diisi saat init (prioritas 0) supaya registry dan
+## fungsi def_* dari core (init -40) sudah siap. Tidak diubah saat runtime.
+##
+## Irisan Task 1: bukti dan hotspot buku keluhan. Bukti kedua, firasat, dan
+## analisis menyusul di task berikutnya.
+
+init python:
+    def_bukti(
+        "c01_keluhan_tamu",
+        "Buku keluhan lama",
+        "Catatan tamu 2008-2013: lampu berkedip dan hawa dingin muncul bersamaan, "
+        "lalu isu \"hotel terkutuk\" mulai ditulis di margin.",
+        "c01_lobi")
+
+    def_hotspot("c01_lobi", "buku_keluhan", (420, 610, 260, 140), "c01_lobi_buku_keluhan")

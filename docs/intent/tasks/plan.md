@@ -42,15 +42,15 @@ Task 1 dan 2 menyentuh `b2_lobi.rpy` dan `data.rpy`; keduanya harus berurutan. T
 
 ### Phase 1: Irisan pertama — buku keluhan
 
-- [ ] **Task 1 — Lobi, buku keluhan, dan bukti pertama**
+- [x] **Task 1 — Lobi, buku keluhan, dan bukti pertama**
   - `b2_lobi.rpy`: `c01_b2_lobi`, dialog pembuka, `c01_lobi_buku_keluhan`.
   - `data.rpy`: `def_bukti("c01_keluhan_tamu", ...)` + `def_hotspot` buku.
   - Commit + push.
 
 ### Checkpoint: Task 1
-- [ ] Lint bersih.
-- [ ] `periksa_label_hotspot("c01_lobi")` lolos.
-- [ ] Bukti pertama bisa didapat dari label aksi.
+- [x] Lint bersih.
+- [x] `periksa_label_hotspot("c01_lobi")` lolos.
+- [x] Bukti pertama bisa didapat dari label aksi.
 
 ### Phase 2: Irisan kedua — wawancara kru
 

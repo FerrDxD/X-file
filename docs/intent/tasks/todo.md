@@ -6,26 +6,28 @@ Plan: `docs/intent/tasks/plan.md` · Spec: `docs/intent/SPEC-m9-dialog-lobi.md`
 
 ## Task 1 — Lobi, buku keluhan, dan bukti pertama
 
+**Status:** Selesai 2026-12-01.
+
 **Description:** Buat irisan vertikal pertama: label masuk `c01_b2_lobi`, dialog pembuka Zayn/Lily, label aksi `c01_lobi_buku_keluhan`, dan registrasi bukti + hotspot buku di `data.rpy`.
 
 **Acceptance criteria:**
-- [ ] `c01_b2_lobi` memakai latar sementara dari token, lalu `lokasi_survei = "c01_lobi"` dan `call investigasi_lokasi`.
-- [ ] `c01_lobi_buku_keluhan` memanggil `temukan_bukti("c01_keluhan_tamu")` saat runtime.
-- [ ] `data.rpy` memakai `init python:` dan mendaftarkan `c01_keluhan_tamu` serta hotspot `buku_keluhan`.
-- [ ] Tidak ada `Character` baru untuk karakter latar.
+- [x] `c01_b2_lobi` memakai latar sementara dari token, lalu `lokasi_survei = "c01_lobi"` dan `call investigasi_lokasi`.
+- [x] `c01_lobi_buku_keluhan` memanggil `temukan_bukti("c01_keluhan_tamu")` saat runtime.
+- [x] `data.rpy` memakai `init python:` dan mendaftarkan `c01_keluhan_tamu` serta hotspot `buku_keluhan`.
+- [x] Tidak ada `Character` baru untuk karakter latar.
 
 **Verification:**
-- [ ] Lint: `& 'C:\Users\Hype GLK\Downloads\renpy-8.5.3-sdk\renpy.exe' 'C:\berkas_mistis' lint` tanpa error.
-- [ ] Smoke test headless: masuk lobi, validasi hotspot lolos, tanpa `traceback.txt`.
+- [x] Lint: `& 'C:\Users\Hype GLK\Downloads\renpy-8.5.3-sdk\renpy.exe' 'C:\berkas_mistis' lint` tanpa error.
+- [x] Smoke test headless: masuk lobi, validasi hotspot lolos, tanpa `traceback.txt`.
 
 **Dependencies:** None
 **Files likely touched:** `game/cases/case01/b2_lobi.rpy`, `game/cases/case01/data.rpy`
 **Estimated scope:** S
 
 ## Checkpoint: Task 1
-- [ ] Lint bersih.
-- [ ] `periksa_label_hotspot("c01_lobi")` lolos.
-- [ ] Bukti pertama bisa didapat.
+- [x] Lint bersih.
+- [x] `periksa_label_hotspot("c01_lobi")` lolos.
+- [x] Bukti pertama bisa didapat.
 
 ## Task 2 — Wawancara kru sisa dan bukti kedua
 

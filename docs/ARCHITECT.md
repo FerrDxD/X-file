@@ -377,7 +377,7 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `bukti_cukup(wajib, minimum)` | `core/gates.rpy` | `core/investigation.rpy` (syarat hotspot), konten kasus | Gerbang progres berbasis jumlah bukti (FR-09) |
 | `catat_ending(id)` | `core/endings.rpy` | alur ending | Mencatat ending ke `persistent` |
 | `call screen survei(lokasi)` | `ui/screen_survei.rpy`, `core/investigation.rpy` | konten kasus | Survei point-and-click sebuah lokasi (FR-05) |
-| `def_hotspot(lokasi, id, area, aksi, syarat=None)` | `core/investigation.rpy` | konten kasus | Mendaftarkan hotspot; menolak id cadangan (`berkas`, `keluar`), id ganda, dan area di bawah `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE` |
+| `def_hotspot(lokasi, id, area, aksi, syarat=None)` | `core/investigation.rpy` | konten kasus | Mendaftarkan hotspot; menolak id cadangan (`berkas`, `keluar`, `lily` — di `HOTSPOT_ID_CADANGAN`, diturunkan dari konstanta protokol survei), id ganda, dan area di bawah `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE` |
 | `daftar_hotspot(lokasi)`, `aksi_hotspot(lokasi, id)` | `core/investigation.rpy` | `ui/screen_survei.rpy`, `core/investigation.rpy` | Hotspot yang lolos syarat; label aksi dari id |
 | `call investigasi_lokasi` | `core/investigation.rpy` | konten kasus | Loop survei; pemanggil mengisi `lokasi_survei` dahulu |
 | `daftar_berkas()` | `core/evidence.rpy` | `ui/screen_berkas.rpy` | Bukti yang sudah ditemukan untuk layar berkas |
@@ -517,6 +517,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 | Versi | Tanggal | Catatan |
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
+| 0.7 | 2026-12-01 | M7 + kerangka uji: pohon §4 memuat berkas uji (`uji_kerangka.rpy`, `uji_m2..m7`); §7.10 baris `pesan/telepon` mendapat kontrak pemanggilan (hanya `$` dari label runtime); §11.2 mencatat `call uji_mN`/`call uji_semua`; baris `def_hotspot` disinkronkan dengan `HOTSPOT_ID_CADANGAN` yang kini menyertakan `lily` |
 | 0.2 | 2026-11-29 | Selaraskan dengan `PRD.md` v0.5–0.6: hotel berhenti beroperasi (kru sisa; contoh hotspot `meja_penjaga`), bukti keluhan jadi arsip 2008, koordinator tanpa nama, sumber audio diputuskan |
 | 0.3 | 2026-11-30 | D0.3: kontrak antarmuka inti dari `MILESTONES.md` bagian 5 disalin ke §7.10, dengan kolom Pemilik diubah dari nomor milestone menjadi nama modul; aturan beku (R4), pemakaian konten (R3), dan larangan menghitung ulang (R2) dicatat bersama tabel. Tidak ada nomor bagian lain yang bergeser |
 | 0.6 | 2026-11-30 | M1.2: keputusan baru A10 — ukuran teks pemain dibuat sendiri (3 tingkat) karena Ren'Py 8.5.3 tidak punya preferensi ukuran teks bawaan; tempat mekanisme dan rencana pindah `default ukuran_teks` ke `core/state.rpy` saat M2 dicatat di A10 |

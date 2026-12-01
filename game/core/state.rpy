@@ -16,5 +16,8 @@ default status_takut = "normal"
 ## Ambang yang sudah pernah tercapai, supaya tiap ambang hanya terdeteksi sekali.
 default ambang_tercapai = set()
 
+## Hitungan pemakaian Tanya Lily per lokasi (ARCHITECT 6.1, dipakai M4).
+default firasat_dipakai = {}
+
 ## Ukuran teks pemain (A10). Dipindah ke sini dari screens.rpy pada M2.
 default ukuran_teks = "sedang"

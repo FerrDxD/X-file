@@ -50,3 +50,9 @@ init python:
         # Penalti tidak boleh hilang lewat rollback (A8, ARCHITECT 8.1).
         renpy.block_rollback()
         return cek_ambang()
+
+    def tambah_ketakutan(n):
+        ## Penambah ketakutan dari modul lain (mis. firasat M4) yang tetap
+        ## memicu cek_ambang(); penghitungan ambang tetap di mesin ini (R2).
+        ketakutan.ubah(n)
+        return cek_ambang()

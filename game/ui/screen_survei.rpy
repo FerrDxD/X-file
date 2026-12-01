@@ -16,6 +16,10 @@ screen survei(lokasi):
         yalign 1.0
         spacing int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
+        textbutton _("Tanya Lily"):
+            style "survei_tombol"
+            action Return("lily")
+
         textbutton _("Berkas"):
             style "survei_tombol"
             action Return("berkas")

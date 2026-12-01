@@ -177,9 +177,9 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M4 — Meteran UI dan Tanya Lily
 
-- [ ] **M4.1** `screen meters` dua bar, **tanpa label nama dan ikon**, dibedakan warna dari token, posisi tetap. → butuh M1.1, M2.1
-- [ ] **M4.2** `core/firasat.rpy` dan `tanya_lily(lokasi)`: petunjuk samar berurutan; menambah ketakutan lewat API M2. → butuh M2.2, M3.1
-- [ ] **M4.3** Perilaku firasat saat `status_takut` tinggi (hanya membaca status). → butuh M4.2
+- [ ] **M4.1** `screen meters` dua bar, **tanpa label nama dan ikon**, dibedakan warna dari token, posisi tetap. → butuh M1.1, M2.1 → selesai 2026-12-01: `ui/screen_meters.rpy`, dua bar `FieldValue` (rasionalitas kiri, ketakutan kanan), warna isi dan jalur dari token meter, tanpa label nama dan ikon. Tampilan visual belum diuji di Launcher.
+- [x] **M4.2** `core/firasat.rpy` dan `tanya_lily(lokasi)`: petunjuk samar berurutan; menambah ketakutan lewat API M2. → butuh M2.2, M3.1 → selesai 2026-12-01: `def_firasat()`, `firasat_selanjutnya()`, `firasat_pakai()`, `tanya_lily()`; ketakutan naik lewat `tambah_ketakutan()` di mesin meteran (R2).
+- [x] **M4.3** Perilaku firasat saat `status_takut` tinggi (hanya membaca status). → butuh M4.2 → selesai 2026-12-01: `firasat_selanjutnya()` memakai `teks_samar` bila konten menyediakannya; hanya membaca `status_takut`.
 - **Selesai bila:** bar bergerak sesuai nilai M2; kedua bar bisa dibedakan tanpa label; Tanya Lily tidak membocorkan jawaban dan perilakunya berubah saat ketakutan tinggi.
 
 ### M5 — Efek atmosferik

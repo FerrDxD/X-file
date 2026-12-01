@@ -41,7 +41,14 @@ label .loop:
         call screen berkas
         jump .loop
 
+    if _return == "lily":
+        $ tanya_lily(lokasi_survei)
+        jump .loop
+
     $ aksi_di_lokasi += 1
     $ on_aksi_investigasi()
-    call expression aksi_hotspot(lokasi_survei, _return)
+    if renpy.has_label(aksi_hotspot(lokasi_survei, _return)):
+        call expression aksi_hotspot(lokasi_survei, _return)
+    else:
+        $ renpy.notify("Aksi hotspot belum tersedia: " + _return)
     jump .loop

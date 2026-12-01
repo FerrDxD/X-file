@@ -33,6 +33,28 @@ init python:
             e4 = catat_pesan("pesan", "tak_dikenal", "Halo?")
             cek("pengirim tak dikenal tercatat", riwayat_pesan[-1] == e4)
             cek("pengirim tak dikenal tidak ada karakter", COMMS_KARAKTER.get("tak_dikenal") is None)
+            cek("nama tampil tak dikenal = kunci", nama_tampil("tak_dikenal") == "tak_dikenal")
+
+            ## Guard duplikat: entri identik BERURUTAN tidak tercatat dua kali
+            ## (re-execusi statement setelah save/load di tengah panggilan
+            ## selalu menyisipkan tepat setelah entri aslinya). Duplikat yang
+            ## tidak berdekatan tetap sah — konten boleh mengirim pesan yang
+            ## sama persis dua kali di momen berbeda.
+            c = catat_pesan("telepon", "koordinator", "Cek basement.")
+            jumlah_sebelum = len(riwayat_pesan)
+            c2 = catat_pesan("telepon", "koordinator", "Cek basement.")
+            cek("guard duplikat berurutan tidak menambah", len(riwayat_pesan) == jumlah_sebelum)
+            cek("guard duplikat kembalikan entri", c2 == c)
+            d = catat_pesan("telepon", "koordinator", "Isi berbeda.")
+            cek("entri berbeda tetap tercatat", riwayat_pesan[-1] == d and len(riwayat_pesan) == jumlah_sebelum + 1)
+            e7 = catat_pesan("pesan", "zayn", "Cek basement.")
+            cek("pesan sama dari momen lain tetap tercatat",
+                riwayat_pesan[-1] == e7 and e7 != c)
+
+            ## label_percakapan: telepon beri awalan, pesan tidak.
+            cek("label telepon", label_percakapan("telepon", "koordinator") == "Panggilan — Koordinator")
+            cek("label pesan", label_percakapan("pesan", "koordinator") == "Koordinator")
+            cek("label pesan tak dikenal", label_percakapan("pesan", "tak_dikenal") == "tak_dikenal")
 
             ## Pemetaan karakter: koordinator ke karakter tanpa nama.
             cek("koordinator terpetakan", COMMS_KARAKTER.get("koordinator") is koordinator)

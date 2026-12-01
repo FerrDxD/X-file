@@ -1,8 +1,10 @@
 ## Layar pesan (FR-17, M6.1; ARCHITECT 7.8). Menampilkan riwayat_pesan sebagai
 ## gelembung chat. Nyaman di layar kecil: viewport bisa digulir lewat mouse,
-## sentuhan, dan keyboard; tombol tutup berukuran sentuh (M3 pola hotspot 64px).
-## Tanpa gelembung berwarna khusus pengirim — pengirim ditulis sebagai label
-## teks biasa dengan warna token.
+## sentuhan, dan keyboard; tombol tutup berukuran sentuh (pola M3, 64px).
+##
+## Semua teks yang berasal dari data konten (pengirim, isi pesan) tampil dengan
+## substitute False lewat nama_tampil() — tanpa interpolasi aktif (temuan
+## tinjauan M6; konsisten dengan pola bukti M3).
 
 screen pesan():
     modal True
@@ -38,14 +40,8 @@ screen pesan():
                             spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
                             xfill True
 
-                            hbox:
-                                spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
-                                if jenis == "telepon":
-                                    text _("[pengirim!c] (panggilan)") substitute True:
-                                        style "pesan_pengirim"
-                                else:
-                                    text _("[pengirim!c]") substitute True:
-                                        style "pesan_pengirim"
+                            text label_percakapan(jenis, pengirim) substitute False:
+                                style "pesan_pengirim"
 
                             text teks substitute False:
                                 style "pesan_isi"
@@ -56,12 +52,12 @@ screen pesan():
 
 
 ## Indikator selama panggilan: hanya teks, tanpa sprite koordinator (AGENTS 7.1).
-screen panggilan(pengirim="Koordinator"):
+screen panggilan(pengirim="koordinator"):
     zorder 100
 
     frame:
         style "panggilan_frame"
-        text _("Panggilan — [pengirim!c]") substitute True:
+        text label_percakapan("telepon", pengirim) substitute False:
             style "panggilan_teks"
 
 

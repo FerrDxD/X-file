@@ -57,23 +57,25 @@ Plan: `docs/intent/tasks/plan.md` · Spec: `docs/intent/SPEC-m9-dialog-lobi.md`
 
 ## Task 3 — Firasat lobi dan penyelarasan data
 
+**Status:** Selesai 2026-12-01.
+
 **Description:** Daftarkan 3 firasat berurutan untuk `c01_lobi`, masing-masing dengan `teks_samar`. Selaraskan deskripsi bukti dengan dialog final.
 
 **Acceptance criteria:**
-- [ ] `def_firasat("c01_lobi", ...)` dipanggil 3 kali.
-- [ ] Setiap entri punya `teks_samar`.
-- [ ] Tidak ada angka penyeimbang baru di `data.rpy`.
+- [x] `def_firasat("c01_lobi", ...)` dipanggil 3 kali.
+- [x] Setiap entri punya `teks_samar`.
+- [x] Tidak ada angka penyeimbang baru di `data.rpy`.
 
 **Verification:**
-- [ ] Lint bersih.
-- [ ] `Tanya Lily` menampilkan firasat berurutan; saat ketakutan tinggi memakai versi samar.
+- [x] Lint bersih.
+- [x] `Tanya Lily` menampilkan firasat berurutan; saat ketakutan tinggi memakai versi samar.
 
 **Dependencies:** Task 2
 **Files likely touched:** `game/cases/case01/data.rpy`
 **Estimated scope:** S
 
 ## Checkpoint: Task 3
-- [ ] Firasat lobi berfungsi.
+- [x] Firasat lobi berfungsi.
 
 ## Task 4 — Sambung briefing ke lobi
 

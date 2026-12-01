@@ -65,12 +65,12 @@ Task 1 dan 2 menyentuh `b2_lobi.rpy` dan `data.rpy`; keduanya harus berurutan. T
 
 ### Phase 3: Firasat
 
-- [ ] **Task 3 — Firasat lobi dan penyelarasan data**
+- [x] **Task 3 — Firasat lobi dan penyelarasan data**
   - `data.rpy`: 3 entri `def_firasat("c01_lobi", ...)` dengan `teks_samar`; deskripsi bukti diselaraskan dengan dialog final.
   - Commit + push.
 
 ### Checkpoint: Task 3
-- [ ] `Tanya Lily` menampilkan firasat berurutan dan versi samar saat ketakutan tinggi.
+- [x] `Tanya Lily` menampilkan firasat berurutan dan versi samar saat ketakutan tinggi.
 
 ### Phase 4: Penyambungan dan verifikasi
 

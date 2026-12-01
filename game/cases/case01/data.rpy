@@ -12,4 +12,13 @@ init python:
         "lalu isu \"hotel terkutuk\" mulai ditulis di margin.",
         "c01_lobi")
 
+    def_bukti(
+        "c01_kehilangan_2008",
+        "Kehilangan 2008",
+        "Cerita kru sisa: gangguan listrik makin sering sejak 2008, dan sekitar "
+        "waktu itu ada orang hilang di sekitar hotel yang kasusnya tidak pernah jelas.",
+        "c01_lobi")
+
     def_hotspot("c01_lobi", "buku_keluhan", (420, 610, 260, 140), "c01_lobi_buku_keluhan")
+    def_hotspot("c01_lobi", "penjaga", (900, 560, 380, 200), "c01_lobi_penjaga")
+    def_hotspot("c01_lobi", "housekeeping", (1240, 520, 320, 220), "c01_lobi_housekeeping")

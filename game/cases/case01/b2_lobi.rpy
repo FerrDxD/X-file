@@ -40,3 +40,37 @@ label c01_lobi_buku_keluhan:
     "Zayn memotret halaman yang paling banyak ditandai."
     $ temukan_bukti("c01_keluhan_tamu")
     return
+
+
+label c01_lobi_penjaga:
+    "Seorang penjaga berusia sekitar enam puluhan muncul dari balik pintu samping. Seragamnya sudah tidak resmi lagi: kemeja lusuh dengan logo hotel yang hampir hilang."
+    "Zayn memperkenalkan diri. Penjaga itu mengangguk pelan, seperti sudah lama menunggu ada yang bertanya."
+
+    z "Anda masih menjaga gedung ini?"
+    "Penjaga itu mengangkat bahu. \"Saya tinggal di belakang. Kalau tidak ada yang menjaga, gedung ini sudah lama kosong.\""
+    z "Sejak kapan gangguannya memburuk?"
+    "\"Sejak 2008. Dulu lampu berkedip sesekali. Sekarang genset bisa mati tiga kali semalam.\""
+    l "Apa yang berubah tahun itu?"
+    "Penjaga itu terdiam. \"Ada orang hilang. Di sekitar hotel. Kasusnya tidak pernah jelas.\""
+    z "Siapa yang hilang?"
+    "\"Saya tidak tahu namanya. Yang saya ingat, setelah itu tamu mulai berkurang.\""
+    "Zayn mencatat. Lily tidak bertanya lagi, tetapi tangannya menggenggam lengan jaket Zayn."
+    $ temukan_bukti("c01_kehilangan_2008")
+    return
+
+
+label c01_lobi_housekeeping:
+    "Di ujung lorong, seorang perempuan paruh baya sedang melipat kain penutup kursi. Gerakannya lambat, tetapi rapi."
+    z "Anda masih merawat tempat ini?"
+    "\"Saya datang dua kali seminggu. Menyapu, membuka jendela. Setidaknya gedung ini tidak berdebu seluruhnya.\""
+    l "Sejak kapan Anda masih ke sini?"
+    "\"Sejak sebelum hotel ditutup. Saya dulu di housekeeping.\""
+    z "Apa yang berubah setelah 2008?"
+    "Perempuan itu berhenti melipat. \"Listrik. Lift. Suara di pipa. Dulu kami mengira pipa tua. Sekarang saya tidak yakin.\""
+    l "Ada yang lain?"
+    "\"Ada orang hilang. Saya tidak tahu siapa. Yang saya ingat, polisi datang, lalu tidak ada kabar lagi.\""
+    z "Anda ingat kapan tepatnya?"
+    "\"Sekitar waktu itu. Setelah kejadian, tamu-tamu mulai membatalkan pesanan.\""
+    "Zayn mencatat. Lily menatap lantai, lalu mengalihkan pandangan ke lorong yang gelap."
+    $ temukan_bukti("c01_kehilangan_2008")
+    return

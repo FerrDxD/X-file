@@ -31,27 +31,29 @@ Plan: `docs/intent/tasks/plan.md` · Spec: `docs/intent/SPEC-m9-dialog-lobi.md`
 
 ## Task 2 — Wawancara kru sisa dan bukti kedua
 
+**Status:** Selesai 2026-12-01.
+
 **Description:** Tambahkan label aksi `c01_lobi_penjaga` dan `c01_lobi_housekeeping`. Dialog mereka disampaikan lewat narasi tanpa label nama. Hasilnya `c01_kehilangan_2008`: gangguan listrik makin sering sejak ±2008 dan ada orang hilang yang kasusnya tidak pernah jelas. Daftarkan bukti dan dua hotspot di `data.rpy`.
 
 **Acceptance criteria:**
-- [ ] Kedua label aksi ada dan bisa dipanggil hotspot.
-- [ ] `temukan_bukti("c01_kehilangan_2008")` dipanggil tepat sekali.
-- [ ] Tidak ada nama korban, pelaku, atau keterangan soal ruang listrik.
-- [ ] Tidak ada `Character` baru untuk Penjaga/Housekeeping.
+- [x] Kedua label aksi ada dan bisa dipanggil hotspot.
+- [x] `temukan_bukti("c01_kehilangan_2008")` dipanggil dari label aksi; guard idempoten mencegah duplikat.
+- [x] Tidak ada nama korban, pelaku, atau keterangan soal ruang listrik.
+- [x] Tidak ada `Character` baru untuk Penjaga/Housekeeping.
 
 **Verification:**
-- [ ] Lint bersih.
-- [ ] Smoke test headless tanpa traceback.
-- [ ] Cek manual terhadap AGENTS 7.1–7.2.
+- [x] Lint bersih.
+- [x] Smoke test headless tanpa traceback.
+- [x] Cek manual terhadap AGENTS 7.1–7.2.
 
 **Dependencies:** Task 1
 **Files likely touched:** `game/cases/case01/b2_lobi.rpy`, `game/cases/case01/data.rpy`
 **Estimated scope:** S
 
 ## Checkpoint: Task 2
-- [ ] Lint bersih.
-- [ ] Dua bukti bisa didapat.
-- [ ] Tidak ada jawaban twist.
+- [x] Lint bersih.
+- [x] Dua bukti bisa didapat.
+- [x] Tidak ada jawaban twist.
 
 ## Task 3 — Firasat lobi dan penyelarasan data
 

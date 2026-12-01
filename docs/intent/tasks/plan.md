@@ -54,14 +54,14 @@ Task 1 dan 2 menyentuh `b2_lobi.rpy` dan `data.rpy`; keduanya harus berurutan. T
 
 ### Phase 2: Irisan kedua — wawancara kru
 
-- [ ] **Task 2 — Wawancara kru sisa dan bukti kedua**
+- [x] **Task 2 — Wawancara kru sisa dan bukti kedua**
   - `b2_lobi.rpy`: `c01_lobi_penjaga`, `c01_lobi_housekeeping` dengan narasi tanpa label nama.
   - `data.rpy`: `def_bukti("c01_kehilangan_2008", ...)` + dua `def_hotspot`.
   - Commit + push.
 
 ### Checkpoint: Task 2
-- [ ] Lint bersih; dua bukti bisa didapat.
-- [ ] Tidak ada nama korban/pelaku atau jawaban twist.
+- [x] Lint bersih; dua bukti bisa didapat.
+- [x] Tidak ada nama korban/pelaku atau jawaban twist.
 
 ### Phase 3: Firasat
 

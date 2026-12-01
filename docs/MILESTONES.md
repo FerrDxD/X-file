@@ -198,9 +198,9 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M7 — Analisis bukti
 
-- [ ] **M7.1** `core/deduction.rpy`, `screen analisis`, dan evaluasi terhadap `ANALISIS`. → butuh M2.1, M2.3, M3.3
-- [ ] **M7.2** Hasil benar, sebagian benar, dan salah; salah memanggil `terapkan_penalti()`. → butuh M2.2, M7.1
-- [ ] **M7.3** Opsi analisis menyempit saat `status_rasio` rendah (hanya membaca status). → butuh M7.1, M2.2
+- [x] **M7.1** `core/deduction.rpy`, `screen analisis`, dan evaluasi terhadap `ANALISIS`. → butuh M2.1, M2.3, M3.3 → selesai 2026-12-01: `def_analisis()`, `mulai_analisis()`, `bukti_slot()`, `pilihan_lengkap()`, `evaluasi_analisis()` (murni logika), `proses_analisis()`; layar analisis: klik slot untuk aktifkan, klik bukti dari `daftar_berkas()` untuk isi slot aktif, `Simpulkan` aktif hanya bila lengkap. Struktur `ANALISIS` = slots/benar/sebagian (didokumentasikan di header deduction.rpy). Visual belum diuji di Launcher.
+- [x] **M7.2** Hasil benar, sebagian benar, dan salah; salah memanggil `terapkan_penalti()`. → butuh M2.2, M7.1 → selesai 2026-12-01: salah → `terapkan_penalti()` (A8, block rollback lewat API mesin meteran); benar/sebagian tanpa penalti. Diuji otomatis: "Semua uji M7 lulus." (penalti terverifikasi: 100 → 100-RASIO_PENALTI_SALAH).
+- [x] **M7.3** Opsi analisis menyempit saat `status_rasio` rendah (hanya membaca status). → butuh M7.1, M2.2 → selesai 2026-12-01: `opsi_analisis(opsi)` — opsi bertanda "~" disembunyikan saat `status_rasio` bukan "normal" (rendah maupun habis); hanya membaca status (R2). Dipakai konten kasus di syarat tombol dialognya.
 - [ ] **M7.4** Uji: ketiga hasil terpicu dengan benar dan penalti tercatat tepat sekali per kesalahan. → butuh M7.1–M7.3
 - **Selesai bila:** ketiga hasil terpicu dengan benar dan penalti tercatat tepat sekali per kesalahan.
 

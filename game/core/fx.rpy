@@ -57,37 +57,57 @@ init python:
     ## tinjauan M5 minor 2).
     renpy.image("fx_blackout", Solid(TOKEN_PRIMITIVE_COLOR_BLACK))
 
+    def _fx_boleh():
+        ## Efek visual hanya sah di luar fase init: show/hide layer melempar
+        ## "Hide may not run while in init phase", dan ambang bisa terhitung
+        ## saat init (mis. uji developer). Di init, efek dilewati diam-diam.
+        return not renpy.is_init_phase()
+
     def kedip_lampu():
+        if not _fx_boleh():
+            return
         renpy.show_layer_at(fx_kedip_lampu, FX_LAYER, reset=True)
 
     def getar_layar():
+        if not _fx_boleh():
+            return
         renpy.show_layer_at(fx_getar_layar, FX_LAYER, reset=True)
 
     def efek_habis():
+        if not _fx_boleh():
+            return
         renpy.show_layer_at(fx_habis, FX_LAYER, reset=True)
 
     def mulai_dengung(berkas):
+        if not _fx_boleh():
+            return
         renpy.music.play(berkas, channel="ambient", loop=True)
 
     def hentikan_dengung():
+        if not _fx_boleh():
+            return
         renpy.music.stop(channel="ambient")
 
     def tampil_blackout():
+        if not _fx_boleh():
+            return
         renpy.show("fx_blackout", at_list=[fx_blackout], layer="screens", zorder=50)
 
     def sembunyikan_blackout():
         ## Pasangan hide untuk tampil_blackout(), supaya image Solid tidak
         ## tinggal selamanya di scene list setelah animasinya selesai
-        ## (temuan tinjauan M5 mayor 1). Dipanggil konten kasus atau di sini
-        ## setelah animasi, tergantung kebutuhan.
+        ## (temuan tinjauan M5 mayor 1).
+        if not _fx_boleh():
+            return
         renpy.hide("fx_blackout")
 
     def cek_fx_ambang(status_baru):
-        ## Dipanggil mesin meteran saat ambang baru tercapai (M5.2). Pilihan
-        ## efek berdasarkan status yang baru tercapai; ambang tetap dihitung
-        ## di mesin meteran (R2). Saat ambang lain tercapai, sisa image
-        ## blackout dibersihkan (animasinya satu-lempar ~0.32 s; image
-        ## tak terlihat tidak boleh tinggal sampai save berikutnya).
+        ## Dipanggil mesin meteran saat ambang baru tercapai (M5.2). Murni
+        ## routing berdasarkan status yang baru tercapai — ambang tetap
+        ## dihitung di mesin meteran (R2), dan efek sendiri yang menjaga
+        ## fase init (_fx_boleh). Saat ambang lain tercapai, sisa image
+        ## blackout dibersihkan (animasinya satu-lempar ~0.32 s; image tak
+        ## terlihat tidak boleh tinggal sampai save berikutnya).
         if status_baru in ("tinggi", "penuh"):
             kedip_lampu()
             ## Status naik lagi: bersihkan sisa blackout dari ambang "rendah".

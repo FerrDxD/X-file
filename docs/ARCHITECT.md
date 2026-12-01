@@ -464,6 +464,7 @@ init python:
 | Jenis | Cara |
 |---|---|
 | Lint | Jalankan Ren'Py lint secara rutin |
+| Uji logika mesin | `call uji_mN` per milestone, atau `call uji_semua` untuk menjalankan seluruhnya sekaligus (kerangka bersama: `core/uji_kerangka.rpy`; hanya aktif saat `config.developer`) |
 | Debug | Konsol dev (Shift+O) dan menu debug yang aktif hanya saat `config.developer` |
 | Jalur lengkap | Selesaikan kasus 1 menuju masing-masing dari 3 ending |
 | Meteran | Uji ambang dan pemicu ending buruk |

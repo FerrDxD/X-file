@@ -1,0 +1,114 @@
+## Kerangka uji bersama (internal; BUKAN kontrak 7.10 — lihat ARCHITECT 4.3).
+## Tujuan: satu pemilik untuk snapshot/pemulihan state permainan dan
+## pelaporan, supaya tiap uji_mN tidak menyalin ulang scaffolding yang rapuh
+## (laporan arsitektur 2026-12-01, kandidat 3 — Strong).
+##
+## Pola pemakaian di uji_mN:
+##     def jalankan_uji_mN():
+##         u = Uji("MN")
+##         u.simpan()
+##         try:
+##             u.cek("nama pemeriksaan", kondisi)
+##         finally:
+##         u.pulihkan()
+##         return u.laporan()
+##
+## Registry definisi (HOTSPOT, BUKTI, FIRASAT, ANALISIS) tidak ikut snapshot
+## standar karena ukurannya bervariasi per uji; pakai salin_registry() dan
+## pulihkan_registry().
+
+init python:
+    import copy as _copy_uji
+
+    class Uji:
+        def __init__(self, nama):
+            self.nama = nama
+            self.gagal = []
+            self._simpan = {}
+
+        def cek(self, nama, kondisi):
+            if not kondisi:
+                self.gagal.append(nama)
+
+        def simpan(self):
+            ## Snapshot state permainan yang dipakai semua uji. Objek Meter
+            ## ikut sebagai referensi (uji_m2 me-rebind objek baru).
+            self._simpan = dict(
+                rasionalitas=rasionalitas,
+                ketakutan=ketakutan,
+                status_rasio=status_rasio,
+                status_takut=status_takut,
+                ambang=_copy_uji.deepcopy(ambang_tercapai),
+                bukti=_copy_uji.deepcopy(bukti_ditemukan),
+                firasat=_copy_uji.deepcopy(firasat_dipakai),
+                riwayat=_copy_uji.deepcopy(riwayat_pesan),
+                pilihan=_copy_uji.deepcopy(analisis_pilihan),
+                aktif=analisis_aktif,
+                slot=analisis_slot_aktif,
+            )
+
+        def pulihkan(self):
+            global rasionalitas, ketakutan, ambang_tercapai, bukti_ditemukan
+            global firasat_dipakai, riwayat_pesan, analisis_pilihan
+            global analisis_aktif, analisis_slot_aktif, status_rasio, status_takut
+
+            rasionalitas = self._simpan["rasionalitas"]
+            ketakutan = self._simpan["ketakutan"]
+            ambang_tercapai = _copy_uji.deepcopy(self._simpan["ambang"])
+            bukti_ditemukan = _copy_uji.deepcopy(self._simpan["bukti"])
+            firasat_dipakai = _copy_uji.deepcopy(self._simpan["firasat"])
+            riwayat_pesan = _copy_uji.deepcopy(self._simpan["riwayat"])
+            analisis_pilihan = _copy_uji.deepcopy(self._simpan["pilihan"])
+            analisis_aktif = self._simpan["aktif"]
+            analisis_slot_aktif = self._simpan["slot"]
+            status_rasio = self._simpan["status_rasio"]
+            status_takut = self._simpan["status_takut"]
+
+        def laporan(self):
+            if self.gagal:
+                return "Uji {} gagal: ".format(self.nama) + ", ".join(self.gagal)
+            return "Semua uji {} lulus.".format(self.nama)
+
+    def salin_registry(reg):
+        ## Salinan dalam registry definisi (isi bisa list of dict/tuple).
+        return _copy_uji.deepcopy(reg)
+
+    def pulihkan_registry(reg, salinan):
+        reg.clear()
+        reg.update(_copy_uji.deepcopy(salinan))
+
+    UJI_MILESTONE = (
+        "jalankan_uji_m2",
+        "jalankan_uji_m3",
+        "jalankan_uji_m4",
+        "jalankan_uji_m5",
+        "jalankan_uji_m6",
+        "jalankan_uji_m7",
+    )
+
+    def jalankan_semua_uji():
+        ## Runner agregat (uji_semua). Uji yang tidak ada dilaporkan apa
+        ## adanya; exception dari satu uji tidak menghentikan uji lain.
+        ringkasan = []
+        gagal = 0
+        for nama in UJI_MILESTONE:
+            fungsi = globals().get(nama)
+            if fungsi is None:
+                ringkasan.append(nama + ": tidak ada")
+                continue
+            try:
+                hasil = fungsi()
+            except Exception as e:
+                ringkasan.append(nama + ": ERROR " + repr(e))
+                gagal += 1
+                continue
+            ringkasan.append(hasil)
+            if not hasil.startswith("Semua"):
+                gagal += 1
+        return "\n".join(ringkasan) + "\nTotal gagal: " + str(gagal)
+
+label uji_semua:
+    if config.developer:
+        $ hasil = jalankan_semua_uji()
+        "[hasil!q]"
+    return

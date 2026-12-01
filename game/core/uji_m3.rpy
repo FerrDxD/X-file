@@ -1,17 +1,14 @@
 ## Uji M3 (developer). Data uji hanya dipasang selama uji berjalan, lalu
-## HOTSPOT dan BUKTI dikembalikan seperti semula. Panggil dengan `call uji_m3`
-## saat config.developer aktif.
+## HOTSPOT dan BUKTI dikembalikan seperti semula. Snapshot state standar dan
+## registry memakai kerangka bersama (uji_kerangka.rpy). Panggil dengan
+## `call uji_m3` saat config.developer aktif.
 
 init python:
     def jalankan_uji_m3():
-        simpan_hotspot = {k: list(v) for k, v in HOTSPOT.items()}
-        simpan_bukti = dict(BUKTI)
-        simpan_ditemukan = set(bukti_ditemukan)
-        gagal = []
-
-        def cek(nama, kondisi):
-            if not kondisi:
-                gagal.append(nama)
+        u = Uji("M3")
+        u.simpan()
+        simpan_hotspot = salin_registry(HOTSPOT)
+        simpan_bukti = salin_registry(BUKTI)
 
         try:
             HOTSPOT.clear()
@@ -21,28 +18,23 @@ init python:
                 syarat=lambda: punya_bukti("uji_bukti_a"))
 
             bukti_ditemukan.clear()
-            cek("hotspot terkunci tersaring", [h["id"] for h in daftar_hotspot("uji_lobi")] == ["uji_pintu"])
+            u.cek("hotspot terkunci tersaring", [h["id"] for h in daftar_hotspot("uji_lobi")] == ["uji_pintu"])
             bukti_ditemukan.add("uji_bukti_a")
-            cek("daftar berkas hanya bukti yang ditemukan", [i for i, b in daftar_berkas()] == ["uji_bukti_a"])
-            cek("hotspot terbuka tampil", [h["id"] for h in daftar_hotspot("uji_lobi")] == ["uji_pintu", "uji_laci"])
-            cek("aksi dicari dari id", aksi_hotspot("uji_lobi", "uji_laci") == "uji_aksi_laci")
-            cek("lokasi tanpa hotspot kosong", daftar_hotspot("tidak_ada") == [])
+            u.cek("daftar berkas hanya bukti yang ditemukan", [i for i, b in daftar_berkas()] == ["uji_bukti_a"])
+            u.cek("hotspot terbuka tampil", [h["id"] for h in daftar_hotspot("uji_lobi")] == ["uji_pintu", "uji_laci"])
+            u.cek("aksi dicari dari id", aksi_hotspot("uji_lobi", "uji_laci") == "uji_aksi_laci")
+            u.cek("lokasi tanpa hotspot kosong", daftar_hotspot("tidak_ada") == [])
             try:
                 aksi_hotspot("uji_lobi", "tidak_ada")
-                cek("id hotspot tak dikenal ditolak", False)
+                u.cek("id hotspot tak dikenal ditolak", False)
             except KeyError:
                 pass
         finally:
-            HOTSPOT.clear()
-            HOTSPOT.update(simpan_hotspot)
-            BUKTI.clear()
-            BUKTI.update(simpan_bukti)
-            bukti_ditemukan.clear()
-            bukti_ditemukan.update(simpan_ditemukan)
+            pulihkan_registry(HOTSPOT, simpan_hotspot)
+            pulihkan_registry(BUKTI, simpan_bukti)
+            u.pulihkan()
 
-        if gagal:
-            return "Uji M3 gagal: " + ", ".join(gagal)
-        return "Semua uji M3 lulus."
+        return u.laporan()
 
 label uji_m3:
     if config.developer:

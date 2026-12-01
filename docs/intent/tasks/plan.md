@@ -74,7 +74,7 @@ Task 1 dan 2 menyentuh `b2_lobi.rpy` dan `data.rpy`; keduanya harus berurutan. T
 
 ### Phase 4: Penyambungan dan verifikasi
 
-- [ ] **Task 4 — Sambung briefing ke lobi**
+- [x] **Task 4 — Sambung briefing ke lobi**
   - `script.rpy`: `call c01_b2_lobi` setelah briefing.
   - `b1_briefing.rpy`: hapus penanda `"Bersambung."`.
   - Commit + push.

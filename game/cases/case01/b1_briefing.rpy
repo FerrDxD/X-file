@@ -69,7 +69,4 @@ label c01_b1_briefing:
     "Lily tidak bertanya lagi."
     z "Baik. Kita mulai."
 
-    # Penanda sementara sampai babak lobi (M9.4) diisi.
-    "Bersambung."
-
     return

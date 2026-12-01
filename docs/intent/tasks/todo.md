@@ -79,22 +79,24 @@ Plan: `docs/intent/tasks/plan.md` · Spec: `docs/intent/SPEC-m9-dialog-lobi.md`
 
 ## Task 4 — Sambung briefing ke lobi
 
+**Status:** Selesai 2026-12-01.
+
 **Description:** Di `script.rpy`, panggil `c01_b2_lobi` setelah `c01_b1_briefing`. Hapus penanda sementara `"Bersambung."` dari `b1_briefing.rpy`.
 
 **Acceptance criteria:**
-- [ ] Tombol Mulai → penugasan → briefing → lobi berurutan tanpa kembali ke menu.
-- [ ] Tidak ada teks placeholder `"Bersambung."`.
+- [x] Tombol Mulai → penugasan → briefing → lobi berurutan tanpa kembali ke menu.
+- [x] Tidak ada teks placeholder `"Bersambung."`.
 
 **Verification:**
-- [ ] Smoke test headless: b0 → b1 → b2, penanda ada, tanpa `traceback.txt`.
-- [ ] Lint bersih.
+- [x] Smoke test headless: b0 → b1 → b2, penanda ada, tanpa `traceback.txt`.
+- [x] Lint bersih.
 
 **Dependencies:** Task 3
 **Files likely touched:** `game/script.rpy`, `game/cases/case01/b1_briefing.rpy`
 **Estimated scope:** XS
 
 ## Checkpoint: Task 4
-- [ ] Alur pembuka sampai lobi tersambung.
+- [x] Alur pembuka sampai lobi tersambung.
 
 ## Task 5 — Verifikasi dan catatan milestone
 

@@ -383,7 +383,7 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `daftar_berkas()` | `core/evidence.rpy` | `ui/screen_berkas.rpy` | Bukti yang sudah ditemukan untuk layar berkas |
 | `tanya_lily(lokasi)` | `core/firasat.rpy` | tombol di layar survei, konten kasus | Firasat berurutan; penambahan ketakutan lewat API meteran, bukan dihitung sendiri |
 | `kedip_lampu()`, `getar_layar()`, efek lain | `core/fx.rpy` | konten kasus, dipicu oleh status meteran | Efek atmosferik (FR-14) |
-| `pesan(pengirim, teks)`, `telepon(pengirim, teks)` | `core/comms.rpy`, `ui/screen_pesan.rpy` | konten kasus | Menyimpan ke `riwayat_pesan`; koordinator tanpa sprite dan tanpa nama |
+| `pesan(pengirim, teks)`, `telepon(pengirim, teks)` | `core/comms.rpy`, `ui/screen_pesan.rpy` | konten kasus | Menyimpan ke `riwayat_pesan`; koordinator tanpa sprite dan tanpa nama. Kontrak pemanggilan: hanya lewat statement `$` dari label saat runtime (mis. `$ telepon("koordinator", "...")`) — jangan saat init (renpy.say membuka interaksi) dan jangan langsung dari action screen (pencatatan riwayat harus tetap di checkpoint statement agar ikut rollback) |
 | `call screen analisis("c01")` | `core/deduction.rpy`, `ui/screen_analisis.rpy` | konten kasus | Pemanggilan contoh untuk kasus 1; parameter adalah ID kasus yang dibandingkan dengan `ANALISIS` |
 | `selesaikan_kasus(pilihan)` | `core/endings.rpy` | konten kasus | Menentukan alur ending (FR-11) dan laporan kasus (FR-12) |
 

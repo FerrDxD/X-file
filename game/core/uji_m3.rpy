@@ -29,6 +29,17 @@ init python:
                 u.cek("id hotspot tak dikenal ditolak", False)
             except KeyError:
                 pass
+
+            ## Protokol kawat survei (kandidat 4): nilai konstanta tetap sama
+            ## seperti literal sebelumnya, dan id cadangan masih ditolak.
+            u.cek("nilai kawat survei tetap",
+                (SURVEI_BERKAS, SURVEI_KELUAR, SURVEI_LILY) == ("berkas", "keluar", "lily"))
+            for id_cadangan in HOTSPOT_ID_CADANGAN:
+                try:
+                    def_hotspot("uji_lobi", id_cadangan, (100, 100, 200, 200), "uji_aksi_cadangan")
+                    u.cek("id cadangan " + id_cadangan + " ditolak", False)
+                except ValueError:
+                    u.cek("id cadangan " + id_cadangan + " ditolak", True)
         finally:
             pulihkan_registry(HOTSPOT, simpan_hotspot)
             pulihkan_registry(BUKTI, simpan_bukti)

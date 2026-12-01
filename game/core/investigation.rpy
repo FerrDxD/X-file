@@ -4,7 +4,18 @@
 init -40 python:
     HOTSPOT = {}
 
-    HOTSPOT_ID_CADANGAN = ("berkas", "keluar", "lily")
+    ## Protokol kawat survei: nilai yang dikembalikan layar survei lewat
+    ## Return (call screen → _return). investigation.rpy adalah PEMILIK TUNGGAL
+    ## protokol ini: menambah tombol baru = satu konstanta di sini, satu cabang
+    ## di loop bawah, dan satu tombol di layar survei. Layar survei merujuk
+    ## konstanta yang sama (bukan literal), dan id cadangan hotspot diturunkan
+    ## dari daftar ini supaya tidak ada tempat ketiga yang harus diingat
+    ## (laporan arsitektur 2026-12-01, kandidat 4).
+    SURVEI_BERKAS = "berkas"
+    SURVEI_KELUAR = "keluar"
+    SURVEI_LILY = "lily"
+
+    HOTSPOT_ID_CADANGAN = (SURVEI_BERKAS, SURVEI_KELUAR, SURVEI_LILY)
     HOTSPOT_MIN = int(TOKEN_COMPONENT_HOTSPOT_MIN_SIZE[:-2])
 
     def def_hotspot(lokasi, id, area, aksi, syarat=None):
@@ -34,14 +45,14 @@ label investigasi_lokasi:
 label .loop:
     call screen survei(lokasi_survei)
 
-    if _return == "keluar":
+    if _return == SURVEI_KELUAR:
         return
 
-    if _return == "berkas":
+    if _return == SURVEI_BERKAS:
         call screen berkas
         jump .loop
 
-    if _return == "lily":
+    if _return == SURVEI_LILY:
         $ tanya_lily(lokasi_survei)
         jump .loop
 

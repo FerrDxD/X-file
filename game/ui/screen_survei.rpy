@@ -1,7 +1,9 @@
 ## Layar survei lokasi (FR-05, M3.1). Setiap hotspot adalah tombol transparan
 ## dengan area koordinat 1920x1080 (gui.init di gui.rpy). Hanya hotspot yang lolos
-## syarat yang tampil. Hasil dikembalikan lewat Return: id hotspot, "berkas"
-## (buka layar berkas), "lily" (Tanya Lily), atau "keluar".
+## syarat yang tampil. Hasil dikembalikan lewat Return: id hotspot, atau konstanta
+## protokol survei (SURVEI_BERKAS/SURVEI_LILY/SURVEI_KELUAR) yang dimiliki
+## core/investigation.rpy — bukan literal di sini (laporan arsitektur 2026-12-01,
+## kandidat 4). Nilai kawatnya tetap sama: id hotspot, "berkas", "lily", "keluar".
 
 screen survei(lokasi):
 
@@ -19,15 +21,15 @@ screen survei(lokasi):
 
         textbutton _("Tanya Lily"):
             style "survei_tombol"
-            action Return("lily")
+            action Return(SURVEI_LILY)
 
         textbutton _("Berkas"):
             style "survei_tombol"
-            action Return("berkas")
+            action Return(SURVEI_BERKAS)
 
         textbutton _("Kembali"):
             style "survei_tombol"
-            action Return("keluar")
+            action Return(SURVEI_KELUAR)
 
 
 style survei_hotspot is button:

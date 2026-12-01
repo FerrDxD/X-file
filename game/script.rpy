@@ -8,7 +8,8 @@
 ## bertema berkas kasus.
 
 label start:
-    call splashscreen
+    # Peringatan konten sudah tampil sebelum menu utama lewat engine (`_start`
+    # memanggil label `splashscreen`). Jangan dipanggil lagi di sini.
 
     # Terapkan ukuran teks yang tersimpan di save (PRD bagian 9);
     # mekanismenya ada di screens.rpy, bagian "Ukuran teks pemain".

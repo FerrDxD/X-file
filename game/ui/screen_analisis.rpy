@@ -5,6 +5,8 @@
 ##   "benar"/"sebagian"/"salah" — hasil evaluasi (Function, ketika diklik),
 ##   "berkas"                    — pemain ingin membuka layar berkas dulu,
 ##   None                        — pemain keluar tanpa menyimpulkan.
+## Nilai kawat "berkas" memakai konstanta SURVEI_BERKAS (pemilik tunggal
+## protokol kawat: core/investigation.rpy, laporan arsitektur 2026-12-01).
 ## Kontrak siklus hidup (ARCHITECT 7.7): setelah simpulan diklik, proses_analisis()
 ## menutup sesi — pilihan DAN slot aktif dikosongkan — untuk semua hasil
 ## (benar/sebagian/salah). Memasuki layar analisis lagi memulai dari nol,
@@ -84,7 +86,7 @@ screen analisis(kasus):
 
                 textbutton _("Berkas"):
                     style "survei_tombol"
-                    action Return("berkas")
+                    action Return(SURVEI_BERKAS)
 
                 textbutton _("Keluar"):
                     style "survei_tombol"

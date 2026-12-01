@@ -4,6 +4,8 @@
 ## di komentar, pola yang sama dengan M1.2-M1.3, sampai token geometri/efek
 ## diputuskan di M1.5. Channel "ambient" didaftarkan sekali di sini (ARCHITECT
 ## 8.5), mixer "sfx" supaya ikut volume suara terpisah (PRD bagian 9).
+## Semua efek visual adalah transform ATL biasa (tanpa shader) agar aman untuk
+## build web beta (AGENTS bagian 9).
 
 init python:
     renpy.music.register_channel("ambient", mixer="sfx", loop=True)
@@ -28,10 +30,21 @@ transform fx_getar_layar:
     linear 0.05 xoffset -4 yoffset 2
     linear 0.05 xoffset 0 yoffset 0
 
-transform fx_noise_overlay:
+## Kombinasi kedip + getar untuk ambang "habis": satu transform komposit,
+## karena show_layer_at mengganti (bukan menumpuk) transform layer (temuan
+## tinjauan M5 minor 3 — dua pemanggilan berurutan saling menimpa).
+transform fx_habis:
+    linear 0.05 xoffset -8 yoffset 4 alpha 0.7
+    linear 0.05 xoffset 6 yoffset -4 alpha 0.5
+    linear 0.05 xoffset -4 yoffset 2 alpha 0.7
+    linear 0.05 xoffset 0 yoffset 0 alpha 1.0
+
+## Blackout singkat (alpha puncak 0.85, ~0.3 s). Diberi nama fx_blackout agar
+## jujur dengan perilakunya — bukan noise/statik (temuan tinjauan M5 minor 4).
+transform fx_blackout:
     alpha 0.0
     linear 0.1 alpha 0.15
-    linear 0.12 alpha 1.0
+    linear 0.12 alpha 0.85
     linear 0.1 alpha 0.0
 
 
@@ -39,9 +52,10 @@ transform fx_noise_overlay:
 
 init python:
     FX_LAYER = "master"
-    ## Image noise dibuat dari Solid token, tanpa aset gambar (web-first).
-    FX_NOISE = Solid(TOKEN_PRIMITIVE_COLOR_BLACK, xysize=(1920, 1080))
-    renpy.image("fx_noise", FX_NOISE)
+    ## Image blackout dari Solid token, tanpa aset gambar (web-first). Solid
+    ## polos mengisi seluruh area yang tersedia, tanpa ukuran tetap (temuan
+    ## tinjauan M5 minor 2).
+    renpy.image("fx_blackout", Solid(TOKEN_PRIMITIVE_COLOR_BLACK))
 
     def kedip_lampu():
         renpy.show_layer_at(fx_kedip_lampu, FX_LAYER, reset=True)
@@ -49,26 +63,40 @@ init python:
     def getar_layar():
         renpy.show_layer_at(fx_getar_layar, FX_LAYER, reset=True)
 
+    def efek_habis():
+        renpy.show_layer_at(fx_habis, FX_LAYER, reset=True)
+
     def mulai_dengung(berkas):
         renpy.music.play(berkas, channel="ambient", loop=True)
 
     def hentikan_dengung():
         renpy.music.stop(channel="ambient")
 
-    def tampil_noise():
-        renpy.show("fx_noise", at_list=[fx_noise_overlay], layer="screens", zorder=50)
+    def tampil_blackout():
+        renpy.show("fx_blackout", at_list=[fx_blackout], layer="screens", zorder=50)
+
+    def sembunyikan_blackout():
+        ## Pasangan hide untuk tampil_blackout(), supaya image Solid tidak
+        ## tinggal selamanya di scene list setelah animasinya selesai
+        ## (temuan tinjauan M5 mayor 1). Dipanggil konten kasus atau di sini
+        ## setelah animasi, tergantung kebutuhan.
+        renpy.hide("fx_blackout")
 
     def cek_fx_ambang(status_baru):
         ## Dipanggil mesin meteran saat ambang baru tercapai (M5.2). Pilihan
         ## efek berdasarkan status yang baru tercapai; ambang tetap dihitung
-        ## di mesin meteran (R2).
-        if status_baru == "tinggi" or status_baru == "penuh":
+        ## di mesin meteran (R2). Saat ambang lain tercapai, sisa image
+        ## blackout dibersihkan (animasinya satu-lempar ~0.32 s; image
+        ## tak terlihat tidak boleh tinggal sampai save berikutnya).
+        if status_baru in ("tinggi", "penuh"):
             kedip_lampu()
+            ## Status naik lagi: bersihkan sisa blackout dari ambang "rendah".
+            sembunyikan_blackout()
         elif status_baru == "rendah":
-            tampil_noise()
+            tampil_blackout()
         elif status_baru == "habis":
-            kedip_lampu()
-            getar_layar()
+            efek_habis()
+            tampil_blackout()
 
 
 ## === Efek reaktif status (M5.2) =========================================

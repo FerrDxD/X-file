@@ -6,7 +6,7 @@
 | **Engine** | Ren'Py **8.5.3** (dikunci, M0.1; rilis stabil terbaru yang mendukung build **Web (Beta)** saat penguncian) |
 | **Target MVP** | Web browser (HTML5) di itch.io, PC dan HP |
 | **Merujuk ke** | `PRD.md` v0.7 |
-| **Status** | Draf 0.8 |
+| **Status** | Draf 0.9 |
 | **Tanggal** | 2026-12-01 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran teknis yang belum dikunci. Angka-angka penyeimbang (nilai meteran, ambang) adalah titik awal untuk di-tuning lewat playtest.
@@ -82,7 +82,7 @@ berkas-mistis/
 │   │   ├── endings.rpy            # ending, laporan kasus, persistent
 │   │   ├── fx.rpy                 # transform ATL: lampu berkedip, getar, blackout
 │   │   ├── uji_kerangka.rpy       # kerangka uji internal (BUKAN kontrak 7.10)
-│   │   ├── uji_m2.rpy … uji_m7.rpy # uji logika mesin per milestone (dev-only)
+│   │   ├── uji_m2.rpy … uji_m8.rpy # uji logika mesin per milestone (dev-only)
 │   │
 │   ├── ui/
 │   │   ├── tokens.rpy             # DIHASILKAN dari design-token.json
@@ -91,6 +91,7 @@ berkas-mistis/
 │   │   ├── screen_analisis.rpy
 │   │   ├── screen_meters.rpy
 │   │   ├── screen_pesan.rpy
+│   │   ├── screen_laporan.rpy
 │   │   └── screen_peringatan.rpy
 │   │
 │   ├── cases/
@@ -182,6 +183,8 @@ Semua dideklarasikan dengan `default` supaya ikut save dan rollback.
 | `firasat_dipakai` | `dict` | Hitungan pemakaian Tanya Lily per lokasi |
 | `riwayat_pesan` | `list` | Pesan dan telepon koordinator |
 | `analisis_pilihan` | `dict` | Kesimpulan yang dipilih pemain |
+| `hasil_analisis` | `dict` | Simpulan terakhir per kasus (`benar`/`sebagian`/`salah`); dibaca `selesaikan_kasus()` (M8) |
+| `laporan_terakhir` | `dict` | Data laporan kasus terakhir yang ditampilkan `screen laporan` (M8) |
 | `flag_*` | `bool` | Penanda kejadian cerita |
 | `persistent.endings` | `set` | Ending yang pernah dicapai (lintas save) |
 
@@ -193,7 +196,7 @@ Semua dideklarasikan dengan `default` supaya ikut save dan rollback.
 | `HOTSPOT` | ID lokasi → daftar objek (area, syarat muncul, id aksi) |
 | `FIRASAT` | ID lokasi → tingkat petunjuk samar berurutan |
 | `ANALISIS` | ID kasus → entitas benar, jangkar benar, bukti wajib, hasil per kombinasi |
-| `ENDINGS` | ID ending → judul, teks laporan, syarat |
+| `ENDINGS` | ID ending → judul, teks laporan, teks koordinator, teks per alasan, syarat |
 
 ### 6.3 Tuning (satu tempat)
 
@@ -387,7 +390,8 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `kedip_lampu()`, `getar_layar()`, efek lain | `core/fx.rpy` | konten kasus, dipicu oleh status meteran | Efek atmosferik (FR-14) |
 | `pesan(pengirim, teks)`, `telepon(pengirim, teks)` | `core/comms.rpy`, `ui/screen_pesan.rpy` | konten kasus | Menyimpan ke `riwayat_pesan`; koordinator tanpa sprite dan tanpa nama. Kontrak pemanggilan: hanya lewat statement `$` dari label saat runtime (mis. `$ telepon("koordinator", "...")`) — jangan saat init (renpy.say membuka interaksi) dan jangan langsung dari action screen (pencatatan riwayat harus tetap di checkpoint statement agar ikut rollback) |
 | `call screen analisis("c01")` | `core/deduction.rpy`, `ui/screen_analisis.rpy` | konten kasus | Pemanggilan contoh untuk kasus 1; parameter adalah ID kasus yang dibandingkan dengan `ANALISIS` |
-| `selesaikan_kasus(pilihan)` | `core/endings.rpy` | konten kasus | Menentukan alur ending (FR-11) dan laporan kasus (FR-12) |
+| `selesaikan_kasus(pilihan)` | `core/endings.rpy` | konten kasus | Menentukan alur ending (FR-11) dan laporan kasus (FR-12). `pilihan` = `{"kasus": "c01", "cara": "pemakaman"\|"pengusiran"\|"tutup"}`; membaca `hasil_analisis` dan `status_rasio`/`status_takut`, mencatat `persistent.endings`, mengisi `laporan_terakhir`, lalu mengembalikan data laporan. Tidak menampilkan apa pun; konten memanggil `call screen laporan` lalu pesan penutup lewat `$ telepon(...)` |
+| `call screen laporan` | `ui/screen_laporan.rpy` | konten kasus | Menampilkan `laporan_terakhir` (temuan, keputusan, hasil) sebagai tampilan saja (R3) |
 
 Aturan pemakaian:
 
@@ -519,6 +523,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 | Versi | Tanggal | Catatan |
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
+| 0.9 | 2026-12-01 | M8: pohon §4 memuat `ui/screen_laporan.rpy` dan `uji_m8.rpy`; §6.1 menambah `hasil_analisis` dan `laporan_terakhir`; §6.2 `ENDINGS` memuat teks koordinator dan teks per alasan; §7.10 `selesaikan_kasus(pilihan)` mendokumentasikan payload `{"kasus","cara"}`, pencatatan `persistent.endings`, pemisahan tampilan, dan baris `call screen laporan` |
 | 0.8 | 2026-12-01 | Kandidat 5: label aksi hotspot tanpa-syarat divalidasi saat masuk `investigasi_lokasi`; di developer mode label hilang melempar `ValueError`. Aksi dan ketakutan baru dihitung setelah label terverifikasi. `uji_m3` mencakup label hilang, label valid, hotspot bersyarat, dan lokasi kosong |
 | 0.7 | 2026-12-01 | M7 + kerangka uji: pohon §4 memuat berkas uji (`uji_kerangka.rpy`, `uji_m2..m7`); §7.10 baris `pesan/telepon` mendapat kontrak pemanggilan (hanya `$` dari label runtime); §11.2 mencatat `call uji_mN`/`call uji_semua`; baris `def_hotspot` disinkronkan dengan `HOTSPOT_ID_CADANGAN` yang kini menyertakan `lily` |
 | 0.2 | 2026-11-29 | Selaraskan dengan `PRD.md` v0.5–0.6: hotel berhenti beroperasi (kru sisa; contoh hotspot `meja_penjaga`), bukti keluhan jadi arsip 2008, koordinator tanpa nama, sumber audio diputuskan |

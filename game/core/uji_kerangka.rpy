@@ -50,12 +50,18 @@ init python:
                 pilihan=_copy_uji.deepcopy(analisis_pilihan),
                 aktif=analisis_aktif,
                 slot=analisis_slot_aktif,
+                hasil_analisis=_copy_uji.deepcopy(hasil_analisis),
+                laporan=_copy_uji.deepcopy(laporan_terakhir),
+                ## persistent.endings tidak ikut rollback/save; uji M8
+                ## mencatat ending, jadi snapshot harus dipulihkan eksplisit.
+                endings_persistent=_copy_uji.deepcopy(set(persistent.endings or ())),
             )
 
         def pulihkan(self):
             global rasionalitas, ketakutan, ambang_tercapai, bukti_ditemukan
             global firasat_dipakai, riwayat_pesan, analisis_pilihan
             global analisis_aktif, analisis_slot_aktif, status_rasio, status_takut
+            global hasil_analisis, laporan_terakhir
 
             if not self._simpan:
                 ## Dipanggil tanpa simpan() (mis. try gagal sebelum snapshot);
@@ -78,6 +84,11 @@ init python:
             analisis_slot_aktif = self._simpan["slot"]
             status_rasio = self._simpan["status_rasio"]
             status_takut = self._simpan["status_takut"]
+            hasil_analisis = _copy_uji.deepcopy(self._simpan["hasil_analisis"])
+            laporan_terakhir = _copy_uji.deepcopy(self._simpan["laporan"])
+            persistent.endings = _copy_uji.deepcopy(
+                self._simpan["endings_persistent"]
+            )
 
         def laporan(self):
             if self.gagal:
@@ -99,6 +110,7 @@ init python:
         "jalankan_uji_m5",
         "jalankan_uji_m6",
         "jalankan_uji_m7",
+        "jalankan_uji_m8",
     )
 
     def jalankan_semua_uji():

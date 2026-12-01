@@ -2,7 +2,7 @@
 ## kesimpulan, pilihan bukti dari berkas pemain, dan hasil. Semua logika di
 ## core/deduction.rpy. Dibuka konten kasus dengan `call screen analisis("c01")`
 ## dan kembali dengan salah satu:
-##   "benar"/"sebagian"/"salah" — hasil evaluasi (Function, ketika diklik),
+##   "benar"/"sebagian"/"salah" — hasil evaluasi (Return dari tombol Simpulkan),
 ##   "berkas"                    — pemain ingin membuka layar berkas dulu,
 ##   None                        — pemain keluar tanpa menyimpulkan.
 ## Nilai kawat "berkas" memakai konstanta SURVEI_BERKAS (pemilik tunggal
@@ -82,7 +82,10 @@ screen analisis(kasus):
                 textbutton _("Simpulkan"):
                     style "survei_tombol"
                     sensitive pilihan_lengkap()
-                    action Function(proses_analisis)
+                    ## Return hasil agar konten menerima "benar"/"sebagian"/
+                    ## "salah" dan bisa melanjutkan ke penyelesaian. proses_
+                    ## analisis() juga menyimpan hasil ke hasil_analisis (M8.1).
+                    action Return(proses_analisis())
 
                 textbutton _("Berkas"):
                     style "survei_tombol"
@@ -117,7 +120,7 @@ style analisis_judul is gui_text:
 style analisis_slot_tombol is button:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
     selected_idle_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
-    padding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]), int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
     xsize 400
     ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
 
@@ -129,7 +132,7 @@ style analisis_slot_nama is gui_text:
 
 style analisis_bukti_tombol is button:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
-    padding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]), int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
     xsize 400
     ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
 

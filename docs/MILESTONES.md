@@ -206,10 +206,10 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M8 — Penyelesaian, ending, laporan kasus
 
-- [ ] **M8.1** `selesaikan_kasus(pilihan)` dan alur tiga ending. → butuh M2.5, M6.1, M7.1
-- [ ] **M8.2** Layar laporan kasus. → butuh M8.1
-- [ ] **M8.3** Pemicu ending buruk dari meteran ekstrem (membaca status). → butuh M2.2, M8.1
-- [ ] **M8.4** Uji: ketiga ending bisa dicapai lewat data uji, tercatat ke `persistent`, ditutup dengan laporan serta pesan koordinator. → butuh M8.1–M8.3
+- [x] **M8.1** `selesaikan_kasus(pilihan)` dan alur tiga ending. → butuh M2.5, M6.1, M7.1 → selesai 2026-12-01: payload `{"kasus","cara"}`; `tentukan_ending()` murni dan `selesaikan_kasus()` mencatat `persistent.endings`, mengisi `laporan_terakhir`, lalu mengembalikan data laporan. `proses_analisis()` kini menyimpan simpulan ke `hasil_analisis` (celah M7→M8) dan tombol Simpulkan mengembalikan hasilnya ke konten.
+- [x] **M8.2** Layar laporan kasus. → butuh M8.1 → selesai 2026-12-01: `ui/screen_laporan.rpy` menampilkan judul ending, temuan dari `daftar_berkas()`, keputusan, hasil, dan teks alasan; viewport bisa digulir. Tampilan visual belum diuji di Launcher.
+- [x] **M8.3** Pemicu ending buruk dari meteran ekstrem (membaca status). → butuh M2.2, M8.1 → selesai 2026-12-01: `tentukan_ending()` memprioritaskan `status_rasio == "habis"` atau `status_takut == "penuh"` menjadi ending buruk dengan alasan `meter`; hanya membaca status (R2).
+- [x] **M8.4** Uji: ketiga ending bisa dicapai lewat data uji, tercatat ke `persistent`, ditutup dengan laporan serta pesan koordinator. → butuh M8.1–M8.3 → selesai 2026-12-01: `core/uji_m8.rpy` menguji matriks analisis × pilihan, meteran ekstrem, pencatatan persistent, payload rusak, kemurnian `tentukan_ending()`, dan pesan koordinator lewat `catat_pesan()`. Uji logika lulus; tampilan layar, save/load, dan build web tetap uji Launcher.
 - **Selesai bila:** ketiga ending bisa dicapai lewat data uji, tercatat ke `persistent`, dan ditutup dengan laporan serta pesan koordinator.
 
 ### M9 — Konten kasus 1

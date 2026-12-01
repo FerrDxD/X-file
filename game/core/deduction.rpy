@@ -24,6 +24,10 @@ init -40 python:
 default analisis_pilihan = {}
 default analisis_aktif = ""
 default analisis_slot_aktif = None
+## Simpulan terakhir per kasus (M8.1): dibaca selesaikan_kasus(). Percobaan
+## terakhir yang menang, karena "coba lagi" berarti pemain berdiri di atas
+## simpulan terbarunya. Nilai: "benar" | "sebagian" | "salah".
+default hasil_analisis = {}
 
 init python:
     def mulai_analisis(kasus):
@@ -89,8 +93,11 @@ init python:
         ## pemikiran baru (tinjauan M7). Salah → penalti lewat API mesin meteran
         ## (A8: block rollback); benar/sebagian → penyelesaian terbuka (flag
         ## dibaca konten; endings ditangani M2/M9).
+        ## M8.1: simpulan disimpan ke hasil_analisis sebelum sesi ditutup,
+        ## karena selesaikan_kasus() butuh tahu apakah jangkar benar.
         global analisis_aktif, analisis_slot_aktif
         hasil = evaluasi_analisis()
+        hasil_analisis[analisis_aktif] = hasil
         if hasil == "salah":
             terapkan_penalti()
         analisis_aktif = ""

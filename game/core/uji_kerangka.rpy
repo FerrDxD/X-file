@@ -36,6 +36,8 @@ init python:
             self._simpan = dict(
                 rasionalitas=rasionalitas,
                 ketakutan=ketakutan,
+                rasionalitas_nilai=rasionalitas.nilai,
+                ketakutan_nilai=ketakutan.nilai,
                 status_rasio=status_rasio,
                 status_takut=status_takut,
                 ambang=_copy_uji.deepcopy(ambang_tercapai),
@@ -54,6 +56,11 @@ init python:
 
             rasionalitas = self._simpan["rasionalitas"]
             ketakutan = self._simpan["ketakutan"]
+            ## Objek meteran ikut snapshot sebagai referensi (uji_m2 me-rebind
+            ## objek baru), tapi nilai atributnya dipulihkan terpisah: uji lain
+            ## (m4/m5) hanya set .nilai tanpa mengganti objek.
+            rasionalitas.nilai = self._simpan["rasionalitas_nilai"]
+            ketakutan.nilai = self._simpan["ketakutan_nilai"]
             ambang_tercapai = _copy_uji.deepcopy(self._simpan["ambang"])
             bukti_ditemukan = _copy_uji.deepcopy(self._simpan["bukti"])
             firasat_dipakai = _copy_uji.deepcopy(self._simpan["firasat"])

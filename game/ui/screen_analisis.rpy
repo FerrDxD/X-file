@@ -1,0 +1,127 @@
+## Layar analisis (FR-10, M7.1-M7.3; ARCHITECT 7.7). Tampilan saja (R3): slot
+## kesimpulan, pilihan bukti dari berkas pemain, dan hasil. Semua logika di
+## core/deduction.rpy. Dibuka konten kasus dengan `call screen analisis("c01")`;
+## kembali dengan hasil evaluasi ("benar"/"sebagian"/"salah") atau None bila
+## pemain keluar tanpa menyimpulkan.
+##
+## Angka tampilan tanpa token ditandai: tinggi kartu, ukuran grid bukti.
+
+screen analisis(kasus):
+
+    modal True
+
+    $ mulai_analisis(kasus)
+
+    frame:
+        style "analisis_frame"
+
+        vbox:
+            spacing int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
+            xfill True
+            yfill True
+
+            text _("Analisis Kasus"):
+                style "analisis_judul"
+
+            ## Slot kesimpulan: entitas dan jangkar (7.7). Klik slot untuk
+            ## menjadikannya aktif; bukti berikutnya yang dipilih masuk ke sini.
+            hbox:
+                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+                for nama, _wajib in ANALISIS[kasus]["slots"]:
+                    $ terpilih = bukti_slot(nama)
+                    button:
+                        style "analisis_slot_tombol"
+                        selected (analisis_slot_aktif == nama)
+                        action PilihSlot(nama)
+
+                        vbox:
+                            spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
+
+                            text _(nama):
+                                style "analisis_slot_nama"
+
+                            if terpilih is not None:
+                                text BUKTI[terpilih]["judul"] substitute False:
+                                    style "analisis_pilihan_slot"
+                            else:
+                                text _("(belum dipilih)"):
+                                    style "analisis_slot_kosong"
+
+            ## Pilihan bukti: hanya bukti milik pemain (daftar_berkas, M3).
+            ## Aktif hanya bila ada slot aktif.
+            viewport:
+                yfill True
+                scrollbars "vertical"
+                mousewheel True
+                draggable True
+                arrowkeys True
+
+                vbox:
+                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+
+                    for bid, bukti in daftar_berkas():
+                        textbutton bukti["judul"] substitute False:
+                            style "analisis_bukti_tombol"
+                            tooltip bukti["deskripsi"]
+                            sensitive (analisis_slot_aktif is not None)
+                            action SetSlotBukti(analisis_slot_aktif, bid)
+
+            hbox:
+                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+                textbutton _("Simpulkan"):
+                    style "survei_tombol"
+                    sensitive pilihan_lengkap()
+                    action Return(proses_analisis())
+
+                textbutton _("Berkas"):
+                    style "survei_tombol"
+                    action Return(None)
+
+                textbutton _("Keluar"):
+                    style "survei_tombol"
+                    action Return(None)
+
+
+## Saat rasionalitas rendah (M7.3), opsi bertanda "~" disembunyikan; layar ini
+## tidak menampilkan daftar opsi bertanda karena pilihan analisis datang dari
+## bukti pemain, bukan daftar opsi terpisah. Konten kasus memakai opsi_analisis()
+## di syarat tombol dialognya sendiri.
+
+
+style analisis_frame is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+    xfill True
+    yfill True
+    xpadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+
+style analisis_judul is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_TITLE[:-2])
+    color TOKEN_COMPONENT_DOSSIER_CARD_FG
+
+style analisis_slot_tombol is button:
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    padding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+    xsize 400
+
+style analisis_slot_tombol_selected is analisis_slot_tombol:
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+
+style analisis_slot_nama is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_PRIMARY
+
+style analisis_bukti_tombol is button:
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    padding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+    xsize 400
+
+style analisis_bukti_tombol_text is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND

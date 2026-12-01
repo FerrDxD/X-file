@@ -158,11 +158,11 @@ Setiap milestone dipecah menjadi **task kecil** bernomor `M<n>.<urutan>` (misal 
 
 ### M2 — Mesin state
 
-- [ ] **M2.1** `tuning.rpy`, `state.rpy`, kelas `Meter`.
-- [ ] **M2.2** Logika meteran: `on_aksi_investigasi()`, `terapkan_penalti()`, `cek_ambang()`, `status_rasio`, `status_takut`, serta kebijakan blokir rollback untuk penalti. → butuh M2.1
-- [ ] **M2.3** Registry bukti, `temukan_bukti()`, `punya_bukti()`. → butuh M2.1
-- [ ] **M2.4** `bukti_cukup()` dan gerbang progres. → butuh M2.3
-- [ ] **M2.5** Registry ending dan `catat_ending()` dengan `persistent`. → butuh M2.1
+- [x] **M2.1** `tuning.rpy`, `state.rpy`, kelas `Meter`. → selesai 2026-12-01: `core/tuning.rpy` (angka dari ARCHITECT 6.3), `core/state.rpy` (`default` termasuk `ukuran_teks` yang dipindah dari `screens.rpy`), `Meter` di `core/meters.rpy`. Kelas `Meter` tanpa basis `(object)` agar ikut rollback (lihat `renpy/python.py`, `visit_ClassDef`, di SDK 8.5.3).
+- [x] **M2.2** Logika meteran: `on_aksi_investigasi()`, `terapkan_penalti()`, `cek_ambang()`, `status_rasio`, `status_takut`, serta kebijakan blokir rollback untuk penalti. → butuh M2.1 → selesai 2026-12-01: `terapkan_penalti()` memanggil `renpy.block_rollback()`. Blokir rollback hanya bisa diuji di Launcher (lihat gerbang M2).
+- [x] **M2.3** Registry bukti, `temukan_bukti()`, `punya_bukti()`. → butuh M2.1 → selesai 2026-12-01: `core/evidence.rpy`.
+- [x] **M2.4** `bukti_cukup()` dan gerbang progres. → butuh M2.3 → selesai 2026-12-01: `core/gates.rpy`.
+- [x] **M2.5** Registry ending dan `catat_ending()` dengan `persistent`. → butuh M2.1 → selesai 2026-12-01: `core/endings.rpy`; `catat_ending()` memanggil `renpy.save_persistent()`.
 - [ ] **M2.6** (Usulan) Menu debug (hanya developer): loncat ke babak, beri semua bukti, set nilai meteran, picu ending tertentu.
 - **Selesai bila:** semua fungsi lulus skenario uji lewat menu debug: nilai meteran berubah benar, ambang terdeteksi sekali, penalti tidak bisa dibatalkan lewat rollback, bukti tersimpan dan ikut save/load.
 - **Tanpa UI.** Semua diuji lewat label debug.

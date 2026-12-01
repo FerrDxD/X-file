@@ -173,6 +173,9 @@ Semua dideklarasikan dengan `default` supaya ikut save dan rollback.
 | `ketakutan` | `Meter` | Meteran Lily, mulai kosong |
 | `bukti_ditemukan` | `set` | ID bukti yang sudah ditemukan |
 | `aksi_di_lokasi` | `int` | Jumlah aksi investigasi di lokasi saat ini |
+| `status_rasio`, `status_takut` | `str` | Hasil `cek_ambang()`; hanya dibaca di luar mesin meteran |
+| `ambang_tercapai` | `set` | Ambang yang sudah pernah terdeteksi, supaya tiap ambang hanya dilaporkan sekali |
+| `ukuran_teks` | `str` | Pilihan ukuran teks pemain (A10); ada di `core/state.rpy` sejak M2 |
 | `firasat_dipakai` | `dict` | Hitungan pemakaian Tanya Lily per lokasi |
 | `riwayat_pesan` | `list` | Pesan dan telepon koordinator |
 | `analisis_pilihan` | `dict` | Kesimpulan yang dipilih pemain |
@@ -212,7 +215,7 @@ Cuplikan berikut adalah pola, bukan kode final. Sesuaikan saat implementasi.
 ```renpy
 # core/meters.rpy
 init -50 python:
-    class Meter(object):
+    class Meter:
         def __init__(self, nilai, minimum=0, maksimum=100):
             self.nilai = nilai
             self.minimum = minimum

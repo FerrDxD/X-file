@@ -1,0 +1,17 @@
+## State inti M2 (ARCHITECT bagian 6.1). Semua yang berubah wajib `default`
+## agar ikut save dan rollback.
+
+default rasionalitas = Meter(RASIO_AWAL, 0, RASIO_MAKS)
+default ketakutan = Meter(TAKUT_AWAL, 0, TAKUT_MAKS)
+default bukti_ditemukan = set()
+default aksi_di_lokasi = 0
+
+## Hasil dari cek_ambang(); hanya dibaca oleh pemanggil (ARCHITECT 7.10).
+default status_rasio = "normal"
+default status_takut = "normal"
+
+## Ambang yang sudah pernah tercapai, supaya tiap ambang hanya terdeteksi sekali.
+default ambang_tercapai = set()
+
+## Ukuran teks pemain (A10). Dipindah ke sini dari screens.rpy pada M2.
+default ukuran_teks = "sedang"

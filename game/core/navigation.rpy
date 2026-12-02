@@ -4,15 +4,18 @@
 ## Tidak ada cerita di sini. Registry LOKASI diisi data kasus saat init.
 ##
 ## Protokol kawat papan: id lokasi, atau PAPAN_BERKAS/PAPAN_ANALISIS/
-## PAPAN_KELUAR. Satu pemilik: modul ini. Layar papan merujuk konstanta ini.
+## PAPAN_PESAN/PAPAN_KELUAR. Satu pemilik: modul ini. Layar papan merujuk
+## konstanta ini.
 
 init -40 python:
     LOKASI = {}
 
     PAPAN_BERKAS = "berkas"
     PAPAN_ANALISIS = "analisis"
+    PAPAN_PESAN = "pesan"
     PAPAN_KELUAR = "keluar"
-    PAPAN_ID_CADANGAN = (PAPAN_BERKAS, PAPAN_ANALISIS, PAPAN_KELUAR)
+    PAPAN_ID_CADANGAN = (
+        PAPAN_BERKAS, PAPAN_ANALISIS, PAPAN_PESAN, PAPAN_KELUAR)
 
     def def_lokasi(id, nama, label, posisi, syarat=None):
         if id in PAPAN_ID_CADANGAN:
@@ -25,6 +28,13 @@ init -40 python:
     def daftar_lokasi():
         return [l for l in LOKASI.values()
                 if l["syarat"] is None or l["syarat"]()]
+
+    def daftar_lokasi_terkunci():
+        ## Lokasi yang sudah terdaftar tetapi syaratnya belum terbuka. Dipakai
+        ## papan hanya untuk menampilkan polaroid gelap bertanda terkunci;
+        ## id-nya tidak pernah dikembalikan, jadi tidak bisa diklik.
+        return [l for l in LOKASI.values()
+                if l["syarat"] is not None and not l["syarat"]()]
 
     def label_lokasi_hilang():
         ## Hanya lokasi tanpa syarat: lokasi bersyarat belum bisa diklik
@@ -54,6 +64,10 @@ label .loop:
 
     if _return == PAPAN_BERKAS:
         call screen berkas
+        jump .loop
+
+    if _return == PAPAN_PESAN:
+        call screen pesan
         jump .loop
 
     if _return == PAPAN_ANALISIS:

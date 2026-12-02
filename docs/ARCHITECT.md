@@ -387,9 +387,9 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `def_hotspot(lokasi, id, area, aksi, syarat=None)` | `core/investigation.rpy` | konten kasus | Mendaftarkan hotspot; menolak id cadangan (`berkas`, `keluar`, `lily` — di `HOTSPOT_ID_CADANGAN`, diturunkan dari konstanta protokol survei), id ganda, dan area di bawah `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE` |
 | `daftar_hotspot(lokasi)`, `aksi_hotspot(lokasi, id)` | `core/investigation.rpy` | `ui/screen_survei.rpy`, `core/investigation.rpy` | Hotspot yang lolos syarat; label aksi dari id |
 | `call investigasi_lokasi` | `core/investigation.rpy` | konten kasus | Loop survei; pemanggil mengisi `lokasi_survei` dahulu. Validasi dini: label aksi hotspot tanpa-syarat diperiksa saat masuk; di dev (`config.developer`) label yang tidak ada melempar `ValueError` — bug konten tidak dibayar pemain sebagai aksi + ketakutan |
-| `def_lokasi(id, nama, label, posisi, syarat=None)` | `core/navigation.rpy` | konten kasus | Mendaftarkan lokasi papan navigasi. Menolak id cadangan papan (`berkas`, `analisis`, `keluar` — `PAPAN_ID_CADANGAN`) dan id ganda. `posisi` = koordinat 1920×1080 untuk kartu papan |
-| `daftar_lokasi()`, `periksa_label_lokasi()` | `core/navigation.rpy` | `ui/screen_papan.rpy`, `core/navigation.rpy` | Lokasi yang lolos syarat; validasi dini label lokasi tanpa-syarat (pola 7.3) |
-| `call papan_navigasi(kasus)` | `core/navigation.rpy`, `ui/screen_papan.rpy` | `script.rpy` | Papan navigasi utama setelah prolog: memilih lokasi (satu aksi investigasi per pindah), membuka Berkas, dan membuka Analisis. Papan tidak menggantikan `investigasi_lokasi`; ia memanggil label babak lokasi |
+| `def_lokasi(id, nama, label, posisi, syarat=None)` | `core/navigation.rpy` | konten kasus | Mendaftarkan lokasi papan navigasi. Menolak id cadangan papan (`berkas`, `analisis`, `pesan`, `keluar` — `PAPAN_ID_CADANGAN`) dan id ganda. `posisi` = koordinat 1920×1080 untuk polaroid papan |
+| `daftar_lokasi()`, `daftar_lokasi_terkunci()`, `periksa_label_lokasi()` | `core/navigation.rpy` | `ui/screen_papan.rpy`, `core/navigation.rpy` | Lokasi yang lolos syarat; lokasi terdaftar yang syaratnya tertutup (polaroid gelap, tidak bisa diklik); validasi dini label lokasi tanpa-syarat (pola 7.3) |
+| `call papan_navigasi(kasus)` | `core/navigation.rpy`, `ui/screen_papan.rpy` | `script.rpy` | Papan navigasi utama setelah prolog: memilih lokasi (satu aksi investigasi per pindah), membuka Berkas, Analisis, dan riwayat Pesan. Papan tidak menggantikan `investigasi_lokasi`; ia memanggil label babak lokasi |
 | `daftar_berkas()` | `core/evidence.rpy` | `ui/screen_berkas.rpy` | Bukti yang sudah ditemukan untuk layar berkas |
 | `tanya_lily(lokasi)` | `core/firasat.rpy` | tombol di layar survei, konten kasus | Firasat berurutan; penambahan ketakutan lewat API meteran, bukan dihitung sendiri |
 | `kedip_lampu()`, `getar_layar()`, efek lain | `core/fx.rpy` | konten kasus, dipicu oleh status meteran | Efek atmosferik (FR-14) |
@@ -421,11 +421,12 @@ init python:
     def_lokasi("c01_lobi", "Lobi Hotel", "c01_b2_lobi", (780, 470))
 ```
 
-- Papan mengembalikan id lokasi, atau `PAPAN_BERKAS`/`PAPAN_ANALISIS`/`PAPAN_KELUAR`.
+- Papan mengembalikan id lokasi, atau `PAPAN_BERKAS`/`PAPAN_ANALISIS`/`PAPAN_PESAN`/`PAPAN_KELUAR`.
 - **Pindah lokasi = satu aksi investigasi** (`on_aksi_investigasi()` dipanggil sekali sebelum label lokasi), sesuai PRD §6 "pergantian area".
 - Label babak lokasi tetap memakai `call investigasi_lokasi` dan harus `return`, bukan `jump`, supaya kendali kembali ke papan.
 - Label lokasi yang sudah pernah dibuka wajib memakai flag (`c01_lobi_diperkenalkan`) agar dialog pembuka tidak terulang saat pemain kembali dari papan.
 - Tombol Analisis nonaktif selama `ANALISIS[kasus]` belum terdaftar; data analisis menyusul di M9.7.
+- V2 (2026-12-02) hanya mengubah tampilan papan: polaroid lokasi, buku dua halaman (analisis + status simpulan), perkamen berkas, ponsel pesan, stempel progres, catatan tugas, dan denah hotel dari garis `Solid`. Tidak ada mekanik baru; `PAPAN_PESAN` hanya membuka layar `pesan` yang sudah ada.
 
 ## 8. Aturan Sistem
 
@@ -549,6 +550,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 | Versi | Tanggal | Catatan |
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
+| 0.11 | 2026-12-02 | Papan V2 (permintaan pemilik): protokol `PAPAN_PESAN` membuka layar `pesan`; `daftar_lokasi_terkunci()` untuk polaroid terkunci; §7.10/§7.11 diperbarui. Tampilan papan menjadi meja investigasi (polaroid, buku dua halaman, perkamen, ponsel, stempel, denah) tanpa mekanik baru |
 | 0.10 | 2026-12-02 | Papan navigasi utama (permintaan pemilik): pohon §4 memuat `core/navigation.rpy` dan `ui/screen_papan.rpy`; §7.10 menambah `def_lokasi`, `daftar_lokasi`/`periksa_label_lokasi`, dan `call papan_navigasi(kasus)`; §7.11 mencatat alur papan, biaya pindah satu aksi, dan kewajiban flag intro lokasi |
 | 0.9 | 2026-12-01 | M8: pohon §4 memuat `ui/screen_laporan.rpy` dan `uji_m8.rpy`; §6.1 menambah `hasil_analisis` dan `laporan_terakhir`; §6.2 `ENDINGS` memuat teks koordinator dan teks per alasan; §7.10 `selesaikan_kasus(pilihan)` mendokumentasikan payload `{"kasus","cara"}`, pencatatan `persistent.endings`, pemisahan tampilan, dan baris `call screen laporan` |
 | 0.8 | 2026-12-01 | Kandidat 5: label aksi hotspot tanpa-syarat divalidasi saat masuk `investigasi_lokasi`; di developer mode label hilang melempar `ValueError`. Aksi dan ketakutan baru dihitung setelah label terverifikasi. `uji_m3` mencakup label hilang, label valid, hotspot bersyarat, dan lokasi kosong |

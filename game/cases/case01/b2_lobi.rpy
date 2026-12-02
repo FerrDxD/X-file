@@ -7,6 +7,10 @@
 ## dijawab di sini. Suhendra menunggu di ruang depan; lobi hanya latar survei.
 
 label c01_b2_lobi:
+    # Kunjungan ulang lewat papan navigasi: jangan ulangi dialog pembuka.
+    if c01_lobi_diperkenalkan:
+        jump .survei
+
     # Latar sementara dari token, bukan aset final (M10).
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__800) with fade
 
@@ -20,6 +24,10 @@ label c01_b2_lobi:
     z "Bukan. Itu prosedur."
     "Lily menatapnya sebentar, lalu mengangguk."
 
+    $ c01_lobi_diperkenalkan = True
+
+label .survei:
+    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__800) with fade
     $ lokasi_survei = "c01_lobi"
     call investigasi_lokasi
     return

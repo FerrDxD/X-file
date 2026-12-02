@@ -75,6 +75,7 @@ berkas-mistis/
 │   │   ├── meters.rpy             # kelas Meter + logika ambang
 │   │   ├── evidence.rpy           # registry bukti + berkas kasus
 │   │   ├── investigation.rpy      # hotspot + loop survei lokasi
+│   │   ├── navigation.rpy         # registry lokasi + loop papan navigasi
 │   │   ├── firasat.rpy            # sistem "Tanya Lily"
 │   │   ├── gates.rpy              # gerbang progres
 │   │   ├── deduction.rpy          # layar analisis bukti
@@ -87,6 +88,7 @@ berkas-mistis/
 │   ├── ui/
 │   │   ├── tokens.rpy             # DIHASILKAN dari design-token.json
 │   │   ├── screen_survei.rpy
+│   │   ├── screen_papan.rpy
 │   │   ├── screen_berkas.rpy
 │   │   ├── screen_analisis.rpy
 │   │   ├── screen_meters.rpy
@@ -385,6 +387,9 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `def_hotspot(lokasi, id, area, aksi, syarat=None)` | `core/investigation.rpy` | konten kasus | Mendaftarkan hotspot; menolak id cadangan (`berkas`, `keluar`, `lily` — di `HOTSPOT_ID_CADANGAN`, diturunkan dari konstanta protokol survei), id ganda, dan area di bawah `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE` |
 | `daftar_hotspot(lokasi)`, `aksi_hotspot(lokasi, id)` | `core/investigation.rpy` | `ui/screen_survei.rpy`, `core/investigation.rpy` | Hotspot yang lolos syarat; label aksi dari id |
 | `call investigasi_lokasi` | `core/investigation.rpy` | konten kasus | Loop survei; pemanggil mengisi `lokasi_survei` dahulu. Validasi dini: label aksi hotspot tanpa-syarat diperiksa saat masuk; di dev (`config.developer`) label yang tidak ada melempar `ValueError` — bug konten tidak dibayar pemain sebagai aksi + ketakutan |
+| `def_lokasi(id, nama, label, posisi, syarat=None)` | `core/navigation.rpy` | konten kasus | Mendaftarkan lokasi papan navigasi. Menolak id cadangan papan (`berkas`, `analisis`, `keluar` — `PAPAN_ID_CADANGAN`) dan id ganda. `posisi` = koordinat 1920×1080 untuk kartu papan |
+| `daftar_lokasi()`, `periksa_label_lokasi()` | `core/navigation.rpy` | `ui/screen_papan.rpy`, `core/navigation.rpy` | Lokasi yang lolos syarat; validasi dini label lokasi tanpa-syarat (pola 7.3) |
+| `call papan_navigasi(kasus)` | `core/navigation.rpy`, `ui/screen_papan.rpy` | `script.rpy` | Papan navigasi utama setelah prolog: memilih lokasi (satu aksi investigasi per pindah), membuka Berkas, dan membuka Analisis. Papan tidak menggantikan `investigasi_lokasi`; ia memanggil label babak lokasi |
 | `daftar_berkas()` | `core/evidence.rpy` | `ui/screen_berkas.rpy` | Bukti yang sudah ditemukan untuk layar berkas |
 | `tanya_lily(lokasi)` | `core/firasat.rpy` | tombol di layar survei, konten kasus | Firasat berurutan; penambahan ketakutan lewat API meteran, bukan dihitung sendiri |
 | `kedip_lampu()`, `getar_layar()`, efek lain | `core/fx.rpy` | konten kasus, dipicu oleh status meteran | Efek atmosferik (FR-14) |
@@ -400,6 +405,27 @@ Aturan pemakaian:
 - **Konsumen membaca, tidak menghitung ulang (R2):** ambang, penalti, dan kondisi gerbang dihitung di modul pemiliknya; pemanggil hanya membaca `status_rasio` dan `status_takut`.
 - `cek_ambang()` dipanggil hanya dari dalam mesin meteran itu sendiri (lewat `on_aksi_investigasi()`, `terapkan_penalti()`, dan `tambah_ketakutan()`), bukan dari layar, efek, atau skrip kasus.
 - Contoh di 7.1–7.9 memakai antarmuka yang sama dengan tabel ini; bila sebuah contoh terlihat menyimpang, **tabel ini yang berlaku**.
+
+### 7.11 Papan navigasi utama (ditambahkan 2026-12-02)
+
+Papan navigasi adalah layar utama setelah prolog, bukan pengganti loop survei:
+
+```renpy
+# script.rpy
+call c01_b0_penugasan
+call c01_b1_briefing
+call papan_navigasi("c01")
+
+# cases/case01/data.rpy
+init python:
+    def_lokasi("c01_lobi", "Lobi Hotel", "c01_b2_lobi", (780, 470))
+```
+
+- Papan mengembalikan id lokasi, atau `PAPAN_BERKAS`/`PAPAN_ANALISIS`/`PAPAN_KELUAR`.
+- **Pindah lokasi = satu aksi investigasi** (`on_aksi_investigasi()` dipanggil sekali sebelum label lokasi), sesuai PRD §6 "pergantian area".
+- Label babak lokasi tetap memakai `call investigasi_lokasi` dan harus `return`, bukan `jump`, supaya kendali kembali ke papan.
+- Label lokasi yang sudah pernah dibuka wajib memakai flag (`c01_lobi_diperkenalkan`) agar dialog pembuka tidak terulang saat pemain kembali dari papan.
+- Tombol Analisis nonaktif selama `ANALISIS[kasus]` belum terdaftar; data analisis menyusul di M9.7.
 
 ## 8. Aturan Sistem
 
@@ -523,6 +549,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 | Versi | Tanggal | Catatan |
 |---|---|---|
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
+| 0.10 | 2026-12-02 | Papan navigasi utama (permintaan pemilik): pohon §4 memuat `core/navigation.rpy` dan `ui/screen_papan.rpy`; §7.10 menambah `def_lokasi`, `daftar_lokasi`/`periksa_label_lokasi`, dan `call papan_navigasi(kasus)`; §7.11 mencatat alur papan, biaya pindah satu aksi, dan kewajiban flag intro lokasi |
 | 0.9 | 2026-12-01 | M8: pohon §4 memuat `ui/screen_laporan.rpy` dan `uji_m8.rpy`; §6.1 menambah `hasil_analisis` dan `laporan_terakhir`; §6.2 `ENDINGS` memuat teks koordinator dan teks per alasan; §7.10 `selesaikan_kasus(pilihan)` mendokumentasikan payload `{"kasus","cara"}`, pencatatan `persistent.endings`, pemisahan tampilan, dan baris `call screen laporan` |
 | 0.8 | 2026-12-01 | Kandidat 5: label aksi hotspot tanpa-syarat divalidasi saat masuk `investigasi_lokasi`; di developer mode label hilang melempar `ValueError`. Aksi dan ketakutan baru dihitung setelah label terverifikasi. `uji_m3` mencakup label hilang, label valid, hotspot bersyarat, dan lokasi kosong |
 | 0.7 | 2026-12-01 | M7 + kerangka uji: pohon §4 memuat berkas uji (`uji_kerangka.rpy`, `uji_m2..m7`); §7.10 baris `pesan/telepon` mendapat kontrak pemanggilan (hanya `$` dari label runtime); §11.2 mencatat `call uji_mN`/`call uji_semua`; baris `def_hotspot` disinkronkan dengan `HOTSPOT_ID_CADANGAN` yang kini menyertakan `lily` |

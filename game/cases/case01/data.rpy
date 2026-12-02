@@ -1,10 +1,14 @@
 ## Data kasus 1 (M9.1/M9.4). Diisi saat init (prioritas 0) supaya registry dan
 ## fungsi def_* dari core (init -40) sudah siap. Tidak diubah saat runtime.
 ##
-## Irisan Task 1: bukti dan hotspot buku keluhan. Bukti kedua, firasat, dan
-## analisis menyusul di task berikutnya.
+## Isi: bukti, hotspot, firasat, dan lokasi papan navigasi. Analisis menyusul
+## di M9.7.
 
 init python:
+    ## Lokasi papan navigasi. Posisi = koordinat 1920x1080 untuk kartu 360x160.
+    def_lokasi("c01_lobi", "Lobi Hotel", "c01_b2_lobi", (780, 470))
+
+
     def_bukti(
         "c01_keluhan_tamu",
         "Buku keluhan lama",

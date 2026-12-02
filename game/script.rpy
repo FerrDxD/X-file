@@ -15,12 +15,13 @@ label start:
     # mekanismenya ada di screens.rpy, bagian "Ukuran teks pemain".
     $ terapkan_ukuran_teks()
 
-    # Kasus 1: penugasan dari koordinator, briefing Suhendra, lalu lobi
-    # (M9.2-M9.4). Babak berikutnya (riset, basement, analisis, penyelesaian)
-    # masuk pada M9.5-M9.9.
+    # Kasus 1: penugasan dari koordinator dan briefing Suhendra (prolog), lalu
+    # papan navigasi utama (M9.2-M9.4; papan diminta pemilik 2026-12-02).
+    # Babak berikutnya (riset, basement, analisis, penyelesaian) masuk pada
+    # M9.5-M9.9.
     call c01_b0_penugasan
     call c01_b1_briefing
-    call c01_b2_lobi
+    call papan_navigasi("c01")
     return
 
 ## Dipanggil Ren'Py setiap kali save dimuat: ukuran teks ikut save, jadi

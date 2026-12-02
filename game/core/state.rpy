@@ -9,6 +9,10 @@ default aksi_di_lokasi = 0
 ## Lokasi yang sedang disurvei; diisi pemanggil sebelum `call investigasi_lokasi`.
 default lokasi_survei = ""
 
+## Flag konten kasus 1: dialog pembuka lobi hanya sekali. Kunjungan berikutnya
+## lewat papan navigasi langsung masuk survei (M9.4, 2026-12-02).
+default c01_lobi_diperkenalkan = False
+
 ## Hasil dari cek_ambang(); hanya dibaca oleh pemanggil (ARCHITECT 7.10).
 default status_rasio = "normal"
 default status_takut = "normal"

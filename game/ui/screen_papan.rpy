@@ -49,7 +49,7 @@ screen papan(kasus):
                 xpos denah[0]
                 ypos denah[1]
                 xysize (denah[2], denah[3])
-                alpha 0.16
+                alpha 0.35
 
         ## Judul dossier.
         text _("PAPAN INVESTIGASI"):
@@ -455,6 +455,7 @@ style papan_buku_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    insensitive_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
 
 style papan_buku_isi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI

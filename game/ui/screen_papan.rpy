@@ -364,10 +364,10 @@ screen papan(kasus):
                         ypos 34
                         xysize (12, 12)
 
-        ## Tombol kembali (mockup: panah di kiri atas).
+        ## Tombol kembali (mockup: di kanan meter kiri, lihat D-68).
         textbutton _("‹ Kembali"):
             style "survei_tombol"
-            xpos 40
+            xpos 480
             ypos 30
             action Return(PAPAN_KELUAR)
 
@@ -429,7 +429,7 @@ style papan_polaroid_keterangan is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
-    hover_color TOKEN_SEMANTIC_COLOR_PRIMARY
+    hover_color TOKEN_PRIMITIVE_COLOR_AMBER__700
     text_align 0.5
 
 style papan_polaroid_status_terkunci is gui_text:
@@ -455,24 +455,24 @@ style papan_buku_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
-    insensitive_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
+    insensitive_color TOKEN_PRIMITIVE_COLOR_INK__600
 
 style papan_buku_isi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
-    insensitive_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
+    insensitive_color TOKEN_PRIMITIVE_COLOR_INK__600
 
 style papan_buku_aksi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     bold True
-    color TOKEN_SEMANTIC_COLOR_PRIMARY
+    color TOKEN_PRIMITIVE_COLOR_AMBER__700
 
 style papan_buku_simpulan is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_PRIMITIVE_FONTSIZE_XL[:-2])
-    color TOKEN_SEMANTIC_COLOR_PRIMARY
+    color TOKEN_PRIMITIVE_COLOR_AMBER__700
 
 style papan_perkamen is button:
     background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
@@ -494,7 +494,7 @@ style papan_perkamen_aksi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     bold True
-    color TOKEN_SEMANTIC_COLOR_PRIMARY
+    color TOKEN_PRIMITIVE_COLOR_AMBER__700
 
 style papan_ponsel is button:
     background None

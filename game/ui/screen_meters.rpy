@@ -84,11 +84,13 @@ screen layar_meteran():
                 yfill True
 
 
-## Jalur (track): bingkai 2px tinta di sekeliling isi supaya tepi terpisah dari
-## track #1E2128 (D-23). Sudut membulat (radius full 9999px, D-25) tidak
-## tersedia tanpa aset gambar — ditandai, mengikuti pola layar lain (M1.5).
+## Jalur (track): bingkai 2px ink400 #8B92A3 di sekeliling isi supaya tepi
+## terpisah dari track #1E2128 dan dari meja #14161A (D-23). Tinta #14161A
+## sebelumnya tidak terlihat (1.1:1); ink400 = 5.17:1 di track, 5.81:1 di meja.
+## Sudut membulat (radius full 9999px, D-25) tidak tersedia tanpa aset gambar —
+## ditandai, mengikuti pola layar lain (M1.5).
 style meteran_track is frame:
-    background TOKEN_PRIMITIVE_COLOR_INK__900
+    background TOKEN_PRIMITIVE_COLOR_INK__400
     padding (2, 2, 2, 2)
 
 ## Isi bar dari token meter (tanpa label); jalur kosong dari token track.

@@ -102,11 +102,18 @@ style meteran_track is frame:
 ##
 ## Arah isi berlawanan (D-23): rasionalitas terisi dari kanan (right_bar),
 ## ketakutan dari kiri (left_bar) — bukan dibedakan hanya lewat warna.
+##
+## ysize 12 wajib: `style bar` mewarisi ysize gui.bar_size (48px), sehingga
+## bar setinggi 48 memaksa frame track tumbuh ke 50px — bukan track 16px di
+## dalam kotak 32px seperti D-24/D-25. 12 = 16px track dikurangi padding 2px
+## di atas dan di bawah.
 style meteran_bar_rasio is bar:
+    ysize 12
     left_bar Solid(TOKEN_COMPONENT_METER_TRACK_BG)
     right_bar Solid(TOKEN_SEMANTIC_COLOR_METER_RATIONALITY_LOW)
 
 style meteran_bar_takut is bar:
+    ysize 12
     left_bar Solid(TOKEN_SEMANTIC_COLOR_METER_FEAR_HIGH)
     right_bar Solid(TOKEN_COMPONENT_METER_TRACK_BG)
 

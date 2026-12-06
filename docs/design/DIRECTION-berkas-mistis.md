@@ -147,6 +147,7 @@ A-11: Ring fokus dan urutan fokus tidak terbukti secara statis — mock tidak me
 A-12: Durasi motion (angkat polaroid, balik halaman, animasi meter) belum ditetapkan.
 A-13: Skala 125/150/200% belum dibangun; mock hanya 100%.
 A-14: Nilai `amber.700 #92400E` dan `ink.400 #8B92A3` sudah ada di `design-token.json` sebagai primitive dan sudah ter-generate di `game/ui/tokens.rpy`; yang belum ada adalah peran semantik "accent-on-paper" dan "meter-edge". Kode dapat memakai primitive langsung (pola `TOKEN_PRIMITIVE_COLOR_INK__600`), promosi ke peran semantik dicatat sebagai pekerjaan token terpisah.
+A-15: Track meter di implementasi ternyata dirender 50px tinggi, bukan 16px: `style bar` mewarisi `ysize gui.bar_size` (48px, `TOUCHTARGET_MIN`) sehingga frame track ikut tumbuh dan bar menutupi tepi bawah. Diukur dari tangkapan runtime Ren'Py 8.5.3, lalu diperbaiki dengan `ysize 12` pada `meteran_bar_rasio`/`meteran_bar_takut`: track 400×16, tepi 2px #8B92A3, isi 12px, di dalam kotak 400×32.
 
 ---
 
@@ -175,7 +176,7 @@ D-64: Stempel kasus — plate crimson600 #DC2626 250×110 @(1450,168) diputar �
 D-65: Catatan tugas — sticky amber300 #FCD34D 420×116 @(208,330); tab penanda crimson600 #DC2626 84×14 @(372,322); teks 16px paper900 (11.87:1) di interior 380×86 @(228,346): label "CATATAN TUGAS" + satu instruksi tugas.
 D-66: Denah — 12 garis paper300 #C4B79B alpha 0.35, dekoratif (1.62:1 diterima sebagai tekstur, bukan informasi kritis), berada di belakang semua objek dan tidak menutupi meter.
 D-67: Judul papan — rata kiri @x=208: "PAPAN INVESTIGASI" Merriweather 44px paper900 y=168; "Kasus 01 — Hotel Jakarta Barat" Merriweather 34px y=236; hint Inter 24px ink600 #434856 y=292. Rata kiri, bukan rata tengah.
-D-68: Tombol kembali — (480,30) di mock dan implementasi, 155×48, bg ink900 #14161A, label ink200 #D1D5DE (12.32:1), radius 4. Implementasi sebelumnya menaruhnya di (40,30) sehingga tertimpa overlay meter (overlap 147×30); kini disamakan ke 32px di kanan meter di `screen_papan.rpy`.
+D-68: Tombol kembali — (480,30) di mock dan implementasi, 155×48, bg ink900 #14161A, label ink200 #D1D5DE (12.32:1), radius 4. Implementasi sebelumnya menaruhnya di (40,30) sehingga tertimpa overlay meter (jalur terlihat overlap 147×16, kotak meter 147×30); kini disamakan ke 32px di kanan meter di `screen_papan.rpy`.
 D-69: Input — papan dioperasikan mouse dan keyboard; Enter/Space mengaktifkan polaroid dan tombol. Tombol pad belum dipetakan (A-10), jadi copy hanya menamai "klik atau Enter" tanpa glyph pad.
 D-70: Motion — mock statis tidak memuat transisi; aturan: angkat polaroid, balik halaman, dan animasi meter menghormati reduced-motion; durasi belum ditetapkan (A-12).
 D-71: Skala — mock hanya 100%; 125/150/200% belum dibangun (A-13). Objek tidak boleh reflow: koordinat tetap terhadap frame 1920×1080, ukuran teks naik tanpa mengubah susunan.
@@ -185,10 +186,10 @@ D-72: Aksesibilitas — urutan baca: kembali → judul → subjudul → hint →
 
 ## 10. Verifikasi (berkas ini sendiri)
 Path: C:\berkas_mistis\docs\design\DIRECTION-berkas-mistis.md
-Jumlah baris: 194
+Jumlah baris: 195
 Daftar nomor D-xx yang ada: D-01…D-07 (7), D-20…D-56 (37: meteran, T1, T2, T3, sprite), D-57…D-72 (16: navigasi papan V2) — total 60 baris.
-Daftar nomor A-xx yang ada: A-01…A-14 (14 baris).
+Daftar nomor A-xx yang ada: A-01…A-15 (15 baris).
 Setiap baris D- membawa angka (hex, px, rasio kontras, atau jumlah).
 Tiga kelompok yang diverifikasi: meteran D-20…D-27; T1 D-28…D-36, T2 D-37…D-45, T3 D-46…D-54; navigasi papan D-57…D-72.
 Catatan penomoran: D-08…D-19 sengaja kosong agar rasio kontras tetap di bagian 1. Blok navigasi lama (D-55…D-70 / A-07…A-15) tidak dipakai karena bertabrakan dengan sprite; yang berlaku D-57…D-72 / A-08…A-14.
-Catatan implementasi: mock mengikuti `screen_papan.rpy`; posisi Kembali dan kontras teks sudah disamakan di kode. Dua GAP terbuka: peran semantik amber700 & meter-edge (A-14) dan motion (D-70).
+Catatan implementasi: mock mengikuti `screen_papan.rpy`; posisi Kembali dan kontras teks sudah disamakan di kode. Diverifikasi dengan Ren'Py 8.5.3: `lint` bersih (0 error/warning) dan layar papan dirender lewat testcase `renpy test` — tangkapan menunjukkan Kembali di x=480 dengan 32px jarak dari meter, track meter 400×16 bertopi 2px #8B92A3, dan meter overlay memang tampil di atas papan (default `suppress_overlay = False`; harness uji memaksanya True, jadi uji dijalankan dengan nilai itu dikembalikan). Dua GAP terbuka: peran semantik amber700 & meter-edge (A-14) dan motion (D-70).

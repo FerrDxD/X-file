@@ -14,6 +14,12 @@ init python:
     def_lokasi("c01_lantai_atas", "Lantai Atas", "c01_b2_lantai_atas", (1160, 470),
                syarat=lambda: semua_bukti_lokasi("c01_lobi"))
 
+    ## Pembukaan progresif M9.5 (keputusan pemilik proyek 2026-12-07): lokasi
+    ## ketiga hanya muncul setelah scene lantai atas selesai. Gate Basement
+    ## menyusul M9.6 lewat `semua_bukti_lokasi("c01_ruang_arsip")`.
+    def_lokasi("c01_ruang_arsip", "Ruang Arsip", "c01_b3_riset", (960, 120),
+               syarat=lambda: c01_lantai_atas_selesai)
+
 
     def_bukti(
         "c01_keluhan_tamu",
@@ -28,6 +34,23 @@ init python:
         "Cerita kru sisa: gangguan listrik makin sering sejak 2008, dan sekitar "
         "waktu itu ada orang hilang di sekitar hotel yang kasusnya tidak pernah jelas.",
         "c01_lobi")
+    def_bukti(
+        "c01_arsip_hilang_2008",
+        "Arsip koran & buku tamu 2008",
+        "Arsip penjaga: buku tamu dan salinan koran 2008 mencatat ada orang "
+        "hilang di sekitar hotel; nama tidak tercatat jelas. Kasusnya tidak "
+        "pernah jelas. Pola ini mengarah pada arwah, bukan perkara pidana; "
+        "identitas korban tidak ditelusuri.",
+        "c01_ruang_arsip")
+
+    def_bukti(
+        "c01_denah_ruang_listrik",
+        "Denah & renovasi basement",
+        "Denah hotel resmi dan catatan renovasi penjaga: satu ruang listrik "
+        "untuk hotel lama diakali di luar denah resmi. Gangguan kelistrikan "
+        "dan hawa berat mengarah ke lokasi jangkar di basement; tidak dijawab "
+        "apa yang ada di dalamnya.",
+        "c01_ruang_arsip")
 
     def_hotspot("c01_lobi", "buku_keluhan", (420, 610, 260, 140), "c01_lobi_buku_keluhan")
     def_hotspot("c01_lobi", "penjaga", (900, 560, 380, 200), "c01_lobi_penjaga")

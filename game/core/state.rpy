@@ -13,8 +13,15 @@ default lokasi_survei = ""
 ## lewat papan navigasi langsung masuk survei (M9.4, 2026-12-02).
 default c01_lobi_diperkenalkan = False
 
-## Flag konten kasus 1: dialog pembuka lantai atas (stub) hanya sekali.
+## Flag konten kasus 1: dialog pembuka lantai atas hanya sekali.
 default c01_lantai_atas_diperkenalkan = False
+
+## Flag konten kasus 1: scene lantai atas sudah selesai; membuka Ruang Arsip
+## di papan (pembukaan progresif M9.5, 2026-12-07).
+default c01_lantai_atas_selesai = False
+
+## Flag konten kasus 1: scene Ruang Arsip (riset) dialog pembuka hanya sekali.
+default c01_ruang_arsip_diperkenalkan = False
 
 ## Hasil dari cek_ambang(); hanya dibaca oleh pemanggil (ARCHITECT 7.10).
 default status_rasio = "normal"

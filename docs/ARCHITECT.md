@@ -84,6 +84,8 @@ berkas-mistis/
 │   │   ├── fx.rpy                 # transform ATL: lampu berkedip, getar, blackout
 │   │   ├── uji_kerangka.rpy       # kerangka uji internal (BUKAN kontrak 7.10)
 │   │   ├── uji_m2.rpy … uji_m8.rpy # uji logika mesin per milestone (dev-only)
+│   │   ├── kronologi.rpy          # mekanik susun kronologi (M9.5) + evaluasi murni
+│   │   ├── uji_kronologi.rpy      # uji evaluasi kronologi (dev-only)
 │   │
 │   ├── ui/
 │   │   ├── tokens.rpy             # DIHASILKAN dari design-token.json
@@ -92,6 +94,7 @@ berkas-mistis/
 │   │   ├── screen_berkas.rpy
 │   │   ├── screen_analisis.rpy
 │   │   ├── screen_meters.rpy
+│   │   ├── screen_kronologi.rpy   # susun urutan kronologi (M9.5)
 │   │   ├── screen_pesan.rpy
 │   │   ├── screen_laporan.rpy
 │   │   └── screen_peringatan.rpy
@@ -320,6 +323,8 @@ Setelah tiap aksi, loop memanggil `on_aksi_investigasi()` (lihat §7.10): penamb
 
 **Lantai atas (M9.4, 2026-12-06) memakai mekanik berbeda** — branch choice, bukan loop hotspot: `label c01_b2_lantai_atas` memakai `menu:` langsung (bukan `call investigasi_lokasi`). Tiap titik keputusan menawarkan **empat opsi: satu metodis, tiga terburu-buru, tanpa label** — pemain harus menalar sendiri mana yang mengikuti cara Zayn (keputusan pemilik proyek: "dinyatakan secara implisit, biar pemain kesulitan"). Keputusan metodis memanggil `tambah_rasionalitas()` (positif), terburu-buru memanggilnya dengan negatif; ketakutan naik sekali lewat `tambah_ketakutan()` pada momen atmosferik. Posisi opsi metodis diacak antar-titik supaya tidak mudah ditebak. Scene satu-kali (flag `c01_lantai_atas_diperkenalkan`) supaya konsekuensi meteran tidak dipanen ulang. Lantai atas **tidak** menghasilkan bukti — rantai petunjuk babak 2 sudah lengkap di lobi (PRD §7.5).
 
+**Ruang Arsip (M9.5, 2026-12-07) mekanik ketiga** — susun urutan kronologi, bukan hotspot / branch choice. Lokasi `c01_ruang_arsip`, scene `label c01_b3_riset`, dibuka `syarat=lambda: c01_lantai_atas_selesai`. `label c01_b3_riset` memanggil `call screen kronologi(KRONOLOGI_ITEMS, ...)`, mengevaluasi `_return` lewat `evaluasi_kronologi(urutan, kunci)`, **retry** bila salah (tidak ada soft-lock), **Keluar `Return(None)`** return tanpa bukti. `KRONOLOGI_ITEMS`, `KRONOLOGI_KUNCI`, bukti, dan narasi di konten kasus. Bukti = `c01_arsip_hilang_2008`, `c01_denah_ruang_listrik` (PRD §7.5). Scene satu-kali `c01_ruang_arsip_diperkenalkan`. **Meteran tidak dipakai.** `kronologi.rpy` PEMILIK TUNGGAL protokol (evaluasi murni); rendering di `screen_kronologi`. Mekanik baru disetujui pemilik proyek 2026-12-07 (R5).
+
 ### 7.5 Tanya Lily
 
 - `FIRASAT[lokasi]` berisi daftar petunjuk samar berurutan (makin sering dipakai di lokasi yang sama, makin spesifik).
@@ -393,6 +398,8 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `bukti_cukup(wajib, minimum)` | `core/gates.rpy` | `core/investigation.rpy` (syarat hotspot), konten kasus | Gerbang progres berbasis jumlah bukti (FR-09) |
 | `semua_bukti_lokasi(lokasi)` | `core/gates.rpy` | konten kasus (`syarat` lokasi papan) | Pembukaan progresif lokasi: True bila seluruh bukti `lokasi` terkumpul |
 | `catat_ending(id)` | `core/endings.rpy` | alur ending | Mencatat ending ke `persistent` |
+| `evaluasi_kronologi(urutan, kunci)` | `core/kronologi.rpy` | konten kasus | Mekanik susun kronologi; `True` bila urutan id sama kunci; murni |
+| `call screen kronologi(items, judul="...")` | `ui/screen_kronologi.rpy`, `core/kronologi.rpy` | konten kasus | Susun kartu kejadian berurutan; `Return(list(urutan))` bila Periksa; `Return(None)` keluar |
 | `call screen survei(lokasi)` | `ui/screen_survei.rpy`, `core/investigation.rpy` | konten kasus | Survei point-and-click sebuah lokasi (FR-05) |
 | `def_hotspot(lokasi, id, area, aksi, syarat=None)` | `core/investigation.rpy` | konten kasus | Mendaftarkan hotspot; menolak id cadangan (`berkas`, `keluar`, `lily` — di `HOTSPOT_ID_CADANGAN`, diturunkan dari konstanta protokol survei), id ganda, dan area di bawah `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE` |
 | `daftar_hotspot(lokasi)`, `aksi_hotspot(lokasi, id)` | `core/investigation.rpy` | `ui/screen_survei.rpy`, `core/investigation.rpy` | Hotspot yang lolos syarat; label aksi dari id |
@@ -559,6 +566,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.14 | 2026-12-07 | Ruang Arsip (M9.5, `b3_riset`): lokasi ketiga + scene; **mekanik baru disetujui (R5): susun urutan kronologi** — `core/kronologi.rpy` `evaluasi_kronologi()` + `ui/screen_kronologi.rpy` + `kronologi_urutan`, konten kasus `KRONOLOGI_ITEMS/KUNCI`, `uji_kronologi` terdaftar `UJI_MILESTONE`; 2 bukti (`c01_arsip_hilang_2008`, `c01_denah_ruang_listrik`); gate `c01_lantai_atas_selesai`; `c01_ruang_arsip_diperkenalkan`; pembukaan basement `semua_bukti_lokasi("c01_ruang_arsip")` (menyusul M9.6); §7.4, pohon §4, tabel API §7.10 diperbarui |
 | 0.13 | 2026-12-06 | Lantai atas (M9.4) diisi: `c01_b2_lantai_atas` memakai branch choice (`menu:`) — mekanik beda dari lobi — dengan `tambah_rasionalitas()` baru di `core/meters.rpy` (keputusan metodis naik, terburu-buru turun, konstanta `RASIO_KEPUTUSAN_BENAR/SALAH` di `tuning.rpy`); tanpa bukti baru (rantai babak 2 lengkap di lobi, PRD §7.5); §7.4 dan tabel API §7.10 diperbarui |
 | 0.12 | 2026-12-06 | Pembukaan progresif lokasi (keputusan pemilik): `semua_bukti_lokasi()` di `core/gates.rpy`; `c01_lantai_atas` (stub) dibuka setelah semua bukti lobi terkumpul; lokasi bersyarat yang belum terbuka disembunyikan dari papan (polaroid terkunci dan `daftar_lokasi_terkunci()` dihapus); §7.6, tabel §7.10 diperbarui |
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |

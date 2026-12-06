@@ -214,6 +214,7 @@ label c01_b2_lantai_atas:
     "Kami meninggalkan kamar itu dengan pintu tetap terbuka — seperti saat kami menemukannya."
 
     $ c01_lantai_atas_diperkenalkan = True
+    $ c01_lantai_atas_selesai = True
 
 label .selesai:
     "Kami turun kembali ke lobi. Lantai atas masih menyimpan kamar yang tidak pernah selesai ditinggalkan."

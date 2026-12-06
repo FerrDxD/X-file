@@ -62,7 +62,7 @@ To learn more, read [docs/ARCHITECT.md](docs/ARCHITECT.md).
 ### Community
 
 - **Repositori:** `https://github.com/FerrDxD/X-file`.
-- **Kontribusi & tata kelola:** [docs/AGENTS.md](docs/AGENTS.md) (aturan kerja agen & kontributor), `docs/GOVERNANCE.md`, `docs/PRD.md`, `docs/ARCHITECT.md`. Prioritas bila bertentangan: `PRD.md` → `ARCHITECT.md` → `AGENTS.md`.
+- **Kontribusi & tata kelola:** [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [docs/AGENTS.md](docs/AGENTS.md) (aturan kerja agen & kontributor), `docs/GOVERNANCE.md`, `docs/PRD.md`, `docs/ARCHITECT.md`. Prioritas bila bertentangan: `PRD.md` → `ARCHITECT.md` → `AGENTS.md`.
 - Bahasa teks pemain **Indonesia**; kontributor dari luar dipersilakan mengikuti aturan canon. *(Tidak ada tautan Discord/forum eksternal yang resmi.)*
 
 ### Development Roadmap

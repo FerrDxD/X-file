@@ -209,7 +209,7 @@ Saat ini maintainer tunggal. Peran bisa diperluas jika:
 
 ## 15. Dokumen Terkait
 
-Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md` dan `design-token.json` berada di **akar repositori**.
+Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`, `LICENSE`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, dan `README.md` berada di **akar repositori**.
 
 - `PRD.md` — kebutuhan produk
 - `ARCHITECT.md` — arsitektur teknis
@@ -219,6 +219,9 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md` dan `design-token.js
 - `PRODUCT.md` — ringkasan produk untuk pembaca luar (akar repositori)
 - `design-token.json` — token desain UI (akar repositori)
 - `LICENSE` — lisensi kode, GNU GPL v3 (akar repositori)
+- `CODE_OF_CONDUCT.md` — kode etik (akar; Usulan, lihat bagian 6 & 14)
+- `CONTRIBUTING.md` — cara berkontribusi (akar)
+- `SECURITY.md` — kebijakan keamanan & pelaporan (akar; kanal pelaporan belum ditetapkan, bagian 14 butir 3)
 
 ## 16. Riwayat Revisi
 

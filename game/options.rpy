@@ -103,6 +103,10 @@ define config.end_game_transition = None
 define config.window = "auto"
 
 
+## Jangan sembunyikan dialog hanya karena masuk menu; menu bercaption tetap
+## memakai say screen, sedangkan window auto tetap menampilkan dialogue window.
+define config.window_auto_hide = [ "scene", "call screen", "say-centered", "say-bubble" ]
+
 ## Transisi yang digunakan untuk menunjukan dan menampilkan jendela dialog
 
 define config.window_show_transition = None

@@ -3,22 +3,25 @@
 ## atas memakai branch choice (`menu:`) — keputusan pemilik proyek 2026-12-06.
 ## Tiap titik keputusan menawarkan EMPAT opsi: satu metodis, tiga terburu-buru,
 ## TANPA label — pemain harus menalar sendiri mana yang mengikuti cara Zayn
-## (keputusan pemilik proyek: "dinyatakan secara implisit, biar pemain
-## kesulitan"). Keputusan metodis memulihkan rasionalitas; terburu-buru
-## menurunkannya. Posisi opsi metodis diacak antar-titik supaya tidak mudah
-## ditebak. Ketakutan Lily naik sekali pada momen atmosferik.
+## (keputusan pemilik: "dinyatakan secara implisit, biar pemain kesulitan").
+## Keputusan metodis memulihkan rasionalitas; terburu-buru menurunkannya.
+##
+## Cerita: "Kamar 207" — kamar tamu terakhir yang dibiarkan apa adanya sejak
+## hotel ditutup (2013): koper tak dibawa, sepatu anak, gambar di dinding,
+## cermin diselubungi kain. Lewat pilihan, Zayn dan Lily menyentuh biaya
+## manusia dari penutupan hotel — tanpa menjawab pelaku/korban/jasad.
 ##
 ## Rantai petunjuk (PRD 7.5, ditetapkan): lantai atas TIDAK menghasilkan bukti
 ## baru — dua bukti babak 2 sudah lengkap di lobi. Scene ini atmosfer +
 ## karakter + mekanik meteran; temuan berikutnya ada di babak 3 (Riset).
 ##
-## Canon: lokasi jasad (ruang listrik) sengaja tidak dijawab di sini; lantai atas
-## adalah area survei netral. Setengah lantai tertutup dan listrik seadanya
-## (PRD 7.4) adalah latar, bukan petunjuk baru. Zayn tetap profesional,
-## Lily peka — suara masing-masing dipertahankan.
+## Canon: pelaku, identitas korban, dan cara jasad di ruang listrik sengaja
+## tidak dijawab di sini. Pintu kamar tetap tidak dibuka paksa. Zayn
+## profesional, Lily peka; kepercayaan lokal (cermin diselubungi) dipakai
+## dengan hormat.
 
 label c01_b2_lantai_atas:
-    # Kunjungan pertama: scene penuh dengan pilihan. Kunjungan berikutnya tidak
+    # Kunjungan pertama: cerita penuh dengan pilihan. Kunjungan berikutnya tidak
     # mengulang (flag di state.rpy) supaya konsekuensi meteran tidak dipanen
     # ulang dengan keluar-masuk papan.
     if c01_lantai_atas_diperkenalkan:
@@ -26,96 +29,132 @@ label c01_b2_lantai_atas:
 
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__800) with fade
 
-    "Tangga berakhir di lorong yang setengah gelap. Sebagian koridor ditutup garis polisi yang lusuh dan papan 'DILARANG MASUK' yang kusam."
-    "Lily berjalan pelan di belakangku. Di dinding ada papan catatan perawatan yang digantung, sebagian besar sudah pudar. Di ujung lorong, lampu neon berkedip dengan ritme yang tidak teratur."
-    l "Lantai ini... kenapa rasanya seperti tidak pernah ditinggalkan dengan benar?"
-    z "Karena memang tidak. Hotel ini tutup sebagian, bukan sekalian. Tamu terakhir pergi lama sebelum gedungnya mati."
-    z "Tempat seperti ini tidak memberi jawaban cuma-cuma. Yang menentukan adalah urutan kita membacanya."
+    "Tangga berakhir di lorong lantai atas. Koridor ini lebih sunyi daripada lobi — lampunya mati separuh, dan sebagian pintu kamar disegel pita polisi yang sudah mengeras."
+    "Di ujung lorong, satu pintu berdiri sedikit terbuka."
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+    z "Nomornya 207. Menurut catatan hotel, ini kamar yang tidak pernah dibersihkan setelah gedung ditutup."
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
+    l "Kenapa dibiarkan terbuka?"
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+    z "Itu yang mau kita cari tahu. Pelan-pelan."
 
-    # Keputusan 1 — membaca lingkungan. Satu opsi metodis, tiga terburu-buru.
+    # Keputusan 1 — mendekati kamar 207. Satu metodis, tiga terburu-buru.
+    # Posisi metodis: ke-3 (diacak antar-titik supaya tidak mudah ditebak).
     menu:
-        "Abaikan papan catatan dan cari celah masuk ke bagian tertutup.":
+        "Dorong pintunya dan langsung masuk.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            z "Catatan itu pasti daftar keluhan lama. Kita tidak punya waktu untuk membacanya."
-            "Aku mendorong garis polisi dan melangkah ke bagian lorong yang tertutup. Lily menahan napas."
-            l "Zayn... jangan terburu-buru."
-            z "Aku hanya melihat-lihat."
-        "Foto papan catatannya dengan ponsel, nanti dibaca di lobi.":
+            "Pintu itu bergerak tanpa suara. Debu terangkat, dan untuk sesaat aku berdiri di ambang tanpa tahu apa yang harus kulihat dulu."
+            l "Zayn... kamu masuk duluan tanpa melihat apa pun."
+            z "Sudah masuk. Sekarang lihat."
+        "Ketuk dan panggil, siapa tahu masih ada penghuni.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            "Aku memotret papan catatan itu sekejap lalu melangkah melewati garis polisi. Detail halusnya hilang di layar."
-            z "Catatan ini tidak akan ke mana-mana. Kita baca nanti saja, sambil duduk."
-            l "Nanti mungkin sudah terlambat. Catatannya ada di sini, bukan di lobi."
-        "Periksa bagian lantai yang tidak tertutup lebih dulu.":
-            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            "Aku memilih melewati bagian lorong yang terbuka, melihat kamar-kamar kosong dengan pintu terbuka. Tidak ada yang aneh — hanya debu dan kamar mandi kering."
-            z "Bagian terbuka tidak menyimpan apa-apa. Membuang waktu."
-            "Lily menatapku seperti ingin mengatakan sesuatu, lalu memilih diam."
-        "Baca papan catatan perawatan di dinding.":
+            "Aku mengetuk tiga kali. \"Permisi, IHM.\" Tidak ada jawaban — hanya dengung lampu di ujung lorong yang tiba-tiba berhenti."
+            l "Kenapa kamu mengetuk? Kalau ada yang menjawab, kamu mau bilang apa?"
+            z "...Aku tidak tahu. Mungkin aku hanya butuh alasan untuk tidak masuk duluan."
+        "Periksa nomor kamar dan papan catatan koridor dulu.":
             $ tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR)
-            "Satu kalimat di papan catatan masih terbaca jelas: 'pemadaman berulang sejak 2013, perbaikan dihentikan, lantai ditutup sementara'."
-            z "Mereka berhenti memperbaiki, lalu menutup lantai. Bukan karena gedungnya mati — biaya perawatannya yang tidak masuk akal."
-            l "Jadi yang menutup lantai ini bukan hantu, tapi kertas?"
-            z "Belum tentu. Tapi kalau mau menyalahkan sesuatu, mulai dari yang bisa dibaca."
+            "Papan catatan koridor masih tergantung. Di baris terakhir, tulisan tangan: '207 — ditinggalkan tanpa check-out. Jangan dibersihkan sampai ada instruksi.'"
+            z "Kamar ini sengaja tidak disentuh. Bukan karena lupa — diperintahkan."
+            l "Jadi ada yang pergi tanpa pamit, dan manajemen memilih membiarkan kamarnya begitu?"
+            z "Atau ada yang tidak sanggup mengakuinya sudah pergi."
+        "Suruh Lily masuk lebih dulu — dia yang peka.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            "Lily menatapku lama sebelum melangkah. Di ambang pintu, langkahnya melambat, lalu berhenti."
+            l "Aku tidak bisa. Bukan karena takut — tapi karena kamu menyuruhku masuk duluan, bukan karena kamu percaya aku."
+            z "Maaf. Itu tidak adil."
 
-    # Momen atmosferik: ketakutan Lily naik dari lingkungan, bukan dari pilihan.
-    "Di tengah lorong, lampu neon berkedip sekali lagi — lebih lama, sampai terdengar dengung dari balik dinding."
-    l "Itu bukan lampu biasa. Rasanya seperti ada yang menunggu di baliknya."
+    "Kamar 207 berhenti tepat saat pintunya ditutup. Tempat tidur belum dirapikan, seprai mengeras oleh waktu. Sebuah koper terbuka di lantai, isinya masih tersusun. Di kursi, sepotong kardigan wanita tergantung seperti baru dilepas."
+    "Di dinding, sebuah gambar anak-anak dipaku hati-hati. Di sudut, cermin besar diselubungi kain putih."
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
+    l "Mereka pergi buru-buru. Lihat — cuma satu sepatu anak di bawah kasur."
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+    z "Kalau buru-buru, kenapa kopernya tidak dibawa?"
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
+    l "..."
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+    z "Cerminnya ditutup. Itu kebiasaan orang tua kalau ada yang meninggal di rumah."
+
+    # Keputusan 2 — barang-barang yang tertinggal. Satu metodis, tiga terburu-buru.
+    # Posisi metodis: ke-1.
+    menu:
+        "Periksa gambar anak itu tanpa menyentuhnya.":
+            $ tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR)
+            "Gambar itu sederhana: rumah besar berjendela, dan di bawahnya — di ruang yang digambar seperti ruang bawah tanah — sesosok perempuan berdiri sendirian, dengan wajah tanpa mata."
+            z "Anak ini menggambar sesuatu yang ia lihat, bukan yang ia bayangkan."
+            l "Kenapa wajahnya tidak punya mata?"
+            z "Mungkin karena dia tidak pernah melihat wajahnya. Hanya tahu ada seseorang di bawah sana."
+        "Singkap kain di cermin untuk melihat pantulannya.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            "Kain itu jatuh. Debu berhamburan, dan di cermin kulihat kamar ini — dan diriku — seperti seharusnya. Hanya itu."
+            l "Kenapa kamu membukanya? Cermin ditutup bukan tanpa alasan."
+            z "Tidak ada apa-apa. Cuma cermin."
+            l "Itu yang membuatku takut."
+        "Ambil gambar itu sebagai temuan.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            "Aku melepas gambar dari dinding. Paku kecilnya tertinggal, meninggalkan lubang di kertas dinding."
+            "Lily tidak berkata apa-apa. Tatapannya cukup untuk membuatku berhenti — dan kuselipkan gambar itu kembali, meski tidak lagi rata."
+            z "Maaf. Ini bukan milik kita."
+        "Bongkar koper dan lemari untuk mencari identitas mereka.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            "Aku menggeledah koper: pakaian, beberapa mainan, sebuah buku tabungan dengan nama yang sudah pudar hingga tak terbaca. Lemari hanya berisi gantungan kosong."
+            z "Tidak ada yang jelas. Nama di buku ini sudah hilang."
+            l "Mungkin memang seharusnya tidak kita cari."
+            z "Atau mungkin memang sengaja tidak ditinggalkan."
+
+    # Insiden: suasana memburuk. Ketakutan Lily naik dari lingkungan.
+    "Saat aku berbalik, pintu kamar bergerak sendiri — pelan, lalu membanting. Lampu di lorong mati semua sekaligus."
+    hide zayn with dissolve
+    hide lily with dissolve
+    l "Zayn—"
     $ tambah_ketakutan(TAKUT_PER_FIRASAT)
-    z "Bisa jadi. Atau bisa jadi panel listriknya yang longgar. Kita buktikan."
+    "Dengung listrik yang tadi berhenti kini kembali, lebih dekat, seolah merambat di sepanjang dinding."
 
-    # Keputusan 2 — lampu berkedip. Satu opsi metodis, tiga terburu-buru.
+    # Keputusan 3 — di dalam gelap. Satu metodis, tiga terburu-buru.
+    # Posisi metodis: ke-4.
     menu:
-        "Periksa pola kedipan dan telusuri sumber dengungnya.":
+        "Terobos pintu dan lari ke tangga.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            "Aku meraba pintu, mendorongnya terlalu keras, dan nyaris menjatuhkan Lily yang berdiri di belakangku. Kami berlari dalam gelap sampai tangga."
+            "Di ujung koridor, dengung itu berhenti — seperti menunggu kami pergi."
+            l "Kita tidak memeriksa apa pun. Kita cuma lari."
+        "Panggil penjaga sekeras mungkin.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            "\"Pak! Pak Penjaga!\" Suaraku memantul di koridor kosong. Tidak ada jawaban. Bahkan dengung listrik pun seolah menahan diri."
+            l "Dia tinggal di belakang. Kalau dia tidak mendengar ini, berarti lantai ini benar-benar kosong."
+            z "Atau dia sengaja tidak mau naik."
+        "Dorong pintu sampai jebol dengan tenaga.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            "Aku menubruk pintu dengan bahu. Engsel tua itu mengerang, tapi pintu hanya terbuka sedikit — cukup untuk kulihat lorong yang gelap dan dengung yang tak berujung."
+            l "Berhenti. Kamu bisa melukai dirimu sendiri."
+            z "Aku hanya butuh jalan keluar."
+            l "Atau kamu butuh alasan untuk tidak berpikir."
+        "Tenangkan Lily dulu, lalu telusuri sumber dengung dengan lampu ponsel.":
             $ tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR)
-            "Kuperhatikan: kedipan itu mengikuti dengung, dan dengung itu datang dari panel di ujung lorong — bukan dari ruangan kosong."
-            z "Kedip ini ada polanya. Kalau ada yang 'menunggu', dia ikut sirkuit listriknya."
-            l "Aku tetap tidak suka lantai ini."
-        "Ikuti perasaan Lily dan terus berjalan ke arah yang dia tunjuk.":
-            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            z "Kalau kamu merasa begitu, kita ikuti saja."
-            "Aku berjalan mengikuti arah yang ditunjuk Lily, tanpa tahu ke mana ujungnya. Lampu di belakang kami mati satu per satu."
-            l "Jangan berhenti. Ayo terus."
-        "Buka panel listrik di dinding untuk melihat isinya langsung.":
-            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            "Aku memaksa penutup panel yang berkarat terbuka. Isinya kering dan sepi — tidak ada yang menyala atau berkedip sekarang."
-            z "Tidak ada apa-apa di sini. Panelnya mati."
-            l "Kamu membukanya terlalu cepat. Dengungnya baru saja."
-        "Abaikan lampu itu dan lanjut mencari ruangan yang lebih besar.":
-            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            z "Lampu berkedip itu cuma lampu tua. Gedung ini sudah 15 tahun mati — bukan segalanya harus dikaitkan."
-            "Aku melewati lampu itu. Sedetik kemudian kedipan berhenti sendiri, dan Lily melihat ke belakang."
-            l "Zayn, itu tadi... aku merasakannya berhenti tepat saat kita lewat."
+            "Aku menyalakan lampu ponsel dan menaruh tangan di bahu Lily sampai napasnya melambat. Lalu kutaruh cahaya itu ke dinding, mengikuti dengung dari panel ke panel — sampai berhenti di sekring lorong yang sudah lama terbakar."
+            z "Ini bukan hantu. Ini sekring yang mau mati sejak 2013. Dengungnya ikut arus, bukan ikut kita."
+            l "Tapi pintunya tadi bergerak..."
+            z "Angin. Jendela di ujung koridor tidak pernah ditutup. Aku akan memeriksanya nanti."
 
-    # Ujung lorong: pintu besi bersegel — titik yang sengaja tidak dibuka.
-    "Kami berhenti di ujung lorong. Sebuah pintu besi tertutup rapat dengan segel yang sudah berkarat. Di baliknya, dengung listrik tidak pernah berhenti."
-    z "Ini yang menutup lantai. Bukan kunci — segel yang tidak pernah dibuka lagi."
-    l "Kamu mau membukanya?"
-    z "Tidak. Belum waktunya."
-
-    # Keputusan 3 — pintu bersegel. Satu opsi metodis, tiga terburu-buru.
-    menu:
-        "Paksakan buka pintu itu sekarang.":
-            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            "Aku menarik segelnya. Besi berkarat itu tidak bergerak — hanya mengeluarkan suara yang membuat Lily mundur selangkah."
-            l "Zayn, berhenti. Kita belum tahu apa yang di balik itu."
-            z "Kamu benar. Kita belum siap."
-        "Catat posisi pintu dan arah dengungnya untuk laporan.":
-            $ tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR)
-            "Aku mencatat posisi segel dan arah dengung listriknya. Nanti, kalau semua bukti sudah terkumpul, pintu ini akan terbuka dengan sendirinya."
-            z "Kita kembali. Masih ada bagian lain hotel ini yang harus kita baca dulu."
-        "Suruh Lily periksa pintunya — dia lebih peka dari aku.":
-            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            "Lily mendekati pintu perlahan, tangan kanannya terjulur. Saat jarinya nyaris menyentuh segel, dia berhenti dan menggeleng."
-            l "Aku tidak mau menyentuhnya. Ini... terlalu dekat dengan sesuatu."
-            z "Baiklah. Kalau Lily berkata begitu, kita mundur."
-        "Langsung turun tanpa mencatat apa-apa.":
-            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
-            z "Lantai ini tidak menyimpan apa-apa. Kita turun saja, laporan nanti."
-            "Aku berbalik tanpa membuka buku catatan. Lily melihat sekilas ke pintu bersegel itu, lalu mengikuti."
-            l "Aku harap kamu benar soal laporan nanti."
+    "Pintu akhirnya terbuka. Lorong kembali seperti tadi — sunyi, setengah gelap, seolah tidak pernah terjadi apa-apa. Lampu di ujung koridor menyala lagi, satu per satu."
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
+    l "Orang yang menggambar itu... dia masih menunggu sesuatu, ya?"
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+    z "Aku tidak tahu. Tapi kita sudah mencatat tempat ini. Kalau nanti kita perlu kembali, kita tahu harus mulai dari mana."
+    "Kami meninggalkan kamar itu dengan pintu tetap terbuka — seperti saat kami menemukannya."
+    hide zayn with dissolve
+    hide lily with dissolve
 
     $ c01_lantai_atas_diperkenalkan = True
 
 label .selesai:
-    "Kami turun kembali ke lobi. Lantai atas masih menyimpan pertanyaan yang sama seperti sebelumnya."
+    "Kami turun kembali ke lobi. Lantai atas masih menyimpan kamar yang tidak pernah selesai ditinggalkan."
     return

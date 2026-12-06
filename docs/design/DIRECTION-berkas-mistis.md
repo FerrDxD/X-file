@@ -174,7 +174,7 @@ D-64: Stempel kasus — plate crimson600 #DC2626 250×110 @(1450,168) diputar �
 D-65: Catatan tugas — sticky amber300 #FCD34D 420×116 @(208,330); tab penanda crimson600 #DC2626 84×14 @(372,322); teks 16px paper900 (11.87:1) di interior 380×86 @(228,346): label "CATATAN TUGAS" + satu instruksi tugas.
 D-66: Denah — 12 garis paper300 #C4B79B alpha 0.35, dekoratif (1.62:1 diterima sebagai tekstur, bukan informasi kritis), berada di belakang semua objek dan tidak menutupi meter.
 D-67: Judul papan — rata kiri @x=208: "PAPAN INVESTIGASI" Merriweather 44px paper900 y=168; "Kasus 01 — Hotel Jakarta Barat" Merriweather 34px y=236; hint Inter 24px ink600 #434856 y=292. Rata kiri, bukan rata tengah.
-D-68: Tombol kembali — (480,30) pada mock, 155×48, bg ink900 #14161A, label ink200 #D1D5DE (12.32:1), radius 4. Implementasi menaruhnya di (40,30) sehingga tertimpa meter rationality (overlap 147×30); mock memindahkannya 32px di kanan meter. GAP kode: `screen_papan.rpy` belum disesuaikan.
+D-68: Tombol kembali — (480,30) di mock dan implementasi, 155×48, bg ink900 #14161A, label ink200 #D1D5DE (12.32:1), radius 4. Implementasi sebelumnya menaruhnya di (40,30) sehingga tertimpa overlay meter (overlap 147×30); kini disamakan ke 32px di kanan meter di `screen_papan.rpy`.
 D-69: Input — papan dioperasikan mouse dan keyboard; Enter/Space mengaktifkan polaroid dan tombol. Tombol pad belum dipetakan (A-10), jadi copy hanya menamai "klik atau Enter" tanpa glyph pad.
 D-70: Motion — mock statis tidak memuat transisi; aturan: angkat polaroid, balik halaman, dan animasi meter menghormati reduced-motion; durasi belum ditetapkan (A-12).
 D-71: Skala — mock hanya 100%; 125/150/200% belum dibangun (A-13). Objek tidak boleh reflow: koordinat tetap terhadap frame 1920×1080, ukuran teks naik tanpa mengubah susunan.
@@ -190,4 +190,4 @@ Daftar nomor A-xx yang ada: A-01…A-14 (14 baris).
 Setiap baris D- membawa angka (hex, px, rasio kontras, atau jumlah).
 Tiga kelompok yang diverifikasi: meteran D-20…D-27; T1 D-28…D-36, T2 D-37…D-45, T3 D-46…D-54; navigasi papan D-57…D-72.
 Catatan penomoran: D-08…D-19 sengaja kosong agar rasio kontras tetap di bagian 1. Blok navigasi lama (D-55…D-70 / A-07…A-15) tidak dipakai karena bertabrakan dengan sprite; yang berlaku D-57…D-72 / A-08…A-14.
-Catatan implementasi: mock mengikuti `screen_papan.rpy`; tiga GAP kode dicatat terbuka — posisi Kembali (D-68), peran semantik amber700 & meter-edge (A-14), dan motion (D-70).
+Catatan implementasi: mock mengikuti `screen_papan.rpy`; posisi Kembali dan kontras teks sudah disamakan di kode. Dua GAP terbuka: peran semantik amber700 & meter-edge (A-14) dan motion (D-70).

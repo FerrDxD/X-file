@@ -70,3 +70,10 @@ init python:
         ## memicu cek_ambang(); penghitungan ambang tetap di mesin ini (R2).
         ketakutan.ubah(n)
         return cek_ambang()
+
+    def tambah_rasionalitas(n):
+        ## Penambah rasionalitas dari konten (mis. keputusan investigasi
+        ## lantai atas M9.4): nilai positif memulihkan, negatif menurunkan.
+        ## Tetap memicu cek_ambang(); penghitungan ambang tetap di mesin ini (R2).
+        rasionalitas.ubah(n)
+        return cek_ambang()

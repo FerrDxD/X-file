@@ -318,6 +318,8 @@ label c01_lobi_buku_keluhan:
 
 Setelah tiap aksi, loop memanggil `on_aksi_investigasi()` (lihat §7.10): penambahan ketakutan **dan** pengecekan ambang dikerjakan di mesin meteran. Skrip kasus tidak mengubah nilai meteran sendiri, dan tidak perlu memanggil `cek_ambang()` langsung.
 
+**Lantai atas (M9.4, 2026-12-06) memakai mekanik berbeda** — branch choice, bukan loop hotspot: `label c01_b2_lantai_atas` memakai `menu:` langsung (bukan `call investigasi_lokasi`). Tiap keputusan memanggil `tambah_rasionalitas()` (metodis = positif, terburu-buru = negatif); ketakutan naik sekali lewat `tambah_ketakutan()` pada momen atmosferik. Scene satu-kali (flag `c01_lantai_atas_diperkenalkan`) supaya konsekuensi meteran tidak dipanen ulang. Lantai atas **tidak** menghasilkan bukti — rantai petunjuk babak 2 sudah lengkap di lobi (PRD §7.5).
+
 ### 7.5 Tanya Lily
 
 - `FIRASAT[lokasi]` berisi daftar petunjuk samar berurutan (makin sering dipakai di lokasi yang sama, makin spesifik).
@@ -383,6 +385,7 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `Meter.ubah(delta)` | `core/meters.rpy` | mesin meteran | Menambah/mengurangi nilai dengan batas minimum–maksimum |
 | `on_aksi_investigasi()` | `core/meters.rpy` | `core/investigation.rpy`, konten kasus | Menambah ketakutan per aksi investigasi, lalu memanggil `cek_ambang()` |
 | `terapkan_penalti(n=RASIO_PENALTI_SALAH)` | `core/meters.rpy` | `core/deduction.rpy`, konten kasus | Mengurangi rasionalitas, memblokir rollback, lalu memanggil `cek_ambang()` |
+| `tambah_rasionalitas(n)` | `core/meters.rpy` | konten kasus (branch choice lantai atas M9.4) | Penambah/pengurang rasionalitas yang tetap memicu `cek_ambang()` |
 | `cek_ambang()` | `core/meters.rpy` | mesin meteran saja | Satu-satunya tempat ambang dihitung |
 | `status_rasio`, `status_takut` | `core/meters.rpy` | `ui/screen_meters.rpy`, `core/fx.rpy`, `core/firasat.rpy`, `core/deduction.rpy`, konten kasus | Hanya dibaca; pemanggil tidak menghitung ulang ambang |
 | `temukan_bukti(id)` | `core/evidence.rpy` | `core/investigation.rpy`, konten kasus | Menambah ID ke `bukti_ditemukan` |
@@ -410,7 +413,7 @@ Aturan pemakaian:
 - **Bekukan (R4):** nama dan parameter di tabel ini tidak boleh diubah setelah milestone konsumennya mulai memakainya. Menambah boleh; mengganti nama merusak kode pemanggil dan save lama.
 - **Konten hanya memanggil (R3):** folder `cases/` tidak mendefinisikan fungsi, layar, atau mekanik baru; ia hanya memakai tabel ini.
 - **Konsumen membaca, tidak menghitung ulang (R2):** ambang, penalti, dan kondisi gerbang dihitung di modul pemiliknya; pemanggil hanya membaca `status_rasio` dan `status_takut`.
-- `cek_ambang()` dipanggil hanya dari dalam mesin meteran itu sendiri (lewat `on_aksi_investigasi()`, `terapkan_penalti()`, dan `tambah_ketakutan()`), bukan dari layar, efek, atau skrip kasus.
+- `cek_ambang()` dipanggil hanya dari dalam mesin meteran itu sendiri (lewat `on_aksi_investigasi()`, `terapkan_penalti()`, `tambah_ketakutan()`, dan `tambah_rasionalitas()`), bukan dari layar, efek, atau skrip kasus.
 - Contoh di 7.1–7.9 memakai antarmuka yang sama dengan tabel ini; bila sebuah contoh terlihat menyimpang, **tabel ini yang berlaku**.
 
 ### 7.11 Papan navigasi utama (ditambahkan 2026-12-02)
@@ -556,6 +559,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.13 | 2026-12-06 | Lantai atas (M9.4) diisi: `c01_b2_lantai_atas` memakai branch choice (`menu:`) — mekanik beda dari lobi — dengan `tambah_rasionalitas()` baru di `core/meters.rpy` (keputusan metodis naik, terburu-buru turun, konstanta `RASIO_KEPUTUSAN_BENAR/SALAH` di `tuning.rpy`); tanpa bukti baru (rantai babak 2 lengkap di lobi, PRD §7.5); §7.4 dan tabel API §7.10 diperbarui |
 | 0.12 | 2026-12-06 | Pembukaan progresif lokasi (keputusan pemilik): `semua_bukti_lokasi()` di `core/gates.rpy`; `c01_lantai_atas` (stub) dibuka setelah semua bukti lobi terkumpul; lokasi bersyarat yang belum terbuka disembunyikan dari papan (polaroid terkunci dan `daftar_lokasi_terkunci()` dihapus); §7.6, tabel §7.10 diperbarui |
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
 | 0.11 | 2026-12-02 | Papan V2 (permintaan pemilik): protokol `PAPAN_PESAN` membuka layar `pesan`; `daftar_lokasi_terkunci()` untuk polaroid terkunci; §7.10/§7.11 diperbarui. Tampilan papan menjadi meja investigasi (polaroid, buku dua halaman, perkamen, ponsel, stempel, denah) tanpa mekanik baru |

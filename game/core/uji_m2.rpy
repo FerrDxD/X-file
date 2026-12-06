@@ -49,6 +49,18 @@ init python:
             reset(r=RASIO_PENALTI_SALAH)
             u.cek("rasionalitas habis terdeteksi", terapkan_penalti() == ["habis"] and status_rasio == "habis")
 
+            reset(r=RASIO_MAKS - RASIO_KEPUTUSAN_BENAR)
+            u.cek("tambah rasionalitas menaikkan nilai",
+                  tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR) == [] and
+                  rasionalitas.nilai == RASIO_MAKS)
+            u.cek("rasionalitas dibatasi maksimum",
+                  tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR) == [] and
+                  rasionalitas.nilai == RASIO_MAKS)
+            reset(r=RASIO_AWAL)
+            u.cek("tambah rasionalitas negatif menurunkan nilai",
+                  tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH) == [] and
+                  rasionalitas.nilai == RASIO_AWAL - RASIO_KEPUTUSAN_SALAH)
+
             reset()
             bukti_ditemukan.add("uji_a")
             u.cek("punya_bukti true untuk bukti yang ada", punya_bukti("uji_a"))

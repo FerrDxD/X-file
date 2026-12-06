@@ -62,7 +62,7 @@ screen papan(kasus):
             xpos 208
             ypos 236
 
-        text _("Pilih polaroid untuk masuk ke lokasi."):
+        text _("Pilih polaroid untuk masuk — klik atau Enter."):
             style "papan_petunjuk"
             xpos 208
             ypos 292
@@ -92,28 +92,16 @@ screen papan(kasus):
                 text _("Kumpulkan bukti di tiap lokasi, lalu buka buku untuk menyimpulkan."):
                     style "papan_catatan_isi"
 
-        ## Stempel progres: jumlah bukti yang sudah masuk berkas.
+        ## Stempel progres: blok merah solid (STAMP) dengan teks putih, sesuai
+        ## S02 papan(kasus): jumlah bukti yang sudah masuk berkas.
         fixed:
-            xpos 1450
-            ypos 168
+            xpos 1456
+            ypos 155
             xysize (250, 110)
             at papan_miring(-6.0)
 
-            add Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED):
-                xpos 3
-                ypos 3
-                xysize (244, 104)
-
             add Solid(TOKEN_SEMANTIC_COLOR_STAMP):
-                xysize (250, 3)
-            add Solid(TOKEN_SEMANTIC_COLOR_STAMP):
-                ypos 107
-                xysize (250, 3)
-            add Solid(TOKEN_SEMANTIC_COLOR_STAMP):
-                xysize (3, 110)
-            add Solid(TOKEN_SEMANTIC_COLOR_STAMP):
-                xpos 247
-                xysize (3, 110)
+                xysize (250, 110)
 
             vbox:
                 xalign 0.5
@@ -171,7 +159,7 @@ screen papan(kasus):
                             xsize 290
                             text_align 0.5
 
-                    text _("Klik untuk masuk"):
+                    text _("Klik / Enter"):
                         style "papan_polaroid_keterangan"
                         xpos 20
                         ypos 222
@@ -401,13 +389,13 @@ style papan_catatan_isi is gui_text:
 style papan_stempel_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_PRIMITIVE_FONTSIZE_LG[:-2])
-    color TOKEN_SEMANTIC_COLOR_STAMP
+    color TOKEN_SEMANTIC_COLOR_STAMP_FOREGROUND
     text_align 0.5
 
 style papan_stempel_kecil is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_CODE
     size int(TOKEN_PRIMITIVE_FONTSIZE_XS[:-2])
-    color TOKEN_SEMANTIC_COLOR_STAMP
+    color TOKEN_SEMANTIC_COLOR_STAMP_FOREGROUND
     text_align 0.5
 
 ## Polaroid memakai paper, bukan sticky note: foto adalah benda, bukan catatan.
@@ -440,8 +428,8 @@ style papan_polaroid_status_terkunci is gui_text:
     text_align 0.5
 
 style papan_buku_halaman is button:
-    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
-    hover_background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
     insensitive_background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
     padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2]),
              int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2]))
@@ -459,7 +447,7 @@ style papan_buku_judul is gui_text:
 
 style papan_buku_isi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
     insensitive_color TOKEN_PRIMITIVE_COLOR_INK__600
 
@@ -487,7 +475,7 @@ style papan_perkamen_judul is gui_text:
 
 style papan_perkamen_isi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
 
 style papan_perkamen_aksi is gui_text:
@@ -509,12 +497,12 @@ style papan_ponsel_judul is gui_text:
 
 style papan_ponsel_isi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
     color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
 
 style papan_ponsel_aksi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
     bold True
     color TOKEN_SEMANTIC_COLOR_PRIMARY
     hover_color TOKEN_SEMANTIC_COLOR_PRIMARY_HOVER

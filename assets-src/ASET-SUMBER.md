@@ -55,7 +55,7 @@ catat berkas baru di tabel ini dan hapus yang lama.
 | Berkas | Jenis | Asal | Alat/pembuat | Licen | Tanggal | Penyunting | Keterangan |
 |---|---|---|---|---|---|---|---|
 | — | bg | | | | | | |
-| — | sprite | | | | | | |
+| `spr_zayn_default.webp`, `spr_lily_default.webp` | sprite | dibuat sendiri oleh pemilik proyek | mengikuti lembar rujukan; konversi WebP via Pillow | CC-BY | 2026-12-06 | pemilik proyek; asisten AI (konversi) | detail + hash di sub-bagian "Sprite karakter siap-pakai" di bawah |
 | — | ui | | | | | | |
 | — | audio | | | | | | |
 
@@ -114,3 +114,32 @@ Angka ukuran tubuh bersifat fakta karakter, bukan premis — tidak mengubah cano
 Aset generatif (lihat `GOVERNANCE.md` bagian 8.2) wajib mencatat: alat yang dipakai,
 tanggal, suntingan manual yang dilakukan, dan varian terpilih disimpan di `assets-src/`.
 Penggunaan aset generatif harus diungkapkan di repositori dan di halaman rilis.
+
+### Sprite karakter siap-pakai (default, M10.1)
+
+Dua sprite di bawah adalah **sprite berdiri netral** untuk ditampilkan saat Zayn dan
+Lily berbicara di adegan. Dibuat sendiri oleh pemilik proyek **mengikuti lembar
+rujukan karakter** di atas (bukan hasil generatif langsung dengan alat baru):
+figur dan seragam diturunkan dari lembar rujukan `Zayn P. Character.webp` /
+`Lithia S. Character.webp`, lalu dirapikan secara manual oleh pemilik proyek.
+
+Karena itu pengungkapan generatif pada lembar rujukan **tetap berlaku** untuk sprite
+ini (akar gambarnya generatif DALL-E + seragam Canva): alat asal, tanggal, dan status
+suntingan manual sudah tercatat di tabel lembar rujukan di atas dan tetap harus
+diungkapkan di halaman rilis M12.
+
+| Berkas | Ukuran | Dimensi | SHA256 | Asal | Alat | Licen | Tanggal | Penyunting |
+|---|---|---|---|---|---|---|---|---|
+| `assets-src/zayn-default.png` (mentah) | 1.211.906 B | 1024 x 1536 | `73A54AA8FD9F815DB0DCDFFD83C08585ABA80B69466EC24CBE1A0D53CAA0126D` | dibuat sendiri oleh pemilik proyek | mengikuti lembar rujukan `Zayn P. Character.webp`; tanpa alat pembuat baru | **CC-BY** | 2026-12-06 | pemilik proyek, tanpa suntingan manual tambahan |
+| `assets-src/lily-default.png` (mentah) | 1.577.569 B | 1601 x 2400 | `94704D3AD4436CC137489DFC6DA4642F51D856B7F943A40F6B5E432A583C64F5` | dibuat sendiri oleh pemilik proyek | mengikuti lembar rujukan `Lithia S. Character.webp`; tanpa alat pembuat baru | **CC-BY** | 2026-12-06 | pemilik proyek, tanpa suntingan manual tambahan |
+| `game/images/sprite/spr_zayn_default.webp` (final) | 351.808 B | 1024 x 1536 | `9E13E31227A8078201F9B0FDADAC93E53ED66C0769E7B171B3F4BC284AB83B37` | turunan dari `assets-src/zayn-default.png` | konversi WebP lossless via Pillow 11.3.0 | **CC-BY** | 2026-12-06 | asisten AI, konversi mekanis tanpa suntingan manual |
+| `game/images/sprite/spr_lily_default.webp` (final) | 790.258 B | 1601 x 2400 | `6F027C8E4E834610B0932AF12A565A9DA03EF3C99B655A61167F6E6DAC8FE28D` | turunan dari `assets-src/lily-default.png` | konversi WebP lossless via Pillow 11.3.0 | **CC-BY** | 2026-12-06 | asisten AI, konversi mekanis tanpa suntingan manual |
+
+**Keputusan pemilik proyek (2026-12-06):** varian lisensi kedua sprite (dan turunan
+WebP-nya) ditetapkan **CC-BY**; ini menyelesaikan butir 1 dari daftar "MASIH terbuka"
+untuk sprite. Butir 2 (ketentuan alat generatif DALL-E) tetap dicatat terbuka dan
+bukan keputusan asisten AI — periksa ketentuan penyedia alat sebelum rilis.
+
+**Catatan dimensi:** sprite karakter memang lebih tinggi dari 1080 px karena itu
+bukan latar; batas "latar maksimum 1920x1080" (`ARCHITECT.md` bagian 3) hanya
+berlaku untuk latar. Saat ditampilkan, Ren'Py menyesuaikan skala sprite ke layar.

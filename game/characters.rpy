@@ -15,3 +15,31 @@ define z = Character("Zayn")          # Zayn Pagani: sisi metodis, memimpin anal
 define l = Character("Lily")          # Lithia "Lily" Safira: indra keenam, sumber firasat
 define koordinator = Character("Koordinator")   # hanya teks/panggilan; tanpa sprite, tanpa nama
 define suhendra = Character("Suhendra")         # klien kasus 1: pemilik hotel (PRD bagian 5)
+
+## Sprite siap-pakai (M10.1). Berkas di game/images/sprite/ otomatis dinamai
+## "sprite <nama>" oleh Ren'Py (folder ikut jadi bagian nama image), sehingga
+## tidak cocok dengan konvensi spr_* (ARCHITECT bagian 4). Karena itu keduanya
+## didefinisikan eksplisit dengan nama bersih. Sumber dan lisensi (CC-BY,
+## diputuskan pemilik proyek 2026-12-06): assets-src/ASET-SUMBER.md bagian 2.
+image spr_zayn_default = "sprite/spr_zayn_default.webp"
+image spr_lily_default = "sprite/spr_lily_default.webp"
+
+## Penempatan sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56):
+## - IHM (Zayn, Lily) selalu di KANAN; NPC/klien/narasumber di KIRI.
+## - Saat hanya Zayn + Lily (tanpa NPC): keduanya tampil berdampingan.
+## - Saat ada NPC: hanya pembicara yang tampil (Zayn/lily bergantian di slot
+##   kanan), NPC di kiri; fade antar pembicara.
+## Tinggi sprite ±85% layar (≈918px dari 1080); zoom dihitung dari tinggi native.
+transform spr_zayn_kanan:
+    xalign 0.80
+    yalign 1.0
+    zoom 0.60          # 1536px * 0.60 ≈ 921px
+
+transform spr_lily_kanan:
+    xalign 0.80
+    yalign 1.0
+    zoom 0.383         # 2400px * 0.383 ≈ 919px
+
+transform spr_npc_kiri:
+    xalign 0.20
+    yalign 1.0

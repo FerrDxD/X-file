@@ -5,8 +5,14 @@
 ## di M9.7.
 
 init python:
-    ## Lokasi papan navigasi. Posisi = koordinat 1920x1080 untuk kartu 360x160.
+    ## Lokasi papan navigasi. Posisi = koordinat 1920x1080 untuk polaroid 360x300.
     def_lokasi("c01_lobi", "Lobi Hotel", "c01_b2_lobi", (780, 470))
+
+    ## Pembukaan progresif (keputusan pemilik proyek 2026-12-06): lokasi kedua
+    ## hanya muncul di papan setelah semua bukti lobi terkumpul, supaya pemain
+    ## tidak bisa menyimpulkan lokasi misteri dari lokasi yang terkunci.
+    def_lokasi("c01_lantai_atas", "Lantai Atas", "c01_b2_lantai_atas", (1160, 470),
+               syarat=lambda: semua_bukti_lokasi("c01_lobi"))
 
 
     def_bukti(

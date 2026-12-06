@@ -1,6 +1,6 @@
 # Spec: Papan navigasi utama — V2
 
-Status: V1 disetujui pemilik proyek 2026-12-02 (empat keputusan dijawab langsung). V2 diimplementasikan 2026-12-02 memakai kebebasan yang diberikan pemilik ("bebas deh, silakan mulai"); V2 hanya mengubah tampilan dan menambah satu pintu masuk ke layar pesan yang sudah ada.
+Status: V1 disetujui pemilik proyek 2026-12-02 (empat keputusan dijawab langsung). V2 diimplementasikan 2026-12-02 memakai kebebasan yang diberikan pemilik ("bebas deh, silakan mulai"); V2 hanya mengubah tampilan dan menambah satu pintu masuk ke layar pesan yang sudah ada. Pembukaan progresif 2026-12-06 (keputusan pemilik): lokasi bersyarat yang belum terbuka **disembunyikan** dari papan sampai syaratnya terpenuhi — polaroid terkunci dan `daftar_lokasi_terkunci()` dihapus.
 
 Acuan: `docs/PRD.md` §6–§7, `docs/ARCHITECT.md` §4/§7, `docs/DESIGN.md`, `navigasi_utama.html` (referensi suasana saja).
 
@@ -12,7 +12,7 @@ Menyediakan satu layar papan investigasi sebagai navigasi utama setelah prolog: 
 
 V1 menampilkan kartu sticky-note dan bar tombol. V2 menggantinya dengan objek di atas meja, semuanya dari `Solid`/`frame` tanpa aset:
 
-- **Polaroid lokasi**: satu polaroid per lokasi dari `daftar_lokasi()`, posisi dari data kasus; klik membuka label lokasi. Lokasi bersyarat yang belum terbuka tampil sebagai polaroid gelap bertanda "TERKUNCI" lewat `daftar_lokasi_terkunci()` dan tidak bisa diklik.
+- **Polaroid lokasi**: satu polaroid per lokasi dari `daftar_lokasi()`, posisi dari data kasus; klik membuka label lokasi. Lokasi bersyarat yang belum terbuka **disembunyikan** dari papan sampai syaratnya terpenuhi (pembukaan progresif, keputusan pemilik proyek 2026-12-06); tidak ditampilkan sebagai polaroid terkunci, supaya pemain tidak bisa menyimpulkan lokasi misteri dari lokasi yang terkunci.
 - **Buku dua halaman**: halaman kiri membuka `screen analisis` (nonaktif selama `ANALISIS[kasus]` kosong); halaman kanan hanya membaca `hasil_analisis` ("Belum ada simpulan"/Benar/Sebagian/Salah).
 - **Perkamen berkas**: membuka `screen berkas`; menampilkan jumlah bukti yang sudah ditemukan.
 - **Ponsel pesan**: membuka `screen pesan` yang sudah ada lewat `PAPAN_PESAN`; menampilkan jumlah catatan dan titik amber bila ada pesan.
@@ -38,7 +38,7 @@ Protokol baru: `PAPAN_PESAN = "pesan"` di `core/navigation.rpy` (masuk `PAPAN_ID
 - Alur `label start`: prolog (b0 + b1) → `call papan_navigasi("c01")`.
 - Lobby tidak mengulang dialog pembuka saat dikunjungi lagi (flag `c01_lobi_diperkenalkan`).
 
-Di luar lingkup: node lokasi yang belum ada (lantai atas, riset, basement) tidak didaftarkan sebagai placeholder palsu; papan hanya menampilkan lokasi yang terdaftar, dan lokasi bersyarat tampil sebagai polaroid terkunci. Analisis tampil nonaktif sampai `ANALISIS["c01"]` didaftarkan (M9.7).
+Di luar lingkup: node lokasi yang belum ada (lantai atas, riset, basement) tidak didaftarkan sebagai placeholder palsu; papan hanya menampilkan lokasi yang terdaftar, dan lokasi bersyarat disembunyikan sampai terbuka. Analisis tampil nonaktif sampai `ANALISIS["c01"]` didaftarkan (M9.7).
 
 ## Kontrak baru
 
@@ -47,7 +47,6 @@ Di luar lingkup: node lokasi yang belum ada (lantai atas, riset, basement) tidak
 ```python
 def_lokasi(id, nama, label, posisi, syarat=None)
 daftar_lokasi()
-daftar_lokasi_terkunci()
 periksa_label_lokasi()
 ```
 
@@ -65,7 +64,7 @@ Konstanta protokol papan: `PAPAN_BERKAS`, `PAPAN_ANALISIS`, `PAPAN_PESAN`, `PAPA
 
 - Latar ink; papan kertas 1600×840 dengan bingkai dan garis denah samar.
 - Judul `PAPAN INVESTIGASI` + subjudul kasus, stempel progres "C01"/jumlah bukti, dan catatan tugas.
-- Polaroid lokasi dari `daftar_lokasi()` di atas denah; polaroid terkunci dari `daftar_lokasi_terkunci()` tidak bisa diklik.
+- Polaroid lokasi dari `daftar_lokasi()` di atas denah; lokasi bersyarat yang belum terbuka disembunyikan (pembukaan progresif, 2026-12-06).
 - Buku dua halaman (analisis + status simpulan) di kiri bawah.
 - Perkamen berkas di kanan bawah; ponsel pesan di sisi kanan.
 - Tombol kembali di kiri atas (keluar dari papan).
@@ -84,6 +83,7 @@ Konstanta protokol papan: `PAPAN_BERKAS`, `PAPAN_ANALISIS`, `PAPAN_PESAN`, `PAPA
 - [x] Prolog berakhir di papan, bukan langsung di lobby; lobby tidak mengulang intro saat kembali.
 - [x] V1: lint bersih; smoke test headless saat V1 membangun layar tanpa traceback.
 - [x] V2: lint bersih (34 layar, analisis layar lolos).
+- [x] 2026-12-06: pembukaan progresif — `semua_bukti_lokasi()` di `core/gates.rpy`, `c01_lantai_atas` (stub) terbuka setelah semua bukti lobi, lokasi bersyarat yang belum terbuka disembunyikan dari papan, lint bersih.
 - [ ] V2: uji runtime headless — renderer `dummy`/`sw` berhenti di inisialisasi pada lingkungan agen 2026-12-02; menunggu mesin pemilik.
 - [ ] Uji visual di Launcher (ukuran polaroid, keterbacaan, posisi objek dan area sentuh) — menunggu pemilik proyek; lingkungan agen headless.
 - [x] Tidak menyentuh `.vscode/settings.json`, `main-menu.html`, `game/ui/tokens.rpy`.

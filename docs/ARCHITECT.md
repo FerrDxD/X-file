@@ -331,9 +331,15 @@ Setelah tiap aksi, loop memanggil `on_aksi_investigasi()` (lihat §7.10): penamb
 init python:
     def bukti_cukup(wajib, minimum):
         return len(set(wajib) & bukti_ditemukan) >= minimum
+
+    def semua_bukti_lokasi(lokasi):
+        ids = [id for id, b in BUKTI.items() if b["lokasi"] == lokasi]
+        return bool(ids) and all(id in bukti_ditemukan for id in ids)
 ```
 
 Hotspot basement memakai `syarat=lambda: bukti_cukup(BUKTI_BASEMENT, 3)`. (Nilai minimum adalah Usulan.)
+
+`semua_bukti_lokasi(lokasi)` membuka lokasi berikutnya di papan setelah semua bukti `lokasi` terkumpul (pembukaan progresif, keputusan pemilik proyek 2026-12-06). Lokasi bersyarat yang belum terbuka **disembunyikan** dari papan — tidak ditampilkan sebagai polaroid terkunci — supaya pemain tidak bisa menyimpulkan lokasi misteri dari lokasi yang terkunci. Lokasi tanpa bukti dianggap belum lengkap (`False`) agar lokasi berikutnya tidak terbuka tanpa progres apa pun.
 
 ### 7.7 Analisis bukti
 
@@ -382,13 +388,14 @@ Tabel ini menyalin kontrak antarmuka dari `MILESTONES.md` bagian 5; urutan penge
 | `temukan_bukti(id)` | `core/evidence.rpy` | `core/investigation.rpy`, konten kasus | Menambah ID ke `bukti_ditemukan` |
 | `punya_bukti(id)` | `core/evidence.rpy` | `core/investigation.rpy`, `core/deduction.rpy`, konten kasus | Pemeriksa kepemilikan bukti; dasar opsi wawancara bersyarat (FR-07) |
 | `bukti_cukup(wajib, minimum)` | `core/gates.rpy` | `core/investigation.rpy` (syarat hotspot), konten kasus | Gerbang progres berbasis jumlah bukti (FR-09) |
+| `semua_bukti_lokasi(lokasi)` | `core/gates.rpy` | konten kasus (`syarat` lokasi papan) | Pembukaan progresif lokasi: True bila seluruh bukti `lokasi` terkumpul |
 | `catat_ending(id)` | `core/endings.rpy` | alur ending | Mencatat ending ke `persistent` |
 | `call screen survei(lokasi)` | `ui/screen_survei.rpy`, `core/investigation.rpy` | konten kasus | Survei point-and-click sebuah lokasi (FR-05) |
 | `def_hotspot(lokasi, id, area, aksi, syarat=None)` | `core/investigation.rpy` | konten kasus | Mendaftarkan hotspot; menolak id cadangan (`berkas`, `keluar`, `lily` — di `HOTSPOT_ID_CADANGAN`, diturunkan dari konstanta protokol survei), id ganda, dan area di bawah `TOKEN_COMPONENT_HOTSPOT_MIN_SIZE` |
 | `daftar_hotspot(lokasi)`, `aksi_hotspot(lokasi, id)` | `core/investigation.rpy` | `ui/screen_survei.rpy`, `core/investigation.rpy` | Hotspot yang lolos syarat; label aksi dari id |
 | `call investigasi_lokasi` | `core/investigation.rpy` | konten kasus | Loop survei; pemanggil mengisi `lokasi_survei` dahulu. Validasi dini: label aksi hotspot tanpa-syarat diperiksa saat masuk; di dev (`config.developer`) label yang tidak ada melempar `ValueError` — bug konten tidak dibayar pemain sebagai aksi + ketakutan |
 | `def_lokasi(id, nama, label, posisi, syarat=None)` | `core/navigation.rpy` | konten kasus | Mendaftarkan lokasi papan navigasi. Menolak id cadangan papan (`berkas`, `analisis`, `pesan`, `keluar` — `PAPAN_ID_CADANGAN`) dan id ganda. `posisi` = koordinat 1920×1080 untuk polaroid papan |
-| `daftar_lokasi()`, `daftar_lokasi_terkunci()`, `periksa_label_lokasi()` | `core/navigation.rpy` | `ui/screen_papan.rpy`, `core/navigation.rpy` | Lokasi yang lolos syarat; lokasi terdaftar yang syaratnya tertutup (polaroid gelap, tidak bisa diklik); validasi dini label lokasi tanpa-syarat (pola 7.3) |
+| `daftar_lokasi()`, `periksa_label_lokasi()` | `core/navigation.rpy` | `ui/screen_papan.rpy`, `core/navigation.rpy` | Lokasi yang lolos syarat (lokasi bersyarat yang belum terbuka disembunyikan, 2026-12-06); validasi dini label lokasi tanpa-syarat (pola 7.3) |
 | `call papan_navigasi(kasus)` | `core/navigation.rpy`, `ui/screen_papan.rpy` | `script.rpy` | Papan navigasi utama setelah prolog: memilih lokasi (satu aksi investigasi per pindah), membuka Berkas, Analisis, dan riwayat Pesan. Papan tidak menggantikan `investigasi_lokasi`; ia memanggil label babak lokasi |
 | `daftar_berkas()` | `core/evidence.rpy` | `ui/screen_berkas.rpy` | Bukti yang sudah ditemukan untuk layar berkas |
 | `tanya_lily(lokasi)` | `core/firasat.rpy` | tombol di layar survei, konten kasus | Firasat berurutan; penambahan ketakutan lewat API meteran, bukan dihitung sendiri |
@@ -549,6 +556,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.12 | 2026-12-06 | Pembukaan progresif lokasi (keputusan pemilik): `semua_bukti_lokasi()` di `core/gates.rpy`; `c01_lantai_atas` (stub) dibuka setelah semua bukti lobi terkumpul; lokasi bersyarat yang belum terbuka disembunyikan dari papan (polaroid terkunci dan `daftar_lokasi_terkunci()` dihapus); §7.6, tabel §7.10 diperbarui |
 | 0.1 | 2026-11-29 | Draf awal arsitektur untuk MVP kasus 1 |
 | 0.11 | 2026-12-02 | Papan V2 (permintaan pemilik): protokol `PAPAN_PESAN` membuka layar `pesan`; `daftar_lokasi_terkunci()` untuk polaroid terkunci; §7.10/§7.11 diperbarui. Tampilan papan menjadi meja investigasi (polaroid, buku dua halaman, perkamen, ponsel, stempel, denah) tanpa mekanik baru |
 | 0.10 | 2026-12-02 | Papan navigasi utama (permintaan pemilik): pohon §4 memuat `core/navigation.rpy` dan `ui/screen_papan.rpy`; §7.10 menambah `def_lokasi`, `daftar_lokasi`/`periksa_label_lokasi`, dan `call papan_navigasi(kasus)`; §7.11 mencatat alur papan, biaya pindah satu aksi, dan kewajiban flag intro lokasi |

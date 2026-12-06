@@ -166,48 +166,6 @@ screen papan(kasus):
                         xsize 310
                         text_align 0.5
 
-        ## Polaroid terkunci: hanya lokasi yang benar-benar terdaftar dengan
-        ## syarat tertutup. Tidak bisa diklik dan tidak pernah jadi nilai Return.
-        for l in daftar_lokasi_terkunci():
-
-            fixed:
-                xpos l["posisi"][0]
-                ypos l["posisi"][1]
-                xysize (360, 300)
-                at papan_miring(1.5)
-
-                add Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER):
-                    xpos 10
-                    ypos 10
-                    xysize (350, 290)
-
-                add Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED):
-                    xysize (350, 290)
-
-                add Solid(TOKEN_SEMANTIC_COLOR_BORDER):
-                    xpos 12
-                    ypos 12
-                    xysize (326, 196)
-
-                fixed:
-                    xpos 12
-                    ypos 12
-                    xysize (326, 196)
-
-                    text l["nama"] substitute False:
-                        style "papan_polaroid_nama_terkunci"
-                        xalign 0.5
-                        yalign 0.5
-                        xsize 290
-                        text_align 0.5
-
-                text _("TERKUNCI"):
-                    style "papan_polaroid_status_terkunci"
-                    xpos 20
-                    ypos 222
-                    xsize 310
-                    text_align 0.5
-
         ## Buku: sampul kertas, dua halaman. Halaman kiri membuka analisis;
         ## halaman kanan hanya membaca status simpulan (mekaniknya di layar
         ## analisis, bukan di sini).
@@ -410,21 +368,11 @@ style papan_polaroid_nama is gui_text:
     color TOKEN_SEMANTIC_COLOR_PAPER
     text_align 0.5
 
-style papan_polaroid_nama_terkunci is papan_polaroid_nama:
-    color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
-
 style papan_polaroid_keterangan is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
     hover_color TOKEN_PRIMITIVE_COLOR_AMBER__700
-    text_align 0.5
-
-style papan_polaroid_status_terkunci is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
-    bold True
-    color TOKEN_SEMANTIC_COLOR_STAMP
     text_align 0.5
 
 style papan_buku_halaman is button:

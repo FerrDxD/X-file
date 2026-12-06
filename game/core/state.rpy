@@ -13,6 +13,9 @@ default lokasi_survei = ""
 ## lewat papan navigasi langsung masuk survei (M9.4, 2026-12-02).
 default c01_lobi_diperkenalkan = False
 
+## Flag konten kasus 1: dialog pembuka lantai atas (stub) hanya sekali.
+default c01_lantai_atas_diperkenalkan = False
+
 ## Hasil dari cek_ambang(); hanya dibaca oleh pemanggil (ARCHITECT 7.10).
 default status_rasio = "normal"
 default status_takut = "normal"

@@ -56,6 +56,14 @@ init python:
             u.cek("bukti_cukup terpenuhi", bukti_cukup(["uji_a", "uji_b"], 1))
             u.cek("bukti_cukup tidak terpenuhi", not bukti_cukup(["uji_a", "uji_b"], 2))
 
+            reset()
+            u.cek("lokasi tanpa bukti belum lengkap", not semua_bukti_lokasi("lokasi_tanpa_bukti"))
+            u.cek("lobi belum lengkap tanpa bukti", not semua_bukti_lokasi("c01_lobi"))
+            bukti_ditemukan.add("c01_keluhan_tamu")
+            u.cek("lobi belum lengkap dengan satu bukti", not semua_bukti_lokasi("c01_lobi"))
+            bukti_ditemukan.add("c01_kehilangan_2008")
+            u.cek("lobi lengkap setelah semua bukti", semua_bukti_lokasi("c01_lobi"))
+
             try:
                 temukan_bukti("tidak_ada")
                 u.cek("bukti tidak terdaftar ditolak", False)

@@ -29,13 +29,6 @@ init -40 python:
         return [l for l in LOKASI.values()
                 if l["syarat"] is None or l["syarat"]()]
 
-    def daftar_lokasi_terkunci():
-        ## Lokasi yang sudah terdaftar tetapi syaratnya belum terbuka. Dipakai
-        ## papan hanya untuk menampilkan polaroid gelap bertanda terkunci;
-        ## id-nya tidak pernah dikembalikan, jadi tidak bisa diklik.
-        return [l for l in LOKASI.values()
-                if l["syarat"] is not None and not l["syarat"]()]
-
     def label_lokasi_hilang():
         ## Hanya lokasi tanpa syarat: lokasi bersyarat belum bisa diklik
         ## pemain, jadi divalidasi saat syaratnya terbuka (pola 7.3).

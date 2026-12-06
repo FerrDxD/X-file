@@ -162,6 +162,7 @@ Blok ini menggantikan blok navigasi WP-01 (D-55…D-70 / A-07…A-15) yang berta
 Sumber geometri & copy: implementasi `game/ui/screen_papan.rpy`, `game/ui/screen_meters.rpy`, `game/cases/case01/data.rpy`. Sumber warna & tipe: `design-token.json`.
 Presedensi: (1) aturan terkunci, (2) token, (3) geometri implementasi, (4) penyimpangan hanya bila (1)/(2) memaksa dan menyebut aturan yang diperbaiki.
 Mock: `design/berkas-mistis.figcraft`, frame `S02 papan(kasus)` 1920×1080, mode default 100%.
+Master papan di `_components`: `Polaroid (Papan)` 360×300, `Buku (Analisis)` 492×340, `Sticky (Tugas)` 420×116, `Phone (Pesan)` 160×270, `Stamp (Kasus)` 250×110, `Perkamen (Berkas)` 440×118 — set baru, tidak menimpa master lama.
 
 D-57: Rekonsiliasi D-29 — material D-29 tetap: bg surface #14161A, kertas di atas ink, border paper300 #C4B79B, tanpa bayangan, radius 0 pada plate. "Kartu dossier 340×480" (A-02) tidak dipakai di papan: papan adalah meja 1600×840, bukan kumpulan kartu. A-02 tetap berlaku untuk layar `berkas`.
 D-58: Plate & zona papan — border paper300 #C4B79B @(150,110) 1620×860; kertas paper100 #EFE8D8 @(160,120) 1600×840; denah 12 garis paper300 alpha 0.35 di belakang semua objek. Zona: judul kiri atas, sticky kiri, buku kiri bawah, polaroid tengah, stempel kanan atas, perkamen tengah bawah, ponsel kanan bawah, tombol keluar di atas plate.
@@ -184,7 +185,7 @@ D-72: Aksesibilitas — urutan baca: kembali → judul → subjudul → hint →
 
 ## 10. Verifikasi (berkas ini sendiri)
 Path: C:\berkas_mistis\docs\design\DIRECTION-berkas-mistis.md
-Jumlah baris: 193
+Jumlah baris: 194
 Daftar nomor D-xx yang ada: D-01…D-07 (7), D-20…D-56 (37: meteran, T1, T2, T3, sprite), D-57…D-72 (16: navigasi papan V2) — total 60 baris.
 Daftar nomor A-xx yang ada: A-01…A-14 (14 baris).
 Setiap baris D- membawa angka (hex, px, rasio kontras, atau jumlah).

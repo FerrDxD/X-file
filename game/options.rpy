@@ -105,8 +105,8 @@ define config.window = "auto"
 
 ## Transisi yang digunakan untuk menunjukan dan menampilkan jendela dialog
 
-define config.window_show_transition = Dissolve(.2)
-define config.window_hide_transition = Dissolve(.2)
+define config.window_show_transition = None
+define config.window_hide_transition = None
 
 
 ## Preferensi defaults #########################################################
@@ -115,7 +115,7 @@ define config.window_hide_transition = Dissolve(.2)
 ## Sementara angka yang lain adalah berapa karakter per detik yang akan di
 ## tampilkan.
 
-default preferences.text_cps = 0
+default preferences.text_cps = 40
 
 
 ## Delay default otomatis-maju. Nomor yang lebih besar berujung kepada waktu

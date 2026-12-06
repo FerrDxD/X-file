@@ -41,9 +41,10 @@ label c01_b2_lantai_atas:
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Itu yang mau kita cari tahu. Pelan-pelan."
 
-    # Keputusan 1 — mendekati kamar 207. Satu metodis, tiga terburu-buru.
-    # Posisi metodis: ke-3 (diacak antar-titik supaya tidak mudah ditebak).
-    menu:
+    # Satu menu bercaption menahan jendela dialog tetap tampil sepanjang empat
+    # keputusan; tiga menu tanpa caption terpisah sebelumnya membuat auto-window
+    # menyembunyikan lalu membuka ulang textbox di sela-sela pilihan.
+    menu ("Pintu 207 terbuka sedikit. Apa yang kamu lakukan?"):
         "Dorong pintunya dan langsung masuk.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
             "Pintu itu bergerak tanpa suara. Debu terangkat, dan untuk sesaat aku berdiri di ambang tanpa tahu apa yang harus kulihat dulu."
@@ -81,9 +82,7 @@ label c01_b2_lantai_atas:
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Cerminnya ditutup. Itu kebiasaan orang tua kalau ada yang meninggal di rumah."
 
-    # Keputusan 2 — barang-barang yang tertinggal. Satu metodis, tiga terburu-buru.
-    # Posisi metodis: ke-1.
-    menu:
+    menu ("Di kamar ada gambar anak, cermin tertutup, koper, dan barang tertinggal. Apa yang kamu periksa?"):
         "Periksa gambar anak itu tanpa menyentuhnya.":
             $ tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR)
             "Gambar itu sederhana: rumah besar berjendela, dan di bawahnya — di ruang yang digambar seperti ruang bawah tanah — sesosok perempuan berdiri sendirian, dengan wajah tanpa mata."
@@ -116,9 +115,7 @@ label c01_b2_lantai_atas:
     $ tambah_ketakutan(TAKUT_PER_FIRASAT)
     "Dengung listrik yang tadi berhenti kini kembali, lebih dekat, seolah merambat di sepanjang dinding."
 
-    # Keputusan 3 — di dalam gelap. Satu metodis, tiga terburu-buru.
-    # Posisi metodis: ke-4.
-    menu:
+    menu ("Pintu membanting dan lorong gelap. Apa yang kamu lakukan?"):
         "Terobos pintu dan lari ke tangga.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
             "Aku meraba pintu, mendorongnya terlalu keras, dan nyaris menjatuhkan Lily yang berdiri di belakangku. Kami berlari dalam gelap sampai tangga."

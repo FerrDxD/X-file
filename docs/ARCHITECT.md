@@ -318,7 +318,7 @@ label c01_lobi_buku_keluhan:
 
 Setelah tiap aksi, loop memanggil `on_aksi_investigasi()` (lihat §7.10): penambahan ketakutan **dan** pengecekan ambang dikerjakan di mesin meteran. Skrip kasus tidak mengubah nilai meteran sendiri, dan tidak perlu memanggil `cek_ambang()` langsung.
 
-**Lantai atas (M9.4, 2026-12-06) memakai mekanik berbeda** — branch choice, bukan loop hotspot: `label c01_b2_lantai_atas` memakai `menu:` langsung (bukan `call investigasi_lokasi`). Tiap keputusan memanggil `tambah_rasionalitas()` (metodis = positif, terburu-buru = negatif); ketakutan naik sekali lewat `tambah_ketakutan()` pada momen atmosferik. Scene satu-kali (flag `c01_lantai_atas_diperkenalkan`) supaya konsekuensi meteran tidak dipanen ulang. Lantai atas **tidak** menghasilkan bukti — rantai petunjuk babak 2 sudah lengkap di lobi (PRD §7.5).
+**Lantai atas (M9.4, 2026-12-06) memakai mekanik berbeda** — branch choice, bukan loop hotspot: `label c01_b2_lantai_atas` memakai `menu:` langsung (bukan `call investigasi_lokasi`). Tiap titik keputusan menawarkan **empat opsi: satu metodis, tiga terburu-buru, tanpa label** — pemain harus menalar sendiri mana yang mengikuti cara Zayn (keputusan pemilik proyek: "dinyatakan secara implisit, biar pemain kesulitan"). Keputusan metodis memanggil `tambah_rasionalitas()` (positif), terburu-buru memanggilnya dengan negatif; ketakutan naik sekali lewat `tambah_ketakutan()` pada momen atmosferik. Posisi opsi metodis diacak antar-titik supaya tidak mudah ditebak. Scene satu-kali (flag `c01_lantai_atas_diperkenalkan`) supaya konsekuensi meteran tidak dipanen ulang. Lantai atas **tidak** menghasilkan bukti — rantai petunjuk babak 2 sudah lengkap di lobi (PRD §7.5).
 
 ### 7.5 Tanya Lily
 

@@ -7,8 +7,9 @@
 ## dijawab di sini. Suhendra menunggu di ruang depan; lobi hanya latar survei.
 ##
 ## Sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56): saat tidak ada NPC
-## di hadapan, Zayn dan Lily tampil berdampingan di tengah; saat ada NPC yang
-## belum punya sprite, hanya pembicara IHM yang tampil di kanan, bergantian.
+## di hadapan, Zayn dan Lily keduanya tampil (Zayn kanan 0.80, Lily kiri 0.20),
+## sprite non-pembicara dipudarkan; saat ada NPC yang belum punya sprite, hanya
+## pembicara IHM yang tampil di kanan, bergantian.
 
 label c01_b2_lobi:
     # Kunjungan ulang lewat papan navigasi: jangan ulangi dialog pembuka.
@@ -21,13 +22,21 @@ label c01_b2_lobi:
     "Lobi itu menyimpan sisa masa jayanya: lampu gantung yang redup, meja resepsionis berdebu, dan deretan kursi yang ditutup kain."
     "Suhendra menunggu di ruang depan. Yang tersisa di sini hanya bunyi langkah Zayn dan Lily."
 
-    # Tanpa NPC di hadapan: Zayn dan Lily tampil berdampingan (D-55/D-56).
-    show spr_zayn_default as zayn at spr_zayn_kanan_tengah with dissolve
-    show spr_lily_default as lily at spr_lily_kiri_tengah with dissolve
+    # Tanpa NPC: Zayn di kanan (0.80), Lily di kiri (0.20); non-pembicara pudar.
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Kita mulai dari meja resepsionis. Buku keluhan biasanya disimpan di laci."
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Aku ikut."
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Kalau kamu merasa sesuatu, bilang."
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Itu bukan pertanyaan."
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Bukan. Itu prosedur."
     "Lily menatapnya sebentar, lalu mengangguk."
 
@@ -44,18 +53,26 @@ label .survei:
 
 label c01_lobi_buku_keluhan:
     "Di dalam laci meja resepsionis ada buku bersampul kulit yang tepinya sudah mengeras."
-    # Tanpa NPC: keduanya tampil berdampingan (D-55/D-56).
-    show spr_zayn_default as zayn at spr_zayn_kanan_tengah with dissolve
-    show spr_lily_default as lily at spr_lily_kiri_tengah with dissolve
+    # Tanpa NPC: Zayn di kanan (0.80), Lily di kiri (0.20); non-pembicara pudar.
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Buku keluhan. Masih ada beberapa halaman terisi."
     "Zayn membuka halaman pertama. Tulisan tangan berganti-ganti, tetapi keluhannya mirip."
     z "\"Lampu di lorong berkedip lagi.\""
     z "\"Hawa dingin di lantai dua, padahal AC mati.\""
     z "Semuanya dimulai sekitar 2008. Sebelum itu, keluhannya biasa: air panas, kebersihan, suara dari kamar sebelah."
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Setelah 2008, keluhannya berubah."
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Iya. Dan ada catatan di margin."
     z "\"Hotel terkutuk.\""
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Siapa yang menulis itu?"
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Tidak ada nama. Tulisan tangannya sama, berulang di beberapa halaman."
     "Zayn memotret halaman yang paling banyak ditandai."
     hide zayn with dissolve

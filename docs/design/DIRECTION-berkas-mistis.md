@@ -139,7 +139,7 @@ A-03: Kedalaman T3 = kulit tipis (adaptasi, bukan desain ulang penuh) — asumsi
 A-04: DESAIN.md menyebut judul game 56px (3xl) sedangkan token 4xl = 96px — selisih 40px dicatat di sini, tidak dipilih sendiri; pemilik proyek memutuskan.
 A-05: Track meter diperketat atau fill diperkuat di implementasi sehingga kontras ≥ 4.5:1 — asumsi karena baseline 4.38:1 / 3.34:1 di bawah ambang; verifikasi ulang pada build nyata.
 A-06: Teks permukaan berbahasa Indonesia (kanon AGENTS.md bagian 6); tidak ada canon, nama, atau isi cerita yang diarang di arahan ini.
-A-07: Nilai zoom sprite (0.60 / 0.383) dan xalign (0.80 / 0.20 / 0.62 / 0.38) adalah asumsi penempatan D-56 — tidak ada di design-token.json, akan disesuaikan pada build nyata.
+A-07: Nilai zoom sprite (0.60 / 0.383), xalign (0.80 / 0.20), dan alpha pudar (0.6) adalah asumsi penempatan D-56 — tidak ada di design-token.json, akan disesuaikan pada build nyata.
 A-08: Geometri & copy papan(kasus) V2 mengikuti implementasi, bukan asumsi desain; ukuran lama (polaroid 260×320, buku 520×360, perkamen 360×260, ponsel 220×420, stempel 180×180, sticky 300×200) dicabut. A-02 (kartu 340×480) tetap berlaku untuk layar `berkas`, tidak untuk meja papan.
 A-09: Ponsel memakai shell ink800 dan layar ink950 mengikuti kode (`game/ui/screen_papan.rpy` baris 328–365), bukan shell kertas; keputusan ini membalik dev material sementara pada revisi WP-04.
 A-10: Pemetaan tombol pad untuk aksi papan belum dikonfirmasi; copy hanya menamai mouse dan Enter.
@@ -154,7 +154,7 @@ A-16: Selisih tipe mock vs implementasi yang terbaca dari berkas, bukan asumsi: 
 
 ## 8. Sprite karakter (keputusan pemilik proyek 2026-12-06)
 D-55: Penempatan sprite — IHM (Zayn, Lily) selalu di KANAN; NPC/klien/narasumber di KIRI. Tanpa NPC: Zayn kanan + Lily kiri tampil berdampingan. Dengan NPC: hanya pembicara yang tampil (Zayn/lily bergantian di slot kanan, fade dissolve), NPC di kiri; berlaku juga bila NPC lebih dari satu per kejadian. Koordinator tanpa sprite (kanon 7.1).
-D-56: Ukuran sprite di layar 1920×1080 — tinggi ±85% layar (≈918px), kaki di dasar; zoom dihitung dari tinggi native (Zayn 1536px → 0.60; Lily 2400px → 0.383). Posisi: kanan xalign 0.80, kiri xalign 0.20, yalign 1.0; saat hanya berdua (tanpa NPC): Zayn xalign 0.62, Lily xalign 0.38 (keputusan pemilik proyek 2026-12-06). Nilai zoom dan xalign adalah asumsi penempatan, akan disesuaikan pada build nyata (masuk A-07).
+D-56: Ukuran sprite di layar 1920×1080 — tinggi ±85% layar (≈918px), kaki di dasar; zoom dihitung dari tinggi native (Zayn 1536px → 0.60; Lily 2400px → 0.383). Posisi: kanan xalign 0.80, kiri xalign 0.20, yalign 1.0; saat hanya berdua (tanpa NPC): Zayn xalign 0.80, Lily xalign 0.20, sprite non-pembicara dipudarkan alpha 0.6 (keputusan pemilik proyek 2026-12-06). Nilai zoom, xalign, dan alpha adalah asumsi penempatan, akan disesuaikan pada build nyata (masuk A-07).
 
 ---
 

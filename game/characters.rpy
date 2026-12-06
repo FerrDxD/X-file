@@ -26,8 +26,8 @@ image spr_lily_default = "sprite/spr_lily_default.webp"
 
 ## Penempatan sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56):
 ## - IHM (Zayn, Lily) selalu di KANAN; NPC/klien/narasumber di KIRI.
-## - Saat hanya Zayn + Lily (tanpa NPC): keduanya tampil berdampingan di tengah
-##   (Zayn 0.62, Lily 0.38) — D-56 amend 2026-12-06.
+## - Saat hanya Zayn + Lily (tanpa NPC): keduanya tampil, Zayn di kanan (0.80),
+##   Lily di kiri (0.20); sprite yang BUKAN pembicara dipudarkan (alpha 0.6).
 ## - Saat ada NPC: hanya pembicara yang tampil (Zayn/lily bergantian di slot
 ##   kanan), NPC di kiri; fade antar pembicara.
 ## Tinggi sprite ±85% layar (≈918px dari 1080); zoom dihitung dari tinggi native.
@@ -35,21 +35,31 @@ transform spr_zayn_kanan:
     xalign 0.80
     yalign 1.0
     zoom 0.60          # 1536px * 0.60 ≈ 921px
+    alpha 1.0
+
+transform spr_zayn_kanan_pudar:
+    xalign 0.80
+    yalign 1.0
+    zoom 0.60
+    alpha 0.6
 
 transform spr_lily_kanan:
     xalign 0.80
     yalign 1.0
     zoom 0.383         # 2400px * 0.383 ≈ 919px
+    alpha 1.0
 
-transform spr_zayn_kanan_tengah:
-    xalign 0.62
-    yalign 1.0
-    zoom 0.60
-
-transform spr_lily_kiri_tengah:
-    xalign 0.38
+transform spr_lily_kiri:
+    xalign 0.20
     yalign 1.0
     zoom 0.383
+    alpha 1.0
+
+transform spr_lily_kiri_pudar:
+    xalign 0.20
+    yalign 1.0
+    zoom 0.383
+    alpha 0.6
 
 transform spr_npc_kiri:
     xalign 0.20

@@ -324,11 +324,13 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
-    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    background Solid(TOKEN_COMPONENT_BUTTON_BG)
+    hover_background Solid(TOKEN_COMPONENT_BUTTON_HOVER_BG)
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
+    color TOKEN_COMPONENT_BUTTON_FG
+    hover_color TOKEN_COMPONENT_BUTTON_FG
 
 
 ## Layar Menu Cepat/Quick Menu #################################################
@@ -442,11 +444,13 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
-    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    background Solid(TOKEN_COMPONENT_BUTTON_BG)
+    hover_background Solid(TOKEN_COMPONENT_BUTTON_HOVER_BG)
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    color TOKEN_COMPONENT_BUTTON_FG
+    hover_color TOKEN_COMPONENT_BUTTON_FG
 
 
 ## Layar Menu utama ############################################################
@@ -778,7 +782,7 @@ style game_menu_outer_frame:
     bottom_padding int(TOKEN_PRIMITIVE_SPACING__12[:-2])
     top_padding 180
 
-    background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
 
 style game_menu_navigation_frame:
     xsize 420
@@ -848,7 +852,8 @@ style about_label_text is gui_label_text
 style about_text is gui_text
 
 style about_label_text:
-    size gui.label_text_size
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
 
 
 ## Layar Load and Save #########################################################
@@ -1472,7 +1477,9 @@ screen confirm(message, yes_action, no_action):
 
     style_prefix "confirm"
 
-    add "gui/overlay/confirm.png"
+    ## Scrim modal: lapis hitam semi-transparan untuk memfokuskan dialog, bukan
+    ## glass/blur/shadow (D-06). Nilai alpha tidak punya padanan token — ditandai.
+    add Solid(TOKEN_PRIMITIVE_COLOR_BLACK, alpha=0.6)
 
     frame:
 
@@ -1503,8 +1510,8 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
-    padding gui.confirm_frame_borders.padding
+    background Solid(TOKEN_COMPONENT_DIALOG_BOX_BG)
+    padding (int(TOKEN_COMPONENT_DIALOG_BOX_PADDING[:-2]), int(TOKEN_COMPONENT_DIALOG_BOX_PADDING[:-2]), int(TOKEN_COMPONENT_DIALOG_BOX_PADDING[:-2]), int(TOKEN_COMPONENT_DIALOG_BOX_PADDING[:-2]))
     xalign .5
     yalign .5
 
@@ -1514,11 +1521,13 @@ style confirm_prompt_text:
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
-    hover_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    background Solid(TOKEN_COMPONENT_BUTTON_BG)
+    hover_background Solid(TOKEN_COMPONENT_BUTTON_HOVER_BG)
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
+    color TOKEN_COMPONENT_BUTTON_FG
+    hover_color TOKEN_COMPONENT_BUTTON_FG
 
 
 ## Lompati indikator layar #####################################################
@@ -1565,11 +1574,12 @@ style skip_triangle is skip_text
 
 style skip_frame:
     ypos gui.skip_ypos
-    background Frame("gui/skip.png", gui.skip_frame_borders, tile=gui.frame_tile)
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
     padding gui.skip_frame_borders.padding
 
 style skip_text:
     size gui.notify_text_size
+    color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
 
 style skip_triangle:
     ## Kami harus menggunakan font yang mempunyai glyph BLACK RIGHT-POINTING
@@ -1608,9 +1618,9 @@ style notify_text is gui_text
 
 style notify_frame:
     ypos gui.notify_ypos
-
-    background Frame("gui/notify.png", gui.notify_frame_borders, tile=gui.frame_tile)
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
     padding gui.notify_frame_borders.padding
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
 
 style notify_text:
     properties gui.text_properties("notify")
@@ -1691,7 +1701,7 @@ style nvl_window:
     xfill True
     yfill True
 
-    background "gui/nvl.png"
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
     padding gui.nvl_borders.padding
 
 style nvl_entry:
@@ -1792,8 +1802,11 @@ style bubble_what:
     layout "subtitle"
     color TOKEN_SEMANTIC_COLOR_FOREGROUND
 
-define bubble.frame = Frame("gui/bubble.png", 55, 55, 55, 95)
-define bubble.thoughtframe = Frame("gui/thoughtbubble.png", 55, 55, 55, 55)
+## Gelembung memakai permukaan token, bukan PNG (D-06/D-54). Panah pembicara
+## pada rancangan butuh bentuk aset gambar; tanpa aset, gelembung menjadi kotak
+## permukaan polos dan panah ditandai sebagai belum tersedia (pola M1.5).
+define bubble.frame = Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+define bubble.thoughtframe = Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
 
 define bubble.properties = {
     "bottom_left" : {
@@ -1860,7 +1873,7 @@ screen quick_menu():
 
 style window:
     variant "small"
-    background "gui/phone/textbox.png"
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
 
 style radio_button:
     variant "small"
@@ -1872,11 +1885,11 @@ style check_button:
 
 style nvl_window:
     variant "small"
-    background "gui/phone/nvl.png"
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
 
 style game_menu_outer_frame:
     variant "small"
-    background "gui/phone/overlay/game_menu.png"
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
 
 style game_menu_navigation_frame:
     variant "small"

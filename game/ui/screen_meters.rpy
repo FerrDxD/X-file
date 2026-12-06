@@ -1,7 +1,8 @@
 ## Tampilan meteran (FR-16, M4.1). Dua bar tanpa label nama dan tanpa ikon,
-## dibedakan hanya lewat warna token; posisi tetap (rasionalitas kiri, ketakutan
-## kanan) agar tetap terbaca tanpa warna (ARCHITECT 8.4). Layar ini hanya
-## menampilkan nilai milik M2 dan tidak menghitung apa pun (R2).
+## dibedakan lewat posisi tetap (rasionalitas kiri atas, ketakutan kanan atas)
+## dan arah isi berlawanan — bukan hanya warna — agar tetap terbaca tanpa
+## warna (ARCHITECT 8.4, DIRECTION D-22/D-23). Layar ini hanya menampilkan
+## nilai milik M2 dan tidak menghitung apa pun (R2).
 ##
 ## Bar memakai MeterBar, bukan FieldValue: FieldValue membuat penyesuaian yang
 ## bisa diseret pemain, dan penyeretan itu menulis meteran.nilai langsung
@@ -10,24 +11,34 @@
 ## diatur; layar overlay dievaluasi ulang tiap interaksi, jadi bar tetap
 ## bergerak saat nilai berubah.
 ##
-## Lebar bar (420px) dan posisi atas (24px) belum punya padanan token — ditandai
-## di sini, seperti nilai tanpa token lain (pola M1.2/M1.3).
+## Posisi dan ukuran mengikuti DIRECTION (D-24/D-25): rasionalitas di pojok
+## kiri atas (x=48, y=48), ketakutan di pojok kanan atas (x=1440, y=48),
+## masing-masing 400x32px dengan track 16px, tanpa label dan tanpa ikon.
+## Angka posisi/ukuran belum punya padanan token — ditandai di sini, seperti
+## nilai tanpa token lain (pola M1.2/M1.3).
 
 init python:
 
     class MeterBar(BarValue):
         ## BarValue hanya-baca untuk objek Meter milik M2 (kontrak 7.10);
         ## adjustable=False mengikuti pola AnimatedValue di 00barvalues.rpy.
+        ## `balik` membalik arah isi (D-23): untuk rasionalitas yang terisi dari
+        ## kanan, nilai yang diserahkan ke bar dibalik (rentang - nilai) sehingga
+        ## bagian terisi tetap tumbuh saat nilai naik tetapi menempel di kanan.
         identity_fields = ("meter",)
-        equality_fields = ("rentang",)
+        equality_fields = ("rentang", "balik")
 
-        def __init__(self, meter, rentang):
+        def __init__(self, meter, rentang, balik=False):
             self.meter = meter
             self.rentang = rentang
+            self.balik = balik
 
         def get_adjustment(self):
+            nilai = self.meter.nilai
+            if self.balik:
+                nilai = self.rentang - nilai
             self.adjustment = ui.adjustment(
-                value=self.meter.nilai,
+                value=nilai,
                 range=self.rentang,
                 adjustable=False,
             )
@@ -36,30 +47,65 @@ init python:
 
 screen layar_meteran():
 
-    hbox:
-        xalign 0.5
-        yalign 0.0
-        yoffset 24
-        spacing int(TOKEN_PRIMITIVE_SPACING__8[:-2])
+    ## Rasionalitas — pojok kiri atas (x=48, y=48), 400x32 (D-24/D-25).
+    fixed:
+        xpos 48
+        ypos 48
+        xysize (400, 32)
 
-        bar:
-            value MeterBar(rasionalitas, RASIO_MAKS)
-            style "meteran_bar_rasio"
-            xsize 420
+        frame:
+            style "meteran_track"
+            xsize 400
+            ysize 16
+            yalign 0.5
 
-        bar:
-            value MeterBar(ketakutan, TAKUT_MAKS)
-            style "meteran_bar_takut"
-            xsize 420
+            bar:
+                value MeterBar(rasionalitas, RASIO_MAKS, balik=True)
+                style "meteran_bar_rasio"
+                xfill True
+                yfill True
 
+    ## Ketakutan — pojok kanan atas (x=1440, y=48), 400x32 (D-24/D-25).
+    fixed:
+        xpos 1440
+        ypos 48
+        xysize (400, 32)
+
+        frame:
+            style "meteran_track"
+            xsize 400
+            ysize 16
+            yalign 0.5
+
+            bar:
+                value MeterBar(ketakutan, TAKUT_MAKS)
+                style "meteran_bar_takut"
+                xfill True
+                yfill True
+
+
+## Jalur (track): bingkai 2px tinta di sekeliling isi supaya tepi terpisah dari
+## track #1E2128 (D-23). Sudut membulat (radius full 9999px, D-25) tidak
+## tersedia tanpa aset gambar — ditandai, mengikuti pola layar lain (M1.5).
+style meteran_track is frame:
+    background TOKEN_PRIMITIVE_COLOR_INK__900
+    padding (2, 2, 2, 2)
 
 ## Isi bar dari token meter (tanpa label); jalur kosong dari token track.
+## Fill diperkuat (A-05) agar kontras >= 4.5:1 (D-26): baseline slate500
+## (#3B82F6, 4.38:1) dan crimson600 (#DC2626, 3.34:1) di bawah ambang, dan
+## crimson600 tidak bisa mencapai 4.5:1 terhadap warna track mana pun (maks.
+## 4.35:1 lawan hitam). Dipakai slate400 (6.34:1) dan crimson400 (5.82:1)
+## terhadap track #1E2128 yang sudah lolos.
+##
+## Arah isi berlawanan (D-23): rasionalitas terisi dari kanan (right_bar),
+## ketakutan dari kiri (left_bar) — bukan dibedakan hanya lewat warna.
 style meteran_bar_rasio is bar:
-    left_bar Solid(TOKEN_COMPONENT_METER_RATIONALITY_FILL)
-    right_bar Solid(TOKEN_COMPONENT_METER_TRACK_BG)
+    left_bar Solid(TOKEN_COMPONENT_METER_TRACK_BG)
+    right_bar Solid(TOKEN_SEMANTIC_COLOR_METER_RATIONALITY_LOW)
 
 style meteran_bar_takut is bar:
-    left_bar Solid(TOKEN_COMPONENT_METER_FEAR_FILL)
+    left_bar Solid(TOKEN_SEMANTIC_COLOR_METER_FEAR_HIGH)
     right_bar Solid(TOKEN_COMPONENT_METER_TRACK_BG)
 
 

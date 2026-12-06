@@ -85,7 +85,7 @@ D-07: Satu accent only: Evidence Amber #D97706 ≤ 10% luas layar (One Accent Ru
 D-20: Ukur fill vs track: rationality slate500 vs track ink800 = 4.38:1; fear crimson600 vs track ink800 = 3.34:1 — keduanya di bawah ambang 4.5:1.
 D-21: Ukur fill vs fill: rationality slate500 #3B82F6 vs fear crimson600 #DC2626 = 1.31:1 — bagi pemain deuteranope/protanope kedua fill nyaris sama terang. "Dibedakan hanya lewat warna" GAGAL untuk pemain buta warna.
 D-22: Keputusan konflik: meteran TETAP tidak punya label nama (jumlah label = 0) dan TETAP tidak punya ikon karakter (jumlah ikon = 0) (memenuhi PRD 6.1); tidak ditambahkan aksen warna kedua (memenuhi One Accent Rule).
-D-23: Mekanisme non-warna yang diputuskan: posisi tetap (kiri atas vs kanan atas), bentuk pil (radius full 9999px), arah isi berlawanan (rasionalitas terisi kanan→kiri saat berkurang; ketakutan terisi kiri→kanan saat bertambah), dan stroke tepi 2px #14161A agar tepi terpisah dari track #1E2128.
+D-23: Mekanisme non-warna yang diputuskan: posisi tetap (kiri atas vs kanan atas), bentuk pil (radius full 9999px), arah isi berlawanan (rasionalitas terisi kanan→kiri saat berkurang; ketakutan terisi kiri→kanan saat bertambah), dan stroke tepi 2px #8B92A3 (ink400, token `border/meter-edge`) agar tepi terpisah dari track #1E2128 — 5.17:1, dan 5.81:1 di meja #14161A. Warna #14161A yang tercatat sebelumnya tidak terlihat di atas track maupun meja, jadi diganti (lihat D-72).
 D-24: Posisi tetap: rationality di pojok kiri atas (x = 48px, y = 48px); fear di pojok kanan atas (x = 1440px, y = 48px, lebar 400px, tinggi 32px). Posisi tidak berubah antar layar investigasi.
 D-25: Ukuran meter: lebar 400px, tinggi 32px, track tinggi 16px, radius full 9999px; area interaksi ≥ 48px (touch minimum).
 D-26: Kontras minimum elemen meter: 4.5:1. Baseline slate500/track 4.38:1 dan crimson600/track 3.34:1 di bawah ambang → asumsi A-05: track diperketat atau fill diperkuat di implementasi sehingga ≥ 4.5:1; low-state slate400/track = 6.34:1 dan high-state crimson400/track = 5.82:1 sudah lolos.
@@ -146,7 +146,7 @@ A-10: Pemetaan tombol pad untuk aksi papan belum dikonfirmasi; copy hanya menama
 A-11: Ring fokus dan urutan fokus tidak terbukti secara statis — mock tidak menggambar state fokus.
 A-12: Durasi motion (angkat polaroid, balik halaman, animasi meter) belum ditetapkan.
 A-13: Skala 125/150/200% belum dibangun; mock hanya 100%.
-A-14: `amber.700 #92400E` dan `border/meter-edge #8B92A3` ditambahkan sebagai shade/peran turunan untuk kontras; keduanya belum ada di `design-token.json` dan perlu dipromosikan menjadi token sebelum implementasi.
+A-14: Nilai `amber.700 #92400E` dan `ink.400 #8B92A3` sudah ada di `design-token.json` sebagai primitive dan sudah ter-generate di `game/ui/tokens.rpy`; yang belum ada adalah peran semantik "accent-on-paper" dan "meter-edge". Kode dapat memakai primitive langsung (pola `TOKEN_PRIMITIVE_COLOR_INK__600`), promosi ke peran semantik dicatat sebagai pekerjaan token terpisah.
 
 ---
 
@@ -190,4 +190,4 @@ Daftar nomor A-xx yang ada: A-01…A-14 (14 baris).
 Setiap baris D- membawa angka (hex, px, rasio kontras, atau jumlah).
 Tiga kelompok yang diverifikasi: meteran D-20…D-27; T1 D-28…D-36, T2 D-37…D-45, T3 D-46…D-54; navigasi papan D-57…D-72.
 Catatan penomoran: D-08…D-19 sengaja kosong agar rasio kontras tetap di bagian 1. Blok navigasi lama (D-55…D-70 / A-07…A-15) tidak dipakai karena bertabrakan dengan sprite; yang berlaku D-57…D-72 / A-08…A-14.
-Catatan implementasi: mock mengikuti `screen_papan.rpy`; tiga GAP kode dicatat terbuka — posisi Kembali (D-68), promosi token amber700 & border/meter-edge (A-14), dan motion (D-70).
+Catatan implementasi: mock mengikuti `screen_papan.rpy`; tiga GAP kode dicatat terbuka — posisi Kembali (D-68), peran semantik amber700 & meter-edge (A-14), dan motion (D-70).

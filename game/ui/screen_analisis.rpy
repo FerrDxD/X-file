@@ -80,11 +80,25 @@ screen analisis(kasus):
                     spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
 
                     for bid, bukti in daftar_berkas():
-                        textbutton bukti["judul"] substitute False:
+                        ## Garis tepi + isi terpisah (perbaikan 2026-12-07),
+                        ## sama seperti slot di atas: bidang SURFACE di atas
+                        ## latar BACKGROUND cuma 1.08:1, jadi bidangnya tak
+                        ## terlihat. Keadaan tombol dibawa garis: diam
+                        ## INK__600 (2.14:1), kena kursor INK__400 (5.81:1),
+                        ## mati INK__700 (1.48:1) + teks redup. Sebelumnya
+                        ## tombol mati (belum ada slot aktif) tampak persis
+                        ## sama dengan tombol hidup.
+                        button:
                             style "analisis_bukti_tombol"
                             tooltip bukti["deskripsi"]
                             sensitive (analisis_slot_aktif is not None)
                             action SetSlotBukti(analisis_slot_aktif, bid)
+
+                            frame:
+                                style "analisis_bukti_isi"
+
+                                text bukti["judul"] substitute False:
+                                    style "analisis_bukti_tombol_text"
 
             hbox:
                 spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
@@ -164,13 +178,42 @@ style analisis_slot_nama is gui_text:
     bold True
     color TOKEN_SEMANTIC_COLOR_PRIMARY
 
+## Tombol bukti di daftar. Perbaikan 2026-12-07 (lanjutan slot di atas):
+## bidang SURFACE #14161A di atas latar analisis #0B0C0E hanya 1.08:1 sehingga
+## bidangnya tak terlihat, dan tombol yang tidak sensitif (belum ada slot
+## aktif) tampak persis sama dengan yang sensitif. Sekarang keadaan dibawa
+## garis tepi, isinya pindah ke lapis dalam `analisis_bukti_isi` (pola bingkai
+## tanpa aset yang sama dengan dialog_garis):
+##   diam        INK__600 #434856 - 2.14:1 lawan latar
+##   kena kursor INK__400 #8B92A3 - 5.81:1
+##   mati        INK__700 #2C303A - 1.48:1, plus teks redup di bawah
+## Garis dibuat tipis 2px supaya teks terang #D1D5DE tidak pernah duduk di atas
+## warna terang: isi tetap SURFACE di semua keadaan.
+##
+## `yminimum`, bukan `ysize`: judul terpanjang ("Konfirmasi ruang listrik
+## basement", 33 karakter) membungkus jadi dua baris pada lebar 396px, dan
+## dengan `ysize 48` baris keduanya melimpah keluar bidang.
 style analisis_bukti_tombol is button:
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
-    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]), int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
+    background TOKEN_PRIMITIVE_COLOR_INK__600
+    hover_background TOKEN_PRIMITIVE_COLOR_INK__400
+    insensitive_background TOKEN_PRIMITIVE_COLOR_INK__700
+    padding (2, 2, 2, 2)
     xsize 400
-    ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+
+## Isi tombol bukti: tetap SURFACE di semua keadaan, padding 8px (pindah dari
+## gaya tombol yang sekarang memuat garis tepi).
+style analisis_bukti_isi is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]),
+             int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
+    xfill True
 
 style analisis_bukti_tombol_text is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
     color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    hover_color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    ## Redup saat mati, tetapi tetap 5.81:1 lawan isi kotak - keterangan
+    ## "pilih slot dulu" tidak boleh jadi teks yang tak terbaca.
+    insensitive_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND

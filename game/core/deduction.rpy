@@ -129,7 +129,7 @@ init python:
 
     class SetSlotBukti(Action):
         ## Set analisis_pilihan[slot] = bukti. SetDict bawaan SDK (00action_data.rpy)
-        ## bisa menyetel pasangan dict+kunci, tetapi tidak melepas slot aktif;
+        ## bisa menyetel pasangan dict+kunci, tapi tidak melepas slot aktif;
         ## itu sebabnya kelas ini ada. Setelah mengisi, slot aktif dilepas
         ## supaya pemilihan pemain sadar bahwa tombol bukti kembali mati.
         identity_fields = ("slot",)
@@ -143,3 +143,17 @@ init python:
             analisis_pilihan[self.slot] = self.bukti
             pilih_slot(None)
             renpy.restart_interaction()
+
+    class SimpulkanAnalisis(Action):
+        ## Tombol Simpulkan diklik -> evaluasi & tutup sesi SAAT KLIK.
+        ## JANGAN pakai `Return(proses_analisis())`: di Ren'Py argumen aksi
+        ## disiapkan ulang setiap restart_interaction, jadi proses_analisis()
+        ## akan jalan saat screen dibangun (pilihan masih kosong / sesi sudah
+        ## ditutup) dan melempar ValueError, bukan saat tombol diklik.
+        ## `sensitive pilihan_lengkap()` memblokir klik selama slot kosong.
+        ## proses_analisis() menyimpan hasil ke hasil_analisis & menutup sesi;
+        ## konten menerima `_return` "benar"/"sebagian"/"salah".
+        identity_fields = ()
+
+        def __call__(self):
+            return proses_analisis()

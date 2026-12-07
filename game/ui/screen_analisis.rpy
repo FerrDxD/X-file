@@ -85,7 +85,10 @@ screen analisis(kasus):
                     ## Return hasil agar konten menerima "benar"/"sebagian"/
                     ## "salah" dan bisa melanjutkan ke penyelesaian. proses_
                     ## analisis() juga menyimpan hasil ke hasil_analisis (M8.1).
-                    action Return(proses_analisis())
+                    ## SimpulkanAnalisis menunda evaluasi sampai tombol diklik
+                    ## (jangan pakai `Return(proses_analisis())`: argumen aksi
+                    ## dievaluasi tiap restart_interaction, bukan saat klik).
+                    action SimpulkanAnalisis()
 
                 textbutton _("Berkas"):
                     style "survei_tombol"

@@ -2,9 +2,10 @@
 ## cases/case01/data.rpy). Mekanik evaluasi sudah diuji uji_m7; uji ini menjaga
 ## KONTEN kasus 1 tetap konsisten: dua simpulan (jenis entitas + lokasi jangkar),
 ## kombinasi benar/sebagian/salah sesuai PRD §7.5, dan semua bukti yang dirujuk
-## terdaftar di BUKTI. Murni logika: hanya membaca ANALISIS/BUKTI dan
-## evaluasi_analisis(); tidak menyentuh meteran (proses_analisis tidak dipanggil).
-## State pemilihan di-snapshot lewat Uji.simpan()/pulihkan().
+## terdaftar di BUKTI. Kontent validation + regressi render-time
+## (SimpulkanAnalisis tertunda sampai klik). Tidak ada penalti meteran:
+## `proses_analisis` hanya diuji jalur `hasil == "benar"`; `uji_m7` menjaga
+## penalti saat `salah`. State di-snapshot lewat Uji.simpan()/pulihkan().
 
 init python:
     def jalankan_uji_analisis():
@@ -57,6 +58,30 @@ init python:
                 if pilihan_lengkap():
                     hasil = evaluasi_analisis()
                     u.cek("kombinasi salah dinilai salah", hasil == "salah")
+
+            ## Regressi render-time (layar analisis): tombol Simpulkan memakai
+            ## `SimpulkanAnalisis`, BUKAN `Return(proses_analisis())`, karena
+            ## di Ren'Py argumen aksi disiapkan tiap restart_interaction; yang
+            ## harus tertunda hanya evaluasi saat klik, bukan pembuatan aksi.
+            global analisis_slot_aktif
+            analisis_aktif = "c01"
+            analisis_pilihan.clear()
+            analisis_pilihan.update(data["benar"])
+            analisis_slot_aktif = None
+            hasil_analisis.pop("c01", None)
+
+            aksi = SimpulkanAnalisis()
+            u.cek("SimpulkanAnalisis konstruksi tak mengevaluasi",
+                  analisis_aktif == "c01"
+                  and pilihan_lengkap()
+                  and hasil_analisis.get("c01") is None)
+            hasil_click = aksi()
+            u.cek("SimpulkanAnalisis klik menghasilkan benar",
+                  hasil_click == "benar")
+            u.cek("SimpulkanAnalisis klik menutup sesi",
+                  analisis_aktif == "" and len(analisis_pilihan) == 0)
+            u.cek("SimpulkanAnalisis klik menyimpan hasil",
+                  hasil_analisis.get("c01") == "benar")
         finally:
             u.pulihkan()
         return u.laporan()

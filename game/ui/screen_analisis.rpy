@@ -203,10 +203,14 @@ style analisis_bukti_tombol is button:
 
 ## Isi tombol bukti: tetap SURFACE di semua keadaan, padding 8px (pindah dari
 ## gaya tombol yang sekarang memuat garis tepi).
+##
+## Padding vertikal 12px, bukan 8px: isi tombol satu baris akan lebih pendek
+## dari `yminimum` 48px dan lapis garis menyisakan pita warna garis di bawah
+## isi (ditemukan saat menambal layar basement, rev 0.30).
 style analisis_bukti_isi is frame:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
-    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]),
-             int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
     xfill True
 
 style analisis_bukti_tombol_text is gui_text:

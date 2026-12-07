@@ -164,4 +164,9 @@ label c01_b6_penyelesaian:
     call screen laporan
 
     $ c01_kasus_selesai = True
+
+    ## Setelah ending, cerita langsung lanjut ke penutup (PRD §7.4 babak 7):
+    ## percakapan telepon dengan koordinator di layar hitam tanpa sprite, lalu
+    ## kembali ke menu utama. `c01_b7_penutup` mengakhiri sesi permainan.
+    call c01_b7_penutup
     return

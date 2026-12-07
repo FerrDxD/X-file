@@ -48,6 +48,31 @@ init python:
         renpy.hide_screen("panggilan")
         return entri
 
+    def mulai_panggilan(pengirim="koordinator"):
+        ## Panggilan yang berlangsung beberapa kalimat (mis. penutup kasus):
+        ## indikator panggilan ditahan sekali di awal percakapan. telepon()
+        ## menampilkan lalu menyembunyikan indikator per kalimat, jadi untuk
+        ## percakapan panjang indikatornya berkedip; pasangan ini menghindari
+        ## itu. Pola pemakaian konten (dipanggil lewat `$` saat runtime):
+        ##     $ mulai_panggilan("koordinator")
+        ##     $ bicara_telepon("koordinator", "...")
+        ##     z "..."                     # kalimat Zayn di dalam panggilan
+        ##     $ akhiri_panggilan()
+        ## Koordinator tetap tanpa nama dan tanpa sprite: hanya indikator teks.
+        renpy.show_screen("panggilan", pengirim=pengirim)
+
+    def akhiri_panggilan():
+        ## Tutup indikator panggilan yang dibuka mulai_panggilan().
+        renpy.hide_screen("panggilan")
+
+    def bicara_telepon(pengirim, teks):
+        ## Satu kalimat di dalam panggilan yang indikatornya sudah tampil.
+        ## Mencatat riwayat (jenis "telepon") lalu menampilkan dialog; tidak
+        ## menyentuh indikator, jadi indikator tidak berkedip antar kalimat.
+        entri = catat_pesan("telepon", pengirim, teks)
+        renpy.say(COMMS_KARAKTER.get(pengirim), teks)
+        return entri
+
     def riwayat_terbalik():
         ## Riwayat terbaru di atas, untuk layar pesan.
         return list(reversed(riwayat_pesan))

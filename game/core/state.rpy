@@ -23,6 +23,14 @@ default c01_lantai_atas_selesai = False
 ## Flag konten kasus 1: scene Ruang Arsip (riset) dialog pembuka hanya sekali.
 default c01_ruang_arsip_diperkenalkan = False
 
+## Flag konten kasus 1: dialog pembuka basement (gelap) hanya sekali; momen
+## ketakutan atmosferik dipanen sekali lewat flag ini (anti panen ulang).
+default c01_basement_diperkenalkan = False
+
+## Flag konten kasus 1: scene basement selesai (jangkar terkonfirmasi di lokasi).
+## Cadangan gerbang penyelesaian (M9.8); tidak dipakai gerbang apa pun saat ini.
+default c01_basement_selesai = False
+
 ## Hasil dari cek_ambang(); hanya dibaca oleh pemanggil (ARCHITECT 7.10).
 default status_rasio = "normal"
 default status_takut = "normal"

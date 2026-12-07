@@ -16,3 +16,9 @@ define -100 TAKUT_AMBANG_TINGGI = 70
 ## menjatuhkan rasionalitas ke ambang rendah/habis pada kunjungan pertama.
 define -100 RASIO_KEPUTUSAN_BENAR = 5
 define -100 RASIO_KEPUTUSAN_SALAH = 8
+## Keputusan basement (M9.6; disetujui pemilik proyek 2026-12-07). Momen gelap
+## basement menaikkan ketakutan sekali (atmosferik, dipanen sekali lewat flag),
+## dan tiap urutan panel listrik yang keliru memicu gangguan yang menaikkan
+## ketakutan lebih kecil lalu pemain mengulang (tanpa soft-lock).
+define -100 TAKUT_BASEMENT_GELAP = 10
+define -100 TAKUT_BASEMENT_LISTRIK_SALAH = 6

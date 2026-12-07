@@ -25,6 +25,12 @@ init python:
     def_lokasi("c01_ruang_arsip", "Ruang Arsip", "c01_b3_riset", (960, 120),
                syarat=lambda: c01_lantai_atas_selesai)
 
+    ## Pembukaan progresif M9.6 (disetujui pemilik proyek 2026-12-07): basement
+    ## (area 4) hanya muncul setelah semua bukti ruang arsip terkumpul. Posisi
+    ## kiri-atas (560,120): tidak menabrak stempel/ponsel/perkamen di papan.
+    def_lokasi("c01_basement", "Basement B1", "c01_b4_basement", (560, 120),
+               syarat=lambda: semua_bukti_lokasi("c01_ruang_arsip"))
+
 
     def_bukti(
         "c01_keluhan_tamu",
@@ -57,6 +63,18 @@ init python:
         "apa yang ada di dalamnya.",
         "c01_ruang_arsip")
 
+    ## Bukti konfirmasi jangkar di lokasi (PRD §7.5; M9.6 basement). Tertahan
+    ## dan hormat: tanpa nama korban, tanpa penjelasan cara jasad berada di
+    ## ruang listrik, tanpa bau bangkai (yang ada karat, apek, anyir logam).
+    def_bukti(
+        "c01_konfirmasi_ruang_listrik",
+        "Konfirmasi ruang listrik basement",
+        "Panel rusak berkarat, genangan tipis, dan hawa berat memuncak tepat "
+        "di ruang listrik yang diakali di luar denah resmi. Jangkar gangguan "
+        "terkonfirmasi di lokasi; apa yang ada di dalamnya tidak dijawab, dan "
+        "bagaimana ia sampai di sana tidak dapat dijelaskan secara teknis.",
+        "c01_basement")
+
     ## Analisis kasus 1 (PRD §7.5; mekanik core/deduction.rpy M7, layar
     ## ui/screen_analisis.rpy). Dua simpul:
     ##   - Jenis Entitas  -> arwah gentayangan terikat jasad.
@@ -79,8 +97,9 @@ init python:
             "Lokasi Jangkar": "c01_denah_ruang_listrik",
         },
         ## Sebagian: jangkar tepat tapi entitas hanya dari cerita kru lobi;
-        ## atau entitas tepat tapi jangkar mundur ke buku keluhan (gejala, bukan
-        ## lokasi jangkar).
+        ## entitas tepat tapi jangkar mundur ke buku keluhan (gejala, bukan
+        ## lokasi jangkar); atau entitas tepat dan jangkar dari konfirmasi
+        ## langsung di basement (adil bagi pemain yang mengonfirmasi di lokasi).
         [
             {
                 "Jenis Entitas": "c01_kehilangan_2008",
@@ -89,6 +108,10 @@ init python:
             {
                 "Jenis Entitas": "c01_arsip_hilang_2008",
                 "Lokasi Jangkar": "c01_keluhan_tamu",
+            },
+            {
+                "Jenis Entitas": "c01_arsip_hilang_2008",
+                "Lokasi Jangkar": "c01_konfirmasi_ruang_listrik",
             },
         ],
     )

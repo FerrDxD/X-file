@@ -113,6 +113,7 @@ init python:
         "jalankan_uji_m8",
         "jalankan_uji_kronologi",
         "jalankan_uji_analisis",
+        "jalankan_uji_basement",
     )
 
     def jalankan_semua_uji():

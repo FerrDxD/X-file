@@ -266,9 +266,20 @@ style window:
 ## Ketebalan garis tepi kotak dialog dan pelat nama. Tidak ada token ketebalan
 ## garis - angka ini ditandai seperti PERINGATAN_GARIS_TEPI dan padding
 ## meteran_track. 2px untuk kotak dialog (1920px lebar; harus terbaca di semua
-## latar adegan), 1px untuk pelat nama (elemen kecil di dalam kotak).
+## latar adegan) dan 2px untuk pelat nama.
+##
+## Pelat nama sempat memakai 1px dan gagal (laporan pemilik 2026-12-07: pelat
+## Zayn/Koordinator/Suhendra tampak "L" - garis kanan hilang - sedangkan Lily
+## rapi). Penyebabnya bukan susunan frame: pada jendela yang diperkecil Ren'Py
+## membuat permukaan 1920x1080 lalu menyusutkannya, dan garis 1px yang menyusut
+## ke bawah satu piksel perangkat bisa tertutup oleh tepi isi yang pembulatannya
+## naik satu piksel. Lebar nama menentukan di mana tepi itu jatuh, jadi cacatnya
+## hanya muncul pada sebagian nama (terbukti di tangkapan 775x435 = skala 0,40:
+## "Lily" bergaris penuh, "Suhendra" kehilangan garis kanan). Dengan 2px tersisa
+## minimal 1px yang tidak bisa tertutup; sama dengan kotak dialog yang sudah
+## terbaca di semua latar.
 define DIALOG_GARIS_TEPI = 2
-define NAMEPLATE_GARIS_TEPI = 1
+define NAMEPLATE_GARIS_TEPI = 2
 
 ## Lapis luar kotak dialog: warnanya garis tepi. Lihat catatan kontras di
 ## screen say (ink400 5.81:1 lawan isi kotak; border #2C303A hanya 1.37:1).
@@ -297,8 +308,8 @@ style namebox:
     background TOKEN_PRIMITIVE_COLOR_INK__400
     padding (NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI)
 
-## Isi pelat nama. Padding 8px pindah ke sini dari `style namebox` (yang sekarang
-## memuat garis tepi); total inset bertambah 1px, bukan perubahan rancangan.
+## Isi pelat nama. Padding 8px tinggal di sini; `style namebox` yang memuat
+## garis tepi, jadi total inset = garis + 8px.
 style namebox_isi is frame:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]),

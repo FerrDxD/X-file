@@ -19,7 +19,7 @@ screen kronologi(items, judul="Susun kronologi"):
         xsize 1500
         ysize 800
         background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
-        padding 24
+        padding (24, 24)
 
         vbox:
             spacing 14
@@ -47,7 +47,7 @@ screen kronologi(items, judul="Susun kronologi"):
                     ## terpisah supaya ada kedalaman (tanpa shadow).
                     frame:
                         background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
-                        padding 2
+                        padding (2, 2)
                         xsize 360
                         ysize 180
                         xalign 0.5
@@ -94,7 +94,7 @@ screen kronologi(items, judul="Susun kronologi"):
                             TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED
                             if i < len(kronologi_urutan)
                             else TOKEN_SEMANTIC_COLOR_PAPER)
-                        padding 12
+                        padding (12, 12)
 
                         if i < len(kronologi_urutan):
                             text ("%d. %s" % (

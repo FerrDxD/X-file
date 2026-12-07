@@ -8,7 +8,7 @@
 | **Platform MVP** | Web browser (HTML5) di itch.io, bisa dimainkan di PC dan HP |
 | **Bahasa** | Indonesia |
 | **Cakupan dokumen** | MVP (1 kasus penuh) + arah pasca-MVP |
-| **Status** | Draf 0.7 — keputusan lisensi kode dan hosting repositori masuk dari `GOVERNANCE.md`; batas lingkup §15 dibatasi (pertanyaan produk vs teknis/aset) |
+| **Status** | Draf 0.8 — §7.4 alur babak disesuaikan dengan implementasi rampung (analisis bukti sebelum basement, gerbang basement = seluruh bukti area riset + simpulan `benar`) |
 | **Tanggal** | 2026-11-30 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran awal yang belum diputuskan pemilik proyek dan boleh diubah. Semua yang tidak bertanda adalah keputusan yang sudah ditetapkan.
@@ -115,7 +115,7 @@ Penugasan → Briefing → Survei lokasi → Wawancara → Riset → Analisis bu
 - **Investigasi point-and-click:** area bisa diklik untuk memeriksa objek.
 - **Berkas kasus:** daftar bukti dan kesaksian yang terkumpul, dengan deskripsi singkat.
 - **Tanya Lily:** tombol firasat yang memberi petunjuk samar tanpa membocorkan jawaban. Menggunakannya menambah meteran ketakutan Lily.
-- **Gerbang progres:** area tertentu (basement) baru terbuka setelah jumlah bukti minimum terkumpul.
+- **Gerbang progres:** area tertentu (basement) baru terbuka setelah seluruh bukti dari area sebelumnya terkumpul **dan** simpulan analisis bernilai `benar` (lihat bagian 7.4).
 - **Analisis bukti:** pencocokan bukti ke kesimpulan; kesimpulan keliru tidak langsung game over, tetapi mengarahkan ke ending yang lebih buruk.
 - **Dua meteran** (lihat bagian 6.1).
 
@@ -167,10 +167,12 @@ Pada **tahun 2008**, di basement yang berfungsi sebagai area parkir, terjadi **k
 | 1. Briefing | Suhendra menjelaskan masalahnya. Zayn bertanya prosedural; Lily tampak tidak nyaman saat memegang brosur/foto hotel. |
 | 2. Lobi dan lantai atas | Gedung sepi, setengah lantai tertutup, listrik seadanya. Wawancara kru sisa (penjaga, mantan housekeeping) tentang penurunan operasional dan gangguan kecil yang makin sering. |
 | 3. Riset | Arsip hotel, catatan keluhan, calon pembeli yang mundur setelah survei malam, rekaman influencer yang berisi keanehan. |
-| 4. Basement parkir | Hawa berat terasa bagi Lily. Pusat gangguan mengarah ke ruang listrik. |
-| 5. Analisis bukti | Zayn menyusun temuan; pemain menyimpulkan entitas dan lokasi jangkarnya. |
+| 4. Analisis bukti | Zayn menyusun temuan; pemain menyimpulkan entitas dan lokasi jangkarnya di papan kasus. Simpulan `benar` membuka basement. |
+| 5. Basement parkir | Hawa berat terasa bagi Lily. Pusat gangguan mengarah ke ruang listrik; jangkar yang sudah disimpulkan dikonfirmasi di lokasi. |
 | 6. Penyelesaian | Akses ke ruang listrik (koordinasi dengan teknisi atau pemadaman terjadwal), penemuan jasad, lalu pilihan cara menghadapi arwah. |
 | 7. Penutup | Laporan kasus Zayn, lalu pesan/telepon pencairan bayaran dari koordinator. |
+
+**Urutan analisis sebelum basement (ditetapkan 2026-12-07, mengikuti implementasi):** babak 4 dan 5 di atas adalah urutan final. Basement berfungsi sebagai **konfirmasi simpul lokasi jangkar**, jadi pemain menyimpulkan lebih dulu di papan kasus, baru turun. Konsekuensi mekanik: gerbang basement mensyaratkan **seluruh bukti area riset terkumpul dan simpulan analisis bernilai `benar`** (lihat bagian 6 "Mekanik kunci"), bukan hanya jumlah bukti minimum. Tidak ada deadlock: simpulan `benar` hanya memakai bukti area riset, sehingga pemain yang mengumpulkan seluruh bukti area itu selalu bisa mencapai simpulan tersebut.
 
 ### 7.5 Rantai petunjuk (ditetapkan)
 
@@ -182,7 +184,7 @@ Diurutkan per babak; tiap butir menjadi satu bukti di berkas kasus dan bersama-s
 | 2. Lobi | Kru sisa bercerita: gangguan listrik makin sering sejak ±2008; sekitar waktu itu ada orang hilang di sekitar hotel dan kasusnya tidak pernah jelas | Kehilangan 2008 → arah "arwah" |
 | 3. Riset | Kotak arsip milik penjaga (buku tamu, berita koran 2008, DVR lama) yang tidak pernah dibuang | Identitas & hilangnya orang = **simpul jenis entitas** |
 | 3. Riset | Denah/renovasi basement: ruang listrik diakali di luar denah resmi | **Simpul lokasi jangkar** |
-| 4. Basement | Panel listrik rusak terus, karat, genangan, dan hawa apek di sekitar ruang listrik; Lily merasakan basement jauh lebih "berat" di titik itu, Zayn mencocokkannya dengan denah | Konfirmasi jangkar di lokasi |
+| 5. Basement | Panel listrik rusak terus, karat, genangan, dan hawa apek di sekitar ruang listrik; Lily merasakan basement jauh lebih "berat" di titik itu, Zayn mencocokkannya dengan denah | Konfirmasi jangkar di lokasi |
 
 **Catatan "aus" bukan "busuk" (ditetapkan):** ruang listrik tidak mengeluarkan bau bangkai — jasad sudah 15 tahun di sana. Yang ada adalah **karat, apek, dan anyir logam/karat listrik** yang wajar untuk ruang listrik lama terbengkalai. Bau busuk bangkai sengaja tidak dipakai; penemuan jasad ditangani tertahan dan penuh hormat (bagian 10).
 
@@ -351,3 +353,4 @@ Dokumen di `docs/` dirujuk dengan nama pendek. `PRODUCT.md`, `design-token.json`
 | 0.5 | 2026-11-29 | Operasional hotel: Suhendra mengurus sampai 2008, operasional menurun lalu berhenti; penghuni gedung kini "kru sisa" (penjaga + mantan staf). §5 dan §7.4 menyesuaikan; nama resepsionis di contoh ARCHITECT diganti |
 | 0.6 | 2026-11-29 | §7.5 rantai petunjuk ditetapkan (bukan Usulan): 5 butir per babak, menutup 2 simpul analisis; bukti bau busuk diganti karat/apek/anyir listrik; arsip dijelaskan sebagai kotak milik kru sisa |
 | 0.7 | 2026-11-30 | D0.1: keputusan dari `GOVERNANCE.md` masuk ke §15 (poin 7 lisensi kode GPL-3.0, poin 8 hosting GitHub); bagian "Masih terbuka" diperjelas batas lingkupnya — font masih asumsi (`MILESTONES.md` bagian 8), pertanyaan teknis ada di `ARCHITECT.md` bagian 13, lisensi cerita/aset terbuka (`GOVERNANCE.md` bagian 9.2), dan misteri canon ditegaskan bukan daftar terbuka. D0.2: rujukan §16 diverifikasi (salah tulis `GONERVANCE.md` sudah tidak ada sejak draf 0.3) dan dilengkapi `DESIGN.md`, `PRODUCT.md`, `LICENSE`, serta catatan bahwa `design-token.json` dan `LICENSE` berada di akar repositori |
+| 0.8 | 2026-12-07 | §7.4 alur babak disesuaikan dengan implementasi yang sudah rampung (keputusan pemilik): **babak 4 = Analisis bukti, babak 5 = Basement parkir** (sebelumnya terbalik). Alasan: basement berfungsi sebagai konfirmasi simpul lokasi jangkar, jadi pemain menyimpulkan di papan kasus lebih dulu; gate basement mensyaratkan seluruh bukti area riset **dan** simpulan `benar` (tanpa deadlock). §6 "Mekanik kunci" butir gerbang progres ikut disesuaikan (dari "jumlah bukti minimum" menjadi "seluruh bukti area sebelumnya + simpulan `benar`"), dan label babak pada tabel §7.5 diperbaiki (`5. Basement`). Tidak ada perubahan canon §7.1/§7.6 |

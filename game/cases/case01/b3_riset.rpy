@@ -6,7 +6,8 @@
 ## (`core/kronologi.rpy`); rendering `ui/screen_kronologi.rpy`.
 ##
 ## Sprite (D-55/D-56): hanya `spr_zayn_default` + `spr_lily_default`; keduanya
-## tampil, pembicara penuh, non-pembicara `*_pudar`. Tanpa transisi per baris.
+## tampil, pembicara penuh, non-pembicara `*_pudar`. Pergantian pembicara +
+## NPC memakai `with dissolve`; jendela dialog dijaga tetap terbuka.
 ##
 ## Rantai petunjuk (PRD §7.5, ditetapkan): **Riset memproduksi 2 bukti** di
 ## `c01_ruang_arsip` — `c01_arsip_hilang_2008` (simpul jenis entitas; ada orang
@@ -51,14 +52,14 @@ label c01_b3_riset:
 
     "Tangga belakang menuju ruang lama tempat penjaga menyimpan perkakas. Di sana, kotak arsip lusuh berisi buku tamu, salinan koran lama, kaset DVR, pembukuan kecil, denah hotel, dan catatan renovasi."
     "Sebagian halaman pudar; kertas kusut; pita kaset kering. Dari ketukan dengung lampu, seperti ruang ini tidak pernah sungguh-sungguh ditutup."
-    show spr_zayn_default as zayn at spr_zayn_kanan
-    show spr_lily_default as lily at spr_lily_kiri_pudar
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Kalau kotak arsip milik penjaga tidak pernah dibuang, kronologi pasti ada. Kita urutkan per waktu, jangan per kesan."
-    show spr_zayn_default as zayn at spr_zayn_kanan_pudar
-    show spr_lily_default as lily at spr_lily_kiri
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Banyak yang sudah pudar. Tapi mungkin justru urutannya yang penting."
-    show spr_zayn_default as zayn at spr_zayn_kanan
-    show spr_lily_default as lily at spr_lily_kiri_pudar
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Itu sebabnya kita mulai dari waktu, bukan dari yang paling kuat menakutkan."
 
     jump .kronologi
@@ -74,40 +75,40 @@ label .kronologi:
 
     if not evaluasi_kronologi(urutan_kronologi, KRONOLOGI_KUNCI):
         $ renpy.notify("Urutan kronologi keliru.")
-        show spr_zayn_default as zayn at spr_zayn_kanan_pudar
-        show spr_lily_default as lily at spr_lily_kiri
+        show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+        show spr_lily_default as lily at spr_lily_kiri with dissolve
         l "Ada yang masih salah urut."
-        show spr_zayn_default as zayn at spr_zayn_kanan
-        show spr_lily_default as lily at spr_lily_kiri_pudar
+        show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+        show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
         z "Kita ulangi. Cari kapan yang pertama terjadi, kapan berhenti, kapan kasus ini sampai pada kita."
         jump .kronologi
 
-    show spr_zayn_default as zayn at spr_zayn_kanan
-    show spr_lily_default as lily at spr_lily_kiri_pudar
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Kronologi cocok. Pertama bukan lampu mati; pertama adalah yang hilang tanpa jejak."
-    show spr_zayn_default as zayn at spr_zayn_kanan_pudar
-    show spr_lily_default as lily at spr_lily_kiri
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Jadi ini bukan sekadar hotel terkutuk."
-    show spr_zayn_default as zayn at spr_zayn_kanan
-    show spr_lily_default as lily at spr_lily_kiri_pudar
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Belum disebut apa pelakunya. Tapi korban, setidaknya, kini mendapat catatan yang meminta penguburan yang layak."
 
     "Di buku tamu dan salinan koran 2008 ada catatan ada orang hilang di sekitar hotel. Nama tidak tercatat jelas; kasusnya tidak pernah jelas. Pola ini mengarah pada arwah, bukan perkara pidana."
     $ temukan_bukti("c01_arsip_hilang_2008")
 
-    show spr_zayn_default as zayn at spr_zayn_kanan_pudar
-    show spr_lily_default as lily at spr_lily_kiri
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Dan hotel ini berbohong soal dindingnya."
-    show spr_zayn_default as zayn at spr_zayn_kanan
-    show spr_lily_default as lily at spr_lily_kiri_pudar
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Denah resmi tidak menyebutkan satu ruang listrik. Catatan renovasi menunjukkan hotel lama diakali di luar denah itu."
     $ temukan_bukti("c01_denah_ruang_listrik")
 
-    show spr_zayn_default as zayn at spr_zayn_kanan_pudar
-    show spr_lily_default as lily at spr_lily_kiri
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Ruang listrik di basement... memang tidak pernah masuk di peta."
-    show spr_zayn_default as zayn at spr_zayn_kanan
-    show spr_lily_default as lily at spr_lily_kiri_pudar
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Cukup untuk membuka basement. Bukan untuk mengatakan apa yang di sana."
 
     $ c01_ruang_arsip_diperkenalkan = True

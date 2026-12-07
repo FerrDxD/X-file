@@ -52,6 +52,9 @@ init python:
 
 
 label c01_b4_basement:
+    if c01_basement_selesai:
+        jump .selesai
+
     if c01_basement_diperkenalkan:
         jump .denah
 
@@ -155,5 +158,12 @@ label .listrik:
     $ c01_basement_selesai = True
 
 label .selesai:
+    ## Setelah area 4 selesai, story otomatis melanjutkan ke penyelesaian kasus
+    ## (M9.8 b6): percakapan dengan Suhendra lagi, laporan + kesimpulan Zayn,
+    ## pilihan pengaruhi ending. Hanya sekali (flag `c01_kasus_selesai`).
+    if c01_basement_selesai and not c01_kasus_selesai:
+        call c01_b6_penyelesaian
+        return
+
     "Kami meninggalkan ruang listrik seperti yang ditemukan. Jangkarnya pasti; sisanya adalah menyimpulkan dan memutuskan cara menghadapinya."
     return

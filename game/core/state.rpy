@@ -28,8 +28,12 @@ default c01_ruang_arsip_diperkenalkan = False
 default c01_basement_diperkenalkan = False
 
 ## Flag konten kasus 1: scene basement selesai (jangkar terkonfirmasi di lokasi).
-## Cadangan gerbang penyelesaian (M9.8); tidak dipakai gerbang apa pun saat ini.
+## Membuka basement memicu penyelesaian kasus 1 otomatis (`c01_b6_penyelesaian`).
 default c01_basement_selesai = False
+
+## Flag konten kasus 1: scene penyelesaian kasus 1 (b6) sudah dijalankan;
+## ending dipilih + dicatat. Mencegah penyelesaian diulang.
+default c01_kasus_selesai = False
 
 ## Hasil dari cek_ambang(); hanya dibaca oleh pemanggil (ARCHITECT 7.10).
 default status_rasio = "normal"

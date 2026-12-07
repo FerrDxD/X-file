@@ -114,6 +114,7 @@ init python:
         "jalankan_uji_kronologi",
         "jalankan_uji_analisis",
         "jalankan_uji_basement",
+        "jalankan_uji_penyelesaian",
     )
 
     def jalankan_semua_uji():

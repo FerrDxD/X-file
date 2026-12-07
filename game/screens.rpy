@@ -217,6 +217,15 @@ screen say(who, what):
 
                 if who is not None:
 
+                    ## Pelat nama = tab dengan sisi ATAS terbuka (permintaan
+                    ## pemilik, 2026-12-07): garis kiri, kanan, dan bawah saja,
+                    ## sehingga pelat menyatu dengan garis atas kotak dialog
+                    ## seperti tab arsip, bukan kotak yang mengambang.
+                    ##
+                    ## Sisi atas dibuat terbuka lewat padding `namebox` yang
+                    ## asimetris (0 di atas). Isi pelat menutupi pita warna di
+                    ## belakangnya, jadi yang tampak hanya garis di sisi yang
+                    ## padding-nya bukan 0.
                     window:
                         id "namebox"
                         style "namebox"
@@ -298,6 +307,9 @@ style dialog_isi is frame:
     xfill True
     yfill True
 
+## Pelat nama: tab dengan sisi atas terbuka. Padding atas 0 berarti tidak ada
+## pita garis di atas kertas, sehingga pelat menyatu dengan garis atas kotak
+## dialog; kiri, kanan, dan bawah tetap bergaris.
 style namebox:
     xpos gui.name_xpos
     xanchor gui.name_xalign
@@ -306,10 +318,11 @@ style namebox:
     ysize gui.namebox_height
 
     background TOKEN_PRIMITIVE_COLOR_INK__400
-    padding (NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI)
+    padding (NAMEPLATE_GARIS_TEPI, 0, NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI)
 
-## Isi pelat nama. Padding 8px tinggal di sini; `style namebox` yang memuat
-## garis tepi, jadi total inset = garis + 8px.
+## Isi pelat nama. Padding 8px di keempat sisi. Karena sisi atas tidak bergaris,
+## teks berjarak 8px dari garis atas kotak dialog (sebelumnya 10px); pelat jadi
+## 2px lebih pendek, bukan perubahan rancangan.
 style namebox_isi is frame:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]),

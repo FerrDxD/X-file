@@ -45,18 +45,22 @@ screen kronologi(items, judul="Susun kronologi"):
                 for item in items:
                     ## Bingkai kartu dari token tanpa aset; bingkai + kertas
                     ## terpisah supaya ada kedalaman (tanpa shadow).
-                    frame:
-                        background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
-                        padding (2, 2)
-                        xsize 360
-                        ysize 180
-                        xalign 0.5
+                    ##
+                    ## Perbaikan 2026-12-07: bingkai dulu duduk di LUAR tombol
+                    ## (frame pembungkus), jadi warnanya tidak pernah ikut
+                    ## keadaan - hover hanya menggeser isi kertas dari
+                    ## PAPER_ELEVATED #F7F3EA ke PAPER #EFE8D8 (1.10:1, tak
+                    ## terasa) dan kartu yang sudah dipakai memakai isi yang
+                    ## sama persis dengan kartu yang masih bisa diklik.
+                    ## Sekarang tombolnya sendiri yang memuat bingkai.
+                    button:
+                        style "kronologi_card"
+                        action SetVariable(
+                            "kronologi_urutan", kronologi_urutan + [item["id"]])
+                        sensitive item["id"] not in kronologi_urutan
 
-                        button:
-                            style "kronologi_card"
-                            action SetVariable(
-                                "kronologi_urutan", kronologi_urutan + [item["id"]])
-                            sensitive item["id"] not in kronologi_urutan
+                        frame:
+                            style "kronologi_card_kertas"
 
                             vbox:
                                 spacing 6
@@ -144,14 +148,37 @@ style kronologi_help is gui_text:
     xalign 0.5
     text_align 0.5
 
+## Bingkai kartu membawa keadaan (perbaikan 2026-12-07). Bingkai 2px dulu
+## berada di luar tombol, sehingga tidak pernah ikut berubah: hover hanya
+## menggeser isi kertas PAPER_ELEVATED #F7F3EA -> PAPER #EFE8D8 = 1.10:1
+## (praktis tak terasa di teka-teki yang seluruh interaksinya mengklik kartu),
+## dan kartu yang sudah dipakai (insensitive) memakai isi yang sama persis
+## dengan kartu yang masih bisa diklik. Pola lapis-luar-garis yang sama dengan
+## dialog_garis (screens.rpy) dan analisis_slot_tombol:
+##   bisa dipakai  PAPER_BORDER #C4B79B - 1.62:1 lawan kertas layar
+##   kena kursor   AMBER__700  #92400E - 5.81:1, aksen "kartu ini bisa diambil"
+##   sudah dipakai PAPER       #EFE8D8 - menyatu dengan layar, kartu turun rata
+## Isi kartu sengaja tetap PAPER_ELEVATED di semua keadaan: warna teks judul
+## (amber 6.40:1) dan isi (ink600 8.24:1) jadi tidak pernah berubah
+## keterbacaannya hanya karena kartu disorot atau sudah dipakai.
+##
+## `xsize`/`ysize` di sini 360x180 (bingkai), isi 356x176 - angka yang sama
+## dengan bingkai pembungkus yang lama, jadi posisi kartu di layar tidak
+## bergeser. Padding teks pindah ke `kronologi_card_kertas` (14,12).
 style kronologi_card is button:
-    xsize 356
-    ysize 176
-    xpadding 14
-    ypadding 12
+    xsize 360
+    ysize 180
+    xalign 0.5
+    padding (2, 2, 2, 2)
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    hover_background Solid(TOKEN_PRIMITIVE_COLOR_AMBER__700)
+    insensitive_background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
+
+style kronologi_card_kertas is frame:
     background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
-    hover_background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
-    insensitive_background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
+    padding (14, 12, 14, 12)
+    xfill True
+    yfill True
 
 style kronologi_card_title is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER

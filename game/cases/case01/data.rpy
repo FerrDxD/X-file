@@ -26,10 +26,17 @@ init python:
                syarat=lambda: c01_lantai_atas_selesai)
 
     ## Pembukaan progresif M9.6 (disetujui pemilik proyek 2026-12-07): basement
-    ## (area 4) hanya muncul setelah semua bukti ruang arsip terkumpul. Posisi
-    ## kiri-atas (560,120): tidak menabrak stempel/ponsel/perkamen di papan.
+    ## (area 4) hanya muncul setelah semua bukti ruang arsip terkumpul.
+    ## Tambahan 2026-12-07 (permintaan pemilik): basement hanya terbuka ketika
+    ## **kesimpulan benar** — `hasil_analisis["c01"] == "benar"`; syaratnya
+    ## bukan hanya menyelesaikan area 3. Tidak ada deadlock: kombinasi `benar`
+    ## hanya memakai bukti ruang arsip (`c01_arsip_hilang_2008`,
+    ## `c01_denah_ruang_listrik`), jadi kesimpulan `benar` otomatis berarti
+    ## semua bukti area 3 terkumpul. Syarat area3 tetap disertakan agar kuat.
+    ## Posisi kiri-atas (560,120): tidak menabrak stempel/ponsel/perkamen di papan.
     def_lokasi("c01_basement", "Basement B1", "c01_b4_basement", (560, 120),
-               syarat=lambda: semua_bukti_lokasi("c01_ruang_arsip"))
+               syarat=lambda: semua_bukti_lokasi("c01_ruang_arsip")
+                              and hasil_analisis.get("c01") == "benar")
 
 
     def_bukti(

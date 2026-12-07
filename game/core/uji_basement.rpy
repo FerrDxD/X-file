@@ -46,6 +46,41 @@ init python:
             id_panel = [b["id"] for b in BASEMENT_PANEL]
             u.cek("listrik: kunci memakai tiap panel tepat sekali",
                   sorted(kunci) == sorted(id_panel))
+
+            ## --- Gate pembukaan basement di papan (pemilik 2026-12-07) ---
+            ## Hanya muncul bila semua bukti area 3 terkumpul DAN kesimpulan
+            ## `benar` (`hasil_analisis["c01"]`); bukan hanya menyelesaikan
+            ## area 3. State di-snapshot Uji.simpan()/pulihkan().
+            def _ids_lokasi():
+                return [l["id"] for l in daftar_lokasi()]
+
+            area3 = [id for id, b in BUKTI.items()
+                     if b["lokasi"] == "c01_ruang_arsip"]
+            for id in area3:
+                bukti_ditemukan.discard(id)
+            hasil_analisis.pop("c01", None)
+            u.cek("gate: kosong tertutup", "c01_basement" not in _ids_lokasi())
+
+            bukti_ditemukan.update(area3)
+            u.cek("gate: area3 saja tertutup",
+                  "c01_basement" not in _ids_lokasi())
+
+            hasil_analisis["c01"] = "salah"
+            u.cek("gate: kesimpulan salah tertutup",
+                  "c01_basement" not in _ids_lokasi())
+
+            hasil_analisis["c01"] = "sebagian"
+            u.cek("gate: kesimpulan sebagian tertutup",
+                  "c01_basement" not in _ids_lokasi())
+
+            hasil_analisis["c01"] = "benar"
+            u.cek("gate: area3 + kesimpulan benar terbuka",
+                  "c01_basement" in _ids_lokasi())
+
+            if area3:
+                bukti_ditemukan.discard(area3[0])
+                u.cek("gate: area3 tak lengkap + kesimpulan benar tertutup",
+                      "c01_basement" not in _ids_lokasi())
         finally:
             u.pulihkan()
         return u.laporan()

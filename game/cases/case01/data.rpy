@@ -1,8 +1,13 @@
 ## Data kasus 1 (M9.1/M9.4). Diisi saat init (prioritas 0) supaya registry dan
 ## fungsi def_* dari core (init -40) sudah siap. Tidak diubah saat runtime.
 ##
-## Isi: bukti, hotspot, firasat, dan lokasi papan navigasi. Analisis menyusul
-## di M9.7.
+## Isi: bukti, hotspot, firasat, analisis, dan lokasi papan navigasi.
+##
+## Analisis (M9.7, diisi 2026-12-07; permintaan pemilik "analisis & simpulan
+## bisa diklik"): dua slot simpulan mengikuti PRD §7.5 — **Jenis Entitas** dan
+## **Lokasi Jangkar**. Mekaniknya sudah ada di core/deduction.rpy (M7) dan
+## ui/screen_analisis.rpy; data di bawah yang membuat buku Analisis di papan
+## aktif (sensitive `kasus in ANALISIS`, lihat core/navigation.rpy).
 
 init python:
     ## Lokasi papan navigasi. Posisi = koordinat 1920x1080 untuk polaroid 360x300.
@@ -51,6 +56,42 @@ init python:
         "dan hawa berat mengarah ke lokasi jangkar di basement; tidak dijawab "
         "apa yang ada di dalamnya.",
         "c01_ruang_arsip")
+
+    ## Analisis kasus 1 (PRD §7.5; mekanik core/deduction.rpy M7, layar
+    ## ui/screen_analisis.rpy). Dua simpul:
+    ##   - Jenis Entitas  -> arwah gentayangan terikat jasad.
+    ##   - Lokasi Jangkar -> basement, mengarah ke ruang listrik.
+    ## `benar` = kombinasi yang dinilai benar (ending baik tersedia).
+    ## `sebagian` = satu simpul tepat, satu mundur ke bukti lebih lemah
+    ## (ending netral). Kombinasi lain dinilai `salah` (penalti rasionalitas).
+    ## Canon: pelaku tak diketahui; identitas korban tak ditelusuri; cara jasad
+    ## berada di ruang listrik tak dijelaskan — bukti pun tidak menutup itu.
+    def_analisis(
+        "c01",
+        [
+            ("Jenis Entitas", ["c01_arsip_hilang_2008", "c01_kehilangan_2008"]),
+            ("Lokasi Jangkar", ["c01_denah_ruang_listrik"]),
+        ],
+        ## Benar: entitas dari arsip orang hilang 2008 (bukan perkara pidana);
+        ## jangkar dari denah ruang listrik diakali di basement.
+        {
+            "Jenis Entitas": "c01_arsip_hilang_2008",
+            "Lokasi Jangkar": "c01_denah_ruang_listrik",
+        },
+        ## Sebagian: jangkar tepat tapi entitas hanya dari cerita kru lobi;
+        ## atau entitas tepat tapi jangkar mundur ke buku keluhan (gejala, bukan
+        ## lokasi jangkar).
+        [
+            {
+                "Jenis Entitas": "c01_kehilangan_2008",
+                "Lokasi Jangkar": "c01_denah_ruang_listrik",
+            },
+            {
+                "Jenis Entitas": "c01_arsip_hilang_2008",
+                "Lokasi Jangkar": "c01_keluhan_tamu",
+            },
+        ],
+    )
 
     def_hotspot("c01_lobi", "buku_keluhan", (420, 610, 260, 140), "c01_lobi_buku_keluhan")
     def_hotspot("c01_lobi", "penjaga", (900, 560, 380, 200), "c01_lobi_penjaga")

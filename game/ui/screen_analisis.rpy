@@ -39,23 +39,33 @@ screen analisis(kasus):
 
                 for nama, _wajib in ANALISIS[kasus]["slots"]:
                     $ terpilih = bukti_slot(nama)
+                    ## Garis tepi membawa status slot (perbaikan 2026-12-07):
+                    ## bidang SURFACE di atas latar BACKGROUND cuma 1.08:1, dan
+                    ## selected SURFACE_ELEVATED hanya 1.04:1 di atas bidang
+                    ## diam - "slot aktif" praktis tak bisa dibedakan. Isi
+                    ## dipindah ke lapis dalam (analisis_slot_isi), pola sama
+                    ## dengan dialog_garis di screens.rpy; garisnya yang
+                    ## berubah warna saat aktif.
                     button:
                         style "analisis_slot_tombol"
                         selected (analisis_slot_aktif == nama)
                         action PilihSlot(nama)
 
-                        vbox:
-                            spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
+                        frame:
+                            style "analisis_slot_isi"
 
-                            text _(nama):
-                                style "analisis_slot_nama"
+                            vbox:
+                                spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
-                            if terpilih is not None:
-                                text BUKTI[terpilih]["judul"] substitute False:
-                                    style "analisis_pilihan_slot"
-                            else:
-                                text _("(belum dipilih)"):
-                                    style "analisis_slot_kosong"
+                                text _(nama):
+                                    style "analisis_slot_nama"
+
+                                if terpilih is not None:
+                                    text BUKTI[terpilih]["judul"] substitute False:
+                                        style "analisis_pilihan_slot"
+                                else:
+                                    text _("(belum dipilih)"):
+                                        style "analisis_slot_kosong"
 
             ## Pilihan bukti: hanya bukti milik pemain (daftar_berkas, M3).
             ## Aktif hanya bila ada slot aktif.
@@ -120,12 +130,33 @@ style analisis_judul is gui_text:
 ## Sorotan slot aktif memakai properti selected_idle_background (mekanisme
 ## status tombol SDK 8.5.3), bukan gaya "<base>_selected" yang tidak dikenal
 ## mesin (temuan tinjauan M7 minor 5).
+##
+## Perbaikan 2026-12-07: bidang slot SURFACE #14161A di atas latar analisis
+## BACKGROUND #0B0C0E hanya 1.08:1, dan sorotan lamanya (SURFACE_ELEVATED
+## #1E2128) cuma 1.04:1 di atas bidang diam - slot aktif tak bisa dibedakan
+## dari slot lain. Sekarang garis tepi yang membawa status: diam INK__600
+## #434856 (2.14:1 lawan #0B0C0E, terbaca sebagai bidang), aktif INK__400
+## #8B92A3 (5.81:1). Isi pindah ke lapis dalam `analisis_slot_isi` - pola
+## bingkai tanpa aset yang sama dengan dialog_garis (screens.rpy) dan
+## peringatan_kartu_garis. Garis ini juga yang membuat bidang slot terlihat
+## sebagai bidang, bukan teks telanjang di atas latar gelap.
 style analisis_slot_tombol is button:
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
-    selected_idle_background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
-    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]), int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
+    background TOKEN_PRIMITIVE_COLOR_INK__600
+    selected_idle_background TOKEN_PRIMITIVE_COLOR_INK__400
+    padding (2, 2, 2, 2)
     xsize 400
-    ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+
+## Isi slot. `yminimum`, bukan `ysize`: isi slot selalu dua baris (nama slot
+## 24px + judul bukti atau "(belum dipilih)" 24px, jarak 4px) sekitar 62px,
+## lebih tinggi dari target sentuh 48px - dengan `ysize 48` teksnya melimpah
+## keluar bidang. `yminimum` tetap menjaga target sentuh minimum sekaligus
+## membiarkan bidang tumbuh mengikuti isinya.
+style analisis_slot_isi is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]),
+             int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
+    xfill True
 
 style analisis_slot_nama is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI

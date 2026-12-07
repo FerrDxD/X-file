@@ -82,10 +82,7 @@ berkas-mistis/
 │   │   ├── comms.rpy              # telepon/pesan teks koordinator IHM
 │   │   ├── endings.rpy            # ending, laporan kasus, persistent
 │   │   ├── fx.rpy                 # transform ATL: lampu berkedip, getar, blackout
-│   │   ├── uji_kerangka.rpy       # kerangka uji internal (BUKAN kontrak 7.10)
-│   │   ├── uji_m2.rpy … uji_m8.rpy # uji logika mesin per milestone (dev-only)
 │   │   ├── kronologi.rpy          # mekanik susun kronologi (M9.5) + evaluasi murni
-│   │   ├── uji_kronologi.rpy      # uji evaluasi kronologi (dev-only)
 │   │
 │   ├── ui/
 │   │   ├── tokens.rpy             # DIHASILKAN dari design-token.json
@@ -522,7 +519,8 @@ init python:
 | Jenis | Cara |
 |---|---|
 | Lint | Jalankan Ren'Py lint secara rutin |
-| Uji logika mesin | `call uji_mN` per milestone, atau `call uji_semua` untuk menjalankan seluruhnya sekaligus (kerangka bersama: `core/uji_kerangka.rpy`; hanya aktif saat `config.developer`) |
+| Uji logika mesin | **Dihapus 2026-12-07 atas permintaan pemilik** (game rampung): berkas `core/uji_*.rpy` beserta kerangka `uji_kerangka.rpy`, registry `UJI_MILESTONE`, dan label `uji_semua` tidak ada lagi di repo. Riwayat pengujian per milestone tetap tersimpan di git log dan tercatat sebagai riwayat di `MILESTONES.md`. Pengujian kini manual: jalur lengkap menuju 3 ending di Launcher/HP |
+| Verifikasi cepat saat mengubah kode | `lint` (bukti dari `log.txt`, bukan status keluar) lalu jalankan jalur yang diubah secara manual di Launcher |
 | Debug | Konsol dev (Shift+O) dan menu debug yang aktif hanya saat `config.developer` |
 | Jalur lengkap | Selesaikan kasus 1 menuju masing-masing dari 3 ending |
 | Meteran | Uji ambang dan pemicu ending buruk |
@@ -572,6 +570,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.23 | 2026-12-07 | **`PRD.md` §7.4 disesuaikan dengan implementasi** (keputusan pemilik, rev PRD 0.8): analisis bukti menjadi babak 4 dan basement babak 5, gerbang basement = seluruh bukti area riset + simpulan `benar`; pohon berkas §4 dan tabel pengujian §11.2 ikut diperbarui. **Seluruh berkas uji internal dihapus** atas permintaan pemilik (game rampung): `core/uji_kerangka.rpy`, `uji_m2`…`uji_m8`, `uji_kronologi`, `uji_analisis`, `uji_basement`, `uji_penyelesaian`, `uji_penutup` + `.rpyc` — tidak ada lagi `UJI_MILESTONE` maupun label `uji_semua`; tidak ada kode lain yang merujuknya (diverifikasi dengan pencarian). Pengujian sejak sini manual: `lint` + jalur yang diubah di Launcher/HP. |
 | 0.22 | 2026-12-07 | Penutupan M9 (keputusan pemilik): **M9.7 `b5_analisis` ditutup sebagai "tercakup oleh papan"** — babak analisis kasus 1 tetap hidup sebagai layar (`core/navigation.rpy` `PAPAN_ANALISIS` → `ui/screen_analisis.rpy` → `def_analisis("c01")`), tanpa `cases/case01/b5_analisis.rpy`, supaya `core/navigation` tidak perlu tahu urusan kasus. **Uji runtime tiga ending lengkap** (keputusan pemilik): alur `c01_b6_penyelesaian` → `screen laporan` → `c01_b7_percakapan` dijalankan headless untuk pilihan pemakaman (`c01_baik`), pengusiran (`c01_netral`), dan tutup kasus (`c01_buruk`) — semuanya lolos tanpa `errors.txt`, sehingga kriteria "kasus bisa dimainkan sampai 3 ending" terpenuhi di tingkat runtime. |
 | 0.21 | 2026-12-07 | Penutup kasus 1 (M9.9, `b7_penutup`): setelah `call screen laporan` di b6, `c01_b7_penutup` menampilkan **layar hitam tanpa sprite, hanya dialog** (Solid `INK__950`, sama seperti prolog b0) berisi percakapan telepon koordinator dengan Zayn dan Lily, mencabang pada `laporan_terakhir["ending"]`; lalu `renpy.full_restart()` → **kembali ke menu utama**. Label dipisah (`c01_b7_percakapan` isi / `c01_b7_penutup` pembungkus) agar uji tidak mengakhiri sesi. **API baru `core/comms.rpy`**: `mulai_panggilan`/`akhiri_panggilan`/`bicara_telepon` (indikator `screen panggilan` ditahan sekali per percakapan, tidak berkedip). `uji_penutup` terdaftar `UJI_MILESTONE`; `lint` + `uji_semua` Total gagal 0; uji runtime percakapan tanpa `errors.txt`. |
 | 0.20 | 2026-12-07 | Penyelesaian kasus 1 (M9.8, `b6_penyelesaian`): **setelah area 4 selesai cerita otomatis melanjutkan** — `c01_b4_basement` guard `if c01_basement_selesai: jump .selesai`, `.selesai` memanggil `c01_b6_penyelesaian` bila `c01_basement_selesai and not c01_kasus_selesai`; flag baru `c01_kasus_selesai` (`state.rpy`). Scene: percakapan Suhendra lagi (NPC, pola `pembicara`), laporan + kesimpulan Zayn dari `hasil_analisis`, `menu:` tiga `cara` (`pemakaman`/`pengusiran`/`tutup`) yang memengaruhi ending, `selesaikan_kasus` + `call screen laporan`. Ending `c01_baik`/`c01_netral`/`c01_buruk` didaftarkan di konten kasus (id stabil). Uji `uji_penyelesaian` terdaftar `UJI_MILESTONE`; `lint` + `uji_semua` Total gagal 0. Melanjutkan rev 0.19; **catatan canon PRD §7.4 (basement 4 sebelum analisis 5) masih perlu keputusan pemilik**. |

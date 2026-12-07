@@ -195,14 +195,37 @@ screen say(who, what):
     window:
         id "window"
 
-        if who is not None:
+        ## Garis tepi kotak dialog (perbaikan 2026-12-07). Semua latar adegan
+        ## sementara memakai permukaan gelap dari ramp yang sama dengan kotak
+        ## dialog, sehingga kotaknya tak terlihat: latar b1_briefing dan
+        ## b4_basement juga #14161A (1.00:1 - kotak "hilang", keluhan pemilik),
+        ## b0/b7 #0B0C0E (1.08:1), b2/b3/b6 #1E2128 (1.12:1). Tidak ada nilai
+        ## di ramp ini yang bisa membedakan isi kotak dari latar hanya lewat
+        ## warna isi, jadi kotak diberi garis tepi.
+        ##
+        ## Polanya sama dengan peringatan_kartu_garis (screen_peringatan.rpy) dan
+        ## kronologi: lapis luar berwarna garis, lapis dalam berwarna isi. Garis
+        ## memakai ink400 #8B92A3, bukan border #2C303A: #2C303A hanya 1.37:1
+        ## lawan #14161A (terukur, alasan yang sama dengan meteran_track di
+        ## screen_meters.rpy), sedangkan ink400 5.81:1 lawan #14161A, 5.17:1
+        ## lawan #1E2128, dan 6.27:1 lawan #0B0C0E - terbaca di semua latar.
+        frame:
+            style "dialog_garis"
 
-            window:
-                id "namebox"
-                style "namebox"
-                text who id "who"
+            frame:
+                style "dialog_isi"
 
-        text what id "what"
+                if who is not None:
+
+                    window:
+                        id "namebox"
+                        style "namebox"
+
+                        frame:
+                            style "namebox_isi"
+                            text who id "who"
+
+                text what id "what"
 
 
     ## Jika ada gambar di sisi, tampilkan di atas text. Jangan tampilkan di
@@ -227,13 +250,42 @@ style namebox_label is say_label
 ## Kotak dialog dan kotak nama: gambar gui/textbox.png dan gui/namebox.png
 ## diganti warna token (permukaan gelap) sebagai placeholder; tekstur kertas
 ## berkas kasus datang dengan aset M10.
+##
+## `style window` tetap memuat warna isi kotak dialog, karena jendela kosong
+## yang dibuat mesin (preferensi "show_empty_window") dan layar input memakai
+## gaya ini tanpa lewat `screen say`. Garis tepi dipasang di dalam `screen say`
+## (dialog_garis + dialog_isi), mengikuti pola peringatan_kartu_garis.
 style window:
     xalign 0.5
     xfill True
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    background Solid(TOKEN_COMPONENT_DIALOG_BOX_BG)
+
+## Ketebalan garis tepi kotak dialog dan pelat nama. Tidak ada token ketebalan
+## garis - angka ini ditandai seperti PERINGATAN_GARIS_TEPI dan padding
+## meteran_track. 2px untuk kotak dialog (1920px lebar; harus terbaca di semua
+## latar adegan), 1px untuk pelat nama (elemen kecil di dalam kotak).
+define DIALOG_GARIS_TEPI = 2
+define NAMEPLATE_GARIS_TEPI = 1
+
+## Lapis luar kotak dialog: warnanya garis tepi. Lihat catatan kontras di
+## screen say (ink400 5.81:1 lawan isi kotak; border #2C303A hanya 1.37:1).
+style dialog_garis is frame:
+    background TOKEN_PRIMITIVE_COLOR_INK__400
+    padding (DIALOG_GARIS_TEPI, DIALOG_GARIS_TEPI, DIALOG_GARIS_TEPI, DIALOG_GARIS_TEPI)
+    xfill True
+    yfill True
+
+## Lapis dalam kotak dialog: warna isi. padding 0 wajib - `style frame` mewarisi
+## padding gui.frame_borders (6px), dan tanpa ini posisi teks dialog
+## (gui.dialogue_xpos/ypos) bergeser dari rancangan.
+style dialog_isi is frame:
+    background Solid(TOKEN_COMPONENT_DIALOG_BOX_BG)
+    padding (0, 0, 0, 0)
+    xfill True
+    yfill True
 
 style namebox:
     xpos gui.name_xpos
@@ -242,9 +294,15 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
+    background TOKEN_PRIMITIVE_COLOR_INK__400
+    padding (NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI)
+
+## Isi pelat nama. Padding 8px pindah ke sini dari `style namebox` (yang sekarang
+## memuat garis tepi); total inset bertambah 1px, bukan perubahan rancangan.
+style namebox_isi is frame:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
-    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-    ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]),
+             int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
 
 style say_label:
     properties gui.text_properties("name", accent=True)

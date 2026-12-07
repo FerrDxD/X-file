@@ -55,10 +55,17 @@ screen pesan():
 screen panggilan(pengirim="koordinator"):
     zorder 100
 
+    ## Garis tepi (perbaikan 2026-12-07): isi #1E2128 sama dengan latar adegan
+    ## b2/b3/b6 yang memakai INK__800 = #1E2128 (1.00:1), jadi indikator ini
+    ## hilang di adegan-adegan itu. Pola sama dengan dialog_garis di screens.rpy.
     frame:
-        style "panggilan_frame"
-        text label_percakapan("telepon", pengirim) substitute False:
-            style "panggilan_teks"
+        style "panggilan_garis"
+
+        frame:
+            style "panggilan_frame"
+
+            text label_percakapan("telepon", pengirim) substitute False:
+                style "panggilan_teks"
 
 
 style pesan_frame is frame:
@@ -84,11 +91,15 @@ style pesan_isi is gui_text:
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
     color TOKEN_SEMANTIC_COLOR_FOREGROUND
 
-style panggilan_frame is frame:
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+style panggilan_garis is frame:
+    background TOKEN_PRIMITIVE_COLOR_INK__400
+    padding (1, 1, 1, 1)
     xalign 0.5
     yalign 0.0
     yoffset 64
+
+style panggilan_frame is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
     ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
 

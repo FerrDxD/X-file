@@ -8,7 +8,7 @@
 | **Platform MVP** | Web browser (HTML5) di itch.io, bisa dimainkan di PC dan HP |
 | **Bahasa** | Indonesia |
 | **Cakupan dokumen** | MVP (1 kasus penuh) + arah pasca-MVP |
-| **Status** | Draf 0.8 — §7.4 alur babak disesuaikan dengan implementasi rampung (analisis bukti sebelum basement, gerbang basement = seluruh bukti area riset + simpulan `benar`) |
+| **Status** | Draf 0.9 — §7.6 mencatat jalur menghentikan kasus lewat ponsel (`c01_menyerah`, tanpa laporan/pencairan) sebagai keputusan pemilik; §7.4 tetap seperti rev 0.8 |
 | **Tanggal** | 2026-11-30 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran awal yang belum diputuskan pemilik proyek dan boleh diubah. Semua yang tidak bertanda adalah keputusan yang sudah ditetapkan.
@@ -200,6 +200,8 @@ Diurutkan per babak; tiap butir menjadi satu bukti di berkas kasus dan bersama-s
 
 Semua ending ditutup dengan laporan kasus Zayn dan pesan dari koordinator. Siapa pelaku dan siapa korban dibiarkan menjadi pertanyaan terbuka.
 
+**Jalur menghentikan kasus (ditambahkan 2026-12-08 atas permintaan pemilik).** Pemain dapat menekan ponsel di papan kapan saja untuk melapor bahwa IHM tidak bisa menangani kasus. Setelah konfirmasi, jalur ini mencatat ending tersendiri `c01_menyerah` dan **tidak** memakai laporan kasus maupun pencairan: koordinator menyatakan kasus dihentikan, bukan diselesaikan, dan tidak ada pembayaran. Tiga ending di atas tetap berlaku untuk kasus yang diselesaikan; jalur ini adalah cara keluar lebih awal, bukan ending keempat dari penyelesaian.
+
 ## 8. Persyaratan Fungsional
 
 Prioritas: **M** = Must, **S** = Should, **C** = Could.
@@ -354,3 +356,4 @@ Dokumen di `docs/` dirujuk dengan nama pendek. `PRODUCT.md`, `design-token.json`
 | 0.6 | 2026-11-29 | §7.5 rantai petunjuk ditetapkan (bukan Usulan): 5 butir per babak, menutup 2 simpul analisis; bukti bau busuk diganti karat/apek/anyir listrik; arsip dijelaskan sebagai kotak milik kru sisa |
 | 0.7 | 2026-11-30 | D0.1: keputusan dari `GOVERNANCE.md` masuk ke §15 (poin 7 lisensi kode GPL-3.0, poin 8 hosting GitHub); bagian "Masih terbuka" diperjelas batas lingkupnya — font masih asumsi (`MILESTONES.md` bagian 8), pertanyaan teknis ada di `ARCHITECT.md` bagian 13, lisensi cerita/aset terbuka (`GOVERNANCE.md` bagian 9.2), dan misteri canon ditegaskan bukan daftar terbuka. D0.2: rujukan §16 diverifikasi (salah tulis `GONERVANCE.md` sudah tidak ada sejak draf 0.3) dan dilengkapi `DESIGN.md`, `PRODUCT.md`, `LICENSE`, serta catatan bahwa `design-token.json` dan `LICENSE` berada di akar repositori |
 | 0.8 | 2026-12-07 | §7.4 alur babak disesuaikan dengan implementasi yang sudah rampung (keputusan pemilik): **babak 4 = Analisis bukti, babak 5 = Basement parkir** (sebelumnya terbalik). Alasan: basement berfungsi sebagai konfirmasi simpul lokasi jangkar, jadi pemain menyimpulkan di papan kasus lebih dulu; gate basement mensyaratkan seluruh bukti area riset **dan** simpulan `benar` (tanpa deadlock). §6 "Mekanik kunci" butir gerbang progres ikut disesuaikan (dari "jumlah bukti minimum" menjadi "seluruh bukti area sebelumnya + simpulan `benar`"), dan label babak pada tabel §7.5 diperbaiki (`5. Basement`). Tidak ada perubahan canon §7.1/§7.6 |
+| 0.9 | 2026-12-08 | §7.6 mendapat **jalur menghentikan kasus** (keputusan pemilik): ponsel di papan dapat ditekan kapan saja untuk melapor bahwa IHM tidak bisa menangani kasus. Jalur ini dicatat sebagai ending `c01_menyerah`, **tanpa** laporan penyelesaian dan **tanpa** pencairan bayaran; tiga ending penyelesaian tetap berlaku dan urutan babak §7.4 tidak berubah |

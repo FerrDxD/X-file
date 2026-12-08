@@ -2,6 +2,12 @@
 ## gelembung chat. Nyaman di layar kecil: viewport bisa digulir lewat mouse,
 ## sentuhan, dan keyboard; tombol tutup berukuran sentuh (pola M3, 64px).
 ##
+## Sejak 2026-12-08 layar ini TIDAK lagi dibuka dari papan: ponsel membuka
+## konfirmasi menyerah (`screen_konfirmasi_menyerah.rpy`) lalu jalur
+## `c01_b8_menyerah`. Layar dipertahankan karena `riwayat_pesan` masih dipakai
+## prolog dan indikator panggilan; tidak ada pemanggil lain.
+
+##
 ## Semua teks yang berasal dari data konten (pengirim, isi pesan) tampil dengan
 ## substitute False lewat nama_tampil() — tanpa interpolasi aktif (temuan
 ## tinjauan M6; konsisten dengan pola bukti M3).

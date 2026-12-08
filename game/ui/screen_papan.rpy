@@ -4,10 +4,11 @@
 ## registry LOKASI milik data kasus, bukan literal di sini.
 ##
 ## V2 (2026-12-02): papan menjadi meja investigasi. Polaroid lokasi, buku dua
-## halaman (analisis + status simpulan), perkamen berkas, ponsel pesan, stempel
+## halaman (analisis + status simpulan), perkamen berkas, ponsel, stempel
 ## progres, catatan tugas, dan denah hotel sebagai latar. Semua bentuk dari
 ## Solid/frame; tanpa aset dan tanpa bayangan (DESIGN.md). "Kedalaman" memakai
-## lembar kertas yang digeser, bukan drop shadow.
+## lembar kertas yang digeser, bukan drop shadow. Sejak 2026-12-08 ponsel
+## membuka konfirmasi menyerah, bukan riwayat pesan.
 
 ## Rotasi kecil untuk kertas yang ditempel. Tombol tetap persegi (area sentuh
 ## tidak ikut miring); hanya isi visualnya yang diputar.
@@ -19,7 +20,6 @@ screen papan(kasus):
     modal True
 
     $ jumlah_bukti = len(bukti_ditemukan)
-    $ jumlah_pesan = len(riwayat_pesan)
     $ hasil_simpulan = hasil_analisis.get(kasus, "")
 
     fixed:
@@ -259,7 +259,8 @@ screen papan(kasus):
                 text _("Buka berkas →"):
                     style "papan_perkamen_aksi"
 
-        ## Ponsel: pintu masuk riwayat pesan koordinator.
+        ## Ponsel: jalur menghentikan kasus (permintaan pemilik 2026-12-08).
+        ## Nilai kawat PAPAN_PESAN dipertahankan; isinya bukan riwayat pesan.
         button:
             style "papan_ponsel"
             xpos 1570
@@ -295,20 +296,14 @@ screen papan(kasus):
                     xsize 116
                     spacing int(TOKEN_PRIMITIVE_SPACING__2[:-2])
 
-                    text _("PESAN"):
+                    text _("TELEPON"):
                         style "papan_ponsel_judul"
 
-                    text _("[jumlah_pesan] catatan"):
+                    text _("Koordinator"):
                         style "papan_ponsel_isi"
 
-                    text _("Buka →"):
+                    text _("Lapor →"):
                         style "papan_ponsel_aksi"
-
-                if jumlah_pesan > 0:
-                    add Solid(TOKEN_SEMANTIC_COLOR_PRIMARY):
-                        xpos 128
-                        ypos 34
-                        xysize (12, 12)
 
         ## Tombol kembali (mockup: di kanan meter kiri, lihat D-68).
         textbutton _("‹ Kembali"):

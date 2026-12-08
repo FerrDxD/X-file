@@ -38,6 +38,11 @@ init python:
                syarat=lambda: semua_bukti_lokasi("c01_ruang_arsip")
                               and hasil_analisis.get("c01") == "benar")
 
+    ## Jalur menghentikan kasus lewat ponsel di papan (permintaan pemilik
+    ## 2026-12-08). Label pembungkus mengakhiri sesi; isi percakapan ada di
+    ## label terpisah.
+    def_menyerah("c01", "c01_b8_menyerah")
+
 
     def_bukti(
         "c01_keluhan_tamu",

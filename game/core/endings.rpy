@@ -62,6 +62,22 @@ init -40 python:
         persistent.endings.add(id)
         renpy.save_persistent()
 
+    def catat_kasus_menyerah(kasus):
+        ## Jalur menghentikan kasus dari ponsel (permintaan pemilik 2026-12-08):
+        ## bukan penyelesaian, jadi tidak lewat selesaikan_kasus(). ID tetap
+        ## diturunkan dari kasus ("<kasus>_menyerah") dan wajib didaftarkan
+        ## konten lewat def_ending(); dengan begitu galeri/persistent mengenali
+        ## jalur ini sebagai ending tersendiri, bukan c01_buruk.
+        if not isinstance(kasus, str) or not kasus:
+            raise ValueError("Kasus menyerah harus id string.")
+        ending_id = kasus + "_menyerah"
+        if ending_id not in ENDINGS:
+            raise KeyError("Ending belum terdaftar: " + ending_id)
+        catat_ending(ending_id)
+        ## Keputusan pemain tidak boleh dibatalkan lewat rollback (kebijakan A8).
+        renpy.block_rollback()
+        return ending_id
+
     def _baca_pilihan(pilihan):
         ## Validasi payload. Kesalahan di sini adalah bug konten, bukan input
         ## pemain, jadi selalu dilempar (bukan diam-diam jadi ending buruk).

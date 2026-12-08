@@ -142,6 +142,7 @@ label .listrik:
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Arus aman. Sekarang kita masuk dan mencocokkan denah dengan yang nyata."
 
+    scene bg_c01_ruang_listrik with dissolve
     "Pintu ruang listrik tambahan terbuka. Panel-panel rusak berkarat, genangan tipis di lantai, dan hawa berat memuncak tepat di sini — bukan di seluruh basement."
     "Di sudut, di balik dinding yang diakali di luar denah resmi, ada sesuatu yang sudah lama tidak seharusnya berada di sana. Zayn tidak mencoba menjelaskan bagaimana ia sampai di situ; catatan lapangannya hanya menulis bahwa hal itu tidak dapat dijelaskan secara teknis."
     show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve

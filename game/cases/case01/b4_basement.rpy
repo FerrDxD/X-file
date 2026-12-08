@@ -58,7 +58,7 @@ label c01_b4_basement:
     if c01_basement_diperkenalkan:
         jump .denah
 
-    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__900) with fade
+    scene bg_c01_basement with fade
 
     "Tangga ke B1 terasa lebih panjang daripada yang digambar denah. Lampu darurat mati; kami turun dengan senter."
     "Udara di bawah berat, tapi bukan bau. Hanya karat, apek, dan anyir logam — wajar untuk ruang mesin lama yang terbengkalai."

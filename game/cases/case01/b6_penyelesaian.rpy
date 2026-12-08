@@ -82,7 +82,7 @@ init python:
 
 
 label c01_b6_penyelesaian:
-    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__800) with fade
+    scene bg_c01_hotel with fade
 
     "Kami kembali ke ruang depan. Suhendra sudah menunggu di kursi pemilik, kertas melipat di atas meja, kunci basement masih di tangan Zayn."
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve

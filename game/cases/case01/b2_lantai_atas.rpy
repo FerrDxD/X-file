@@ -31,7 +31,7 @@ label c01_b2_lantai_atas:
     if c01_lantai_atas_diperkenalkan:
         jump .selesai
 
-    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__800) with fade
+    scene bg_c01_lantai_atas with fade
 
     "Tangga berakhir di lorong lantai atas. Koridor ini lebih sunyi daripada lobi — lampunya mati separuh, dan sebagian pintu kamar disegel pita polisi yang sudah mengeras."
     "Di ujung lorong, satu pintu berdiri sedikit terbuka."
@@ -91,6 +91,7 @@ label c01_b2_lantai_atas:
             show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
             z "Maaf. Itu tidak adil."
 
+    scene bg_c01_kamar_207 with dissolve
     "Kamar 207 berhenti tepat saat pintunya ditutup. Tempat tidur belum dirapikan, seprai mengeras oleh waktu. Sebuah koper terbuka di lantai, isinya masih tersusun. Di kursi, sepotong kardigan wanita tergantung seperti baru dilepas."
     "Di dinding, sebuah gambar anak-anak dipaku hati-hati. Di sudut, cermin besar diselubungi kain putih."
     show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve

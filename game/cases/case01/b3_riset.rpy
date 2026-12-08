@@ -48,7 +48,7 @@ label c01_b3_riset:
     if c01_ruang_arsip_diperkenalkan:
         jump .selesai
 
-    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__800) with fade
+    scene bg_c01_ruang_arsip with fade
 
     "Tangga belakang menuju ruang lama tempat penjaga menyimpan perkakas. Di sana, kotak arsip lusuh berisi buku tamu, salinan koran lama, kaset DVR, pembukuan kecil, denah hotel, dan catatan renovasi."
     "Sebagian halaman pudar; kertas kusut; pita kaset kering. Dari ketukan dengung lampu, seperti ruang ini tidak pernah sungguh-sungguh ditutup."

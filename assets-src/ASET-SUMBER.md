@@ -54,7 +54,7 @@ catat berkas baru di tabel ini dan hapus yang lama.
 
 | Berkas | Jenis | Asal | Alat/pembuat | Licen | Tanggal | Penyunting | Keterangan |
 |---|---|---|---|---|---|---|---|
-| — | bg | | | | | | |
+| `menu-utama.webp`, `hotel.webp`, `lantai-atas.webp`, `kamar-207.webp`, `ruang-arsip.webp`, `basement.webp`, `ruang-listrik.webp` → `game/images/bg/bg_c01_*.webp` | bg | disediakan pemilik proyek di `assets-src/` | dipakai apa adanya; disalin ke folder siap-build, tanpa konversi/suntingan | belum dicatat | 2026-12-08 | asisten AI (penyalinan mekanis) | Hanya untuk latar; bukan foto polaroid/papan investigasi. Lobi sengaja belum dipasang. `hotel` dipakai untuk briefing dan laporan; koordinator tetap berlatar hitam. |
 | `spr_zayn_default.webp`, `spr_lily_default.webp` | sprite | dibuat sendiri oleh pemilik proyek | mengikuti lembar rujukan; konversi WebP via Pillow | CC-BY | 2026-12-06 | pemilik proyek; asisten AI (konversi) | detail + hash di sub-bagian "Sprite karakter siap-pakai" di bawah |
 | — | ui | | | | | | |
 | — | audio | | | | | | |

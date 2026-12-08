@@ -165,12 +165,17 @@ init python:
 
 ## Menu utama dan Menu permainan. ##############################################
 
-## Latar menu utama dan menu permainan. Berkas gui/*.png bawaan Ren'Py tidak
-## dipakai: latarnya dibuat dari token (ink gelap) sebagai placeholder, mengikuti
-## aturan "Paper over Ink" — permukaan kertas di atas latar tinta (DESIGN.md).
-## Aset latar final dibuat di M10 (AGENTS.md bagian 8).
-define gui.main_menu_background = Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+## Latar menu utama berasal dari aset mentah yang disiapkan pemilik proyek.
+define gui.main_menu_background = "images/bg/menu-utama.webp"
 define gui.game_menu_background = Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+
+## Foto mentah dari `assets-src/` hanya dipakai sebagai latar adegan.
+image bg_c01_hotel = "images/bg/bg_c01_hotel.webp"
+image bg_c01_lantai_atas = "images/bg/bg_c01_lantai_atas.webp"
+image bg_c01_kamar_207 = "images/bg/bg_c01_kamar_207.webp"
+image bg_c01_ruang_arsip = "images/bg/bg_c01_ruang_arsip.webp"
+image bg_c01_basement = "images/bg/bg_c01_basement.webp"
+image bg_c01_ruang_listrik = "images/bg/bg_c01_ruang_listrik.webp"
 
 
 ## Dialog ######################################################################

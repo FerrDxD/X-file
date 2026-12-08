@@ -6,8 +6,7 @@
 ## identitas korban, dan cara jasad berada di ruang listrik tidak dijawab di sini.
 ## IHM swasta dan hanya menangani hal supranatural — Zayn menegaskan batas itu.
 ##
-## Latar sementara memakai Solid dari token, bukan aset final. Ganti dengan
-## bg_c01_lobi saat aset M10 siap.
+## Hotel dipakai sebagai latar briefing; lobi investigasi tetap menunggu asetnya.
 ##
 ## Sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56): Suhendra = NPC, jadi
 ## hanya pembicara IHM yang tampil — Zayn/lily saling menggantikan di slot kanan
@@ -15,8 +14,8 @@
 ## garisnya tidak mengubah sprite; sprite terakhir tetap tampil.
 
 label c01_b1_briefing:
-    # Fade in dari layar ponsel di b0. Warna sementara, bukan aset final.
-    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__900) with fade
+    # Koordinator sengaja tidak divisualkan; adegan briefing terjadi di hotel.
+    scene bg_c01_hotel with fade
 
     "Jakarta Barat, keesokan paginya."
     "Lobi hotel itu lebih besar dari bayangan Zayn. Debu menutupi lampu gantung yang sudah lama tidak menyala."

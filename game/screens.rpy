@@ -217,15 +217,19 @@ screen say(who, what):
 
                 if who is not None:
 
-                    ## Pelat nama = tab dengan sisi ATAS terbuka (permintaan
-                    ## pemilik, 2026-12-07): garis kiri, kanan, dan bawah saja,
-                    ## sehingga pelat menyatu dengan garis atas kotak dialog
-                    ## seperti tab arsip, bukan kotak yang mengambang.
+                    ## Pelat nama = tab di ATAS kotak dialog (permintaan pemilik
+                    ## 2026-12-07 dan 2026-12-08): garis kiri, kanan, dan bawah
+                    ## saja, dengan sisi atas terbuka.
                     ##
-                    ## Sisi atas dibuat terbuka lewat padding `namebox` yang
-                    ## asimetris (0 di atas). Isi pelat menutupi pita warna di
-                    ## belakangnya, jadi yang tampak hanya garis di sisi yang
-                    ## padding-nya bukan 0.
+                    ## Pelat duduk di tepi atas kotak: sisi bawahnya menempel
+                    ## pada garis atas kotak dialog, jadi yang tampak sebagai
+                    ## garis pelat justru sisi bawahnya (laporan pemilik
+                    ## 2026-12-08: versi sebelumnya menggantung DI BAWAH garis,
+                    ## sehingga pelat terbaca sebagai kotak dengan garis di
+                    ## atas). `yanchor 1.0` + `ypos 0` menaruh tepi bawah pelat
+                    ## tepat di tepi atas isi kotak, dan isi pelat menutupi
+                    ## pita warna di belakangnya sehingga hanya sisi yang
+                    ## padding-nya bukan 0 yang tampak bergaris.
                     window:
                         id "namebox"
                         style "namebox"
@@ -308,13 +312,17 @@ style dialog_isi is frame:
     yfill True
 
 ## Pelat nama: tab dengan sisi atas terbuka. Padding atas 0 berarti tidak ada
-## pita garis di atas kertas, sehingga pelat menyatu dengan garis atas kotak
-## dialog; kiri, kanan, dan bawah tetap bergaris.
+## pita garis di atas kertas; kiri, kanan, dan bawah tetap bergaris.
+## `yanchor 1.0` menaruh tepi BAWAH pelat di tepi atas isi kotak dialog, jadi
+## pelat duduk di atas garis kotak - bukan menggantung di bawahnya. Tanpa ini
+## pelat menempel dari atas dan garis kotak menjadi garis ATAS pelat, yang
+## dibaca sebagai terbalik (laporan pemilik 2026-12-08).
 style namebox:
     xpos gui.name_xpos
     xanchor gui.name_xalign
     xsize gui.namebox_width
     ypos gui.name_ypos
+    yanchor 1.0
     ysize gui.namebox_height
 
     background TOKEN_PRIMITIVE_COLOR_INK__400

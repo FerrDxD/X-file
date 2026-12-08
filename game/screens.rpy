@@ -217,19 +217,17 @@ screen say(who, what):
 
                 if who is not None:
 
-                    ## Pelat nama = tab di ATAS kotak dialog (permintaan pemilik
-                    ## 2026-12-07 dan 2026-12-08): garis kiri, kanan, dan bawah
-                    ## saja, dengan sisi atas terbuka.
+                    ## Pelat nama = tab TERTUTUP di atas kotak dialog (keputusan
+                    ## final pemilik 2026-12-08): persegi panjang utuh dengan
+                    ## garis kiri, kanan, atas, dan bawah, tanpa rusuk yang
+                    ## terpotong.
                     ##
-                    ## Pelat duduk di tepi atas kotak: sisi bawahnya menempel
-                    ## pada garis atas kotak dialog, jadi yang tampak sebagai
-                    ## garis pelat justru sisi bawahnya (laporan pemilik
-                    ## 2026-12-08: versi sebelumnya menggantung DI BAWAH garis,
-                    ## sehingga pelat terbaca sebagai kotak dengan garis di
-                    ## atas). `yanchor 1.0` + `ypos 0` menaruh tepi bawah pelat
-                    ## tepat di tepi atas isi kotak, dan isi pelat menutupi
-                    ## pita warna di belakangnya sehingga hanya sisi yang
-                    ## padding-nya bukan 0 yang tampak bergaris.
+                    ## `yanchor 1.0` + `ypos 0` menaruh tepi bawah pelat tepat di
+                    ## tepi atas isi kotak, jadi pelat duduk di atas garis kotak
+                    ## dialog seperti tab arsip: sisi bawahnya berimpit dengan
+                    ## garis kotak (satu garis, bukan dua), sedangkan atas, kiri,
+                    ## dan kanan adalah garis pelat sendiri. Isi pelat menutupi
+                    ## pita warna di belakangnya.
                     window:
                         id "namebox"
                         style "namebox"
@@ -279,7 +277,7 @@ style window:
 ## Ketebalan garis tepi kotak dialog dan pelat nama. Tidak ada token ketebalan
 ## garis - angka ini ditandai seperti PERINGATAN_GARIS_TEPI dan padding
 ## meteran_track. 2px untuk kotak dialog (1920px lebar; harus terbaca di semua
-## latar adegan) dan 2px untuk pelat nama.
+## latar adegan) dan 3px untuk pelat nama.
 ##
 ## Pelat nama sempat memakai 1px dan gagal (laporan pemilik 2026-12-07: pelat
 ## Zayn/Koordinator/Suhendra tampak "L" - garis kanan hilang - sedangkan Lily
@@ -288,11 +286,12 @@ style window:
 ## ke bawah satu piksel perangkat bisa tertutup oleh tepi isi yang pembulatannya
 ## naik satu piksel. Lebar nama menentukan di mana tepi itu jatuh, jadi cacatnya
 ## hanya muncul pada sebagian nama (terbukti di tangkapan 775x435 = skala 0,40:
-## "Lily" bergaris penuh, "Suhendra" kehilangan garis kanan). Dengan 2px tersisa
-## minimal 1px yang tidak bisa tertutup; sama dengan kotak dialog yang sudah
-## terbaca di semua latar.
+## "Lily" bergaris penuh, "Suhendra" kehilangan garis kanan). Pelat kemudian
+## memakai 2px, tetapi pada skala 0,31-0,40 pita itu masih bisa menyusut ke 0px
+## di salah satu sisi; 3px menyisakan minimal 1px yang tidak bisa tertutup.
+## Kotak dialog tetap 2px karena sudah terbaca di semua latar.
 define DIALOG_GARIS_TEPI = 2
-define NAMEPLATE_GARIS_TEPI = 2
+define NAMEPLATE_GARIS_TEPI = 3
 
 ## Lapis luar kotak dialog: warnanya garis tepi. Lihat catatan kontras di
 ## screen say (ink400 5.81:1 lawan isi kotak; border #2C303A hanya 1.37:1).
@@ -311,12 +310,13 @@ style dialog_isi is frame:
     xfill True
     yfill True
 
-## Pelat nama: tab dengan sisi atas terbuka. Padding atas 0 berarti tidak ada
-## pita garis di atas kertas; kiri, kanan, dan bawah tetap bergaris.
+## Pelat nama: tab tertutup - persegi panjang utuh, garis di keempat sisi.
 ## `yanchor 1.0` menaruh tepi BAWAH pelat di tepi atas isi kotak dialog, jadi
-## pelat duduk di atas garis kotak - bukan menggantung di bawahnya. Tanpa ini
-## pelat menempel dari atas dan garis kotak menjadi garis ATAS pelat, yang
-## dibaca sebagai terbalik (laporan pemilik 2026-12-08).
+## pelat duduk di atas garis kotak (bukan menggantung di bawahnya) dan garis
+## bawah pelat berimpit dengan garis atas kotak. Tanpa anchor ini pelat
+## menempel dari atas dan garis kotak menjadi garis ATAS pelat (laporan
+## pemilik 2026-12-08). Padding simetris 4 sisi: kalau sisi atas 0, pelat
+## terbaca sebagai rusuk yang terpotong.
 style namebox:
     xpos gui.name_xpos
     xanchor gui.name_xalign
@@ -326,11 +326,11 @@ style namebox:
     ysize gui.namebox_height
 
     background TOKEN_PRIMITIVE_COLOR_INK__400
-    padding (NAMEPLATE_GARIS_TEPI, 0, NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI)
+    padding (NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI,
+             NAMEPLATE_GARIS_TEPI, NAMEPLATE_GARIS_TEPI)
 
-## Isi pelat nama. Padding 8px di keempat sisi. Karena sisi atas tidak bergaris,
-## teks berjarak 8px dari garis atas kotak dialog (sebelumnya 10px); pelat jadi
-## 2px lebih pendek, bukan perubahan rancangan.
+## Isi pelat nama. Padding 8px di keempat sisi; `style namebox` yang memuat
+## garis tepi, jadi total inset = garis 3px + 8px.
 style namebox_isi is frame:
     background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
     padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]),

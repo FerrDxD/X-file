@@ -40,7 +40,7 @@ init -40 python:
     }
 
     def def_ending(id, judul, teks_laporan, syarat=None,
-                   teks_koordinator=None, teks_alasan=None):
+        teks_koordinator=None, teks_alasan=None):
         ## teks_koordinator dan teks_alasan bersifat tambahan (M8): konten
         ## memasok semua teks cerita. teks_alasan dipilih menurut kode alasan
         ## ("meter", "tanpa_sumber", "salah_baca", "sebagian", "pengusiran",

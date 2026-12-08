@@ -166,16 +166,16 @@ init python:
 ## Menu utama dan Menu permainan. ##############################################
 
 ## Latar menu utama berasal dari aset mentah yang disiapkan pemilik proyek.
-define gui.main_menu_background = "images/bg/menu-utama.webp"
+define gui.main_menu_background = im.Scale("images/bg/bg_c01_menu_utama.webp", config.screen_width, config.screen_height)
 define gui.game_menu_background = Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
 
-## Foto mentah dari `assets-src/` hanya dipakai sebagai latar adegan.
-image bg_c01_hotel = "images/bg/bg_c01_hotel.webp"
-image bg_c01_lantai_atas = "images/bg/bg_c01_lantai_atas.webp"
-image bg_c01_kamar_207 = "images/bg/bg_c01_kamar_207.webp"
-image bg_c01_ruang_arsip = "images/bg/bg_c01_ruang_arsip.webp"
-image bg_c01_basement = "images/bg/bg_c01_basement.webp"
-image bg_c01_ruang_listrik = "images/bg/bg_c01_ruang_listrik.webp"
+## Latar menyesuaikan kanvas, bukan ukuran piksel sumber gambarnya.
+image bg_c01_hotel = im.Scale("images/bg/bg_c01_hotel.webp", config.screen_width, config.screen_height)
+image bg_c01_lantai_atas = im.Scale("images/bg/bg_c01_lantai_atas.webp", config.screen_width, config.screen_height)
+image bg_c01_kamar_207 = im.Scale("images/bg/bg_c01_kamar_207.webp", config.screen_width, config.screen_height)
+image bg_c01_ruang_arsip = im.Scale("images/bg/bg_c01_ruang_arsip.webp", config.screen_width, config.screen_height)
+image bg_c01_basement = im.Scale("images/bg/bg_c01_basement.webp", config.screen_width, config.screen_height)
+image bg_c01_ruang_listrik = im.Scale("images/bg/bg_c01_ruang_listrik.webp", config.screen_width, config.screen_height)
 
 
 ## Dialog ######################################################################

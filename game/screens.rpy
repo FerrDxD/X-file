@@ -217,17 +217,7 @@ screen say(who, what):
 
                 if who is not None:
 
-                    ## Pelat nama = tab TERTUTUP di atas kotak dialog (keputusan
-                    ## final pemilik 2026-12-08): persegi panjang utuh dengan
-                    ## garis kiri, kanan, atas, dan bawah, tanpa rusuk yang
-                    ## terpotong.
-                    ##
-                    ## `yanchor 1.0` + `ypos 0` menaruh tepi bawah pelat tepat di
-                    ## tepi atas isi kotak, jadi pelat duduk di atas garis kotak
-                    ## dialog seperti tab arsip: sisi bawahnya berimpit dengan
-                    ## garis kotak (satu garis, bukan dua), sedangkan atas, kiri,
-                    ## dan kanan adalah garis pelat sendiri. Isi pelat menutupi
-                    ## pita warna di belakangnya.
+                    ## Nameplate's bottom edge sits exactly on the dialog frame's top edge.
                     window:
                         id "namebox"
                         style "namebox"
@@ -272,12 +262,11 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Solid(TOKEN_COMPONENT_DIALOG_BOX_BG)
+    background None
 
-## Ketebalan garis tepi kotak dialog dan pelat nama. Tidak ada token ketebalan
-## garis - angka ini ditandai seperti PERINGATAN_GARIS_TEPI dan padding
-## meteran_track. 2px untuk kotak dialog (1920px lebar; harus terbaca di semua
-## latar adegan) dan 3px untuk pelat nama.
+## Ketebalan garis tepi kotak dialog dan pelat nama. Garis 2-3px menyusut
+## menjadi kurang dari satu piksel pada tampilan kecil, sehingga sisi bingkai
+## hilang. 8px tetap terlihat sebagai garis utuh pada skala sekitar 0.3x.
 ##
 ## Pelat nama sempat memakai 1px dan gagal (laporan pemilik 2026-12-07: pelat
 ## Zayn/Koordinator/Suhendra tampak "L" - garis kanan hilang - sedangkan Lily
@@ -285,13 +274,9 @@ style window:
 ## membuat permukaan 1920x1080 lalu menyusutkannya, dan garis 1px yang menyusut
 ## ke bawah satu piksel perangkat bisa tertutup oleh tepi isi yang pembulatannya
 ## naik satu piksel. Lebar nama menentukan di mana tepi itu jatuh, jadi cacatnya
-## hanya muncul pada sebagian nama (terbukti di tangkapan 775x435 = skala 0,40:
-## "Lily" bergaris penuh, "Suhendra" kehilangan garis kanan). Pelat kemudian
-## memakai 2px, tetapi pada skala 0,31-0,40 pita itu masih bisa menyusut ke 0px
-## di salah satu sisi; 3px menyisakan minimal 1px yang tidak bisa tertutup.
-## Kotak dialog tetap 2px karena sudah terbaca di semua latar.
-define DIALOG_GARIS_TEPI = 2
-define NAMEPLATE_GARIS_TEPI = 3
+## hanya muncul pada sebagian nama karena garis menyusut subpixel.
+define DIALOG_GARIS_TEPI = 8
+define NAMEPLATE_GARIS_TEPI = 8
 
 ## Lapis luar kotak dialog: warnanya garis tepi. Lihat catatan kontras di
 ## screen say (ink400 5.81:1 lawan isi kotak; border #2C303A hanya 1.37:1).
@@ -301,9 +286,7 @@ style dialog_garis is frame:
     xfill True
     yfill True
 
-## Lapis dalam kotak dialog: warna isi. padding 0 wajib - `style frame` mewarisi
-## padding gui.frame_borders (6px), dan tanpa ini posisi teks dialog
-## (gui.dialogue_xpos/ypos) bergeser dari rancangan.
+## Permukaan isi berada di dalam garis luar tunggal.
 style dialog_isi is frame:
     background Solid(TOKEN_COMPONENT_DIALOG_BOX_BG)
     padding (0, 0, 0, 0)
@@ -332,7 +315,7 @@ style namebox:
 ## Isi pelat nama. Padding 8px di keempat sisi; `style namebox` yang memuat
 ## garis tepi, jadi total inset = garis 3px + 8px.
 style namebox_isi is frame:
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    background Solid(TOKEN_COMPONENT_DIALOG_BOX_BG)
     padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]),
              int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
 
@@ -566,8 +549,10 @@ screen main_menu():
 
     tag menu
 
+    add gui.main_menu_background
+
     frame:
-        background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+        background None
         xfill True
         yfill True
         xpadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
@@ -679,13 +664,13 @@ screen main_menu():
 ## langsung pada pernyataan vbox di layar (seperti padding dulu). Ketiga gaya
 ## di bawah memakai jarak dari rancangan HTML: mb-16 / pb-8 / pb-6 + pr-4.
 style menu_utama_halaman is vbox:
-    bottom_margin int(TOKEN_PRIMITIVE_TOUCHTARGET_COMFORTABLE[:-2])
+    bottom_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
 style menu_utama_kolom_kiri is vbox:
-    bottom_margin int(TOKEN_PRIMITIVE_SPACING__8[:-2])
+    bottom_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
 style menu_utama_kolom_kanan is vbox:
-    bottom_margin int(TOKEN_PRIMITIVE_SPACING__6[:-2])
+    bottom_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
     right_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
 ## Penanda item: batang amber 4px. Properti posisi mendukung awalan keadaan
@@ -724,11 +709,7 @@ style menu_utama_label is gui_text:
 ## padanan token hari ini - dicatat di sini, bukan dirahasiakan sebagai nilai
 ## karangan (lihat catatan M1.5 di bawah).
 ##
-## Ukuran memakai token 4xl (96px) yang ditambahkan ke design-token.json agar
-## sesuai text-8xl pada main-menu.html; sebelumnya token terbesar hanya 3xl
-## (56px) sehingga judul tampil sekitar sepertiga dari rancangan. Dua baris
-## (BERKAS / MISTIS) mengikuti pembungkusan pada rancangan. Tidak ada token
-## lineHeight 1.0 (leading-none), jadi angka itu ditandai, bukan disembunyikan.
+## Ukuran 4xl mengikuti skala judul rancangan menu utama.
 style menu_utama_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_PRIMITIVE_FONTSIZE__4XL[:-2])

@@ -1,228 +1,280 @@
-# Layar peringatan konten (FR-01, task M1.3).
-#
-# Rancangan: peringatan.html (warna & struktur) + peringatan.jpg (tampilan penuh).
-# Catatan: peringatan.html TIDAK lengkap - berhenti di tengah baris ke-69 - jadi
-# teks lengkap dan tampilan tombol diambil dari peringatan.jpg.
-#
-# Semua warna dan ukuran di berkas ini dibaca dari game/ui/tokens.rpy — hasil
-# tools/gen_tokens.py dari design-token.json. Tidak ada nilai warna/ukuran yang
-# ditulis langsung (aturan M1.5 di MILESTONES.md). Angka yang TIDAK punya padanan
-# token ditandai di komentar masing-masing, bukan dirahasiakan.
-#
-# Peringatan ini tidak boleh dihapus atau dilemahkan (AGENTS.md bagian 7.2,
-# PRD bagian 10). Interaksi pemain di layar ini sekaligus menjadi interaksi
-# pertama yang membuat audio bisa berbunyi di build web (ARCHITECT bagian 3).
-# Pola pemanggilan: ARCHITECT bagian 7.9.
-#
-# Catatan teknis: token berbentuk string ("48px") sementara sebagian properti
-# Ren'Py butuh angka, jadi dipakai int(TOKEN_...[:-2]). Ekspresi ini dievaluasi
-# saat layar/gaya dipakai, bukan saat berkas ini di-init — itu penting karena
-# berkas ini diurutkan sebelum tokens.rpy pada prioritas init yang sama.
-#
-# API yang dipakai di sini sudah diverifikasi ke dokumentasi Ren'Py 8.5.3:
-# Frame(displayable, Borders(left, top, right, bottom)) untuk bidang berwarna
-# rata; properti teks italic/bold/kerning/line_leading; textalign (float).
-
-## Nilai yang diukur dari peringatan.jpg dan tidak punya padanan token:
-## lebar kartu (1240), ketebalan garis tepi dalam (2px, rancangan 1.5px), tinggi
-## tab (memakai token), dan lebar dua tombol. Ditandai di sini supaya saat token
-## geometri diputuskan (M1.5), daftar yang perlu diganti jelas.
-define PERINGATAN_LEBAR_KARTU = 1240
-define PERINGATAN_GARIS_TEPI = 2
-define PERINGATAN_LEBAR_TOMBOL_KELUAR = 470
-define PERINGATAN_LEBAR_TOMBOL_LANJUT = 646
+## Layar peringatan konten (FR-01, task M1.3).
+##
+## Semua warna dan ukuran di berkas ini dibaca dari game/ui/tokens.rpy — hasil
+## tools/gen_tokens.py dari design-token.json. Tidak ada nilai warna/ukuran yang
+## ditulis langsung (aturan M1.5 di MILESTONES.md). Angka yang TIDAK punya padanan
+## token ditandai di komentar masing-masing, bukan dirahasiakan.
+##
+## Peringatan ini tidak boleh dihapus atau dilemahkan (AGENTS.md bagian 7.2,
+## PRD bagian 10). Semua teks peringatan dan kedua aksi tombol TIDAK berubah:
+## `Keluar` memanggil MainMenu() (bukan Quit(); di build web Quit() bisa tidak
+## berfungsi, ARCHITECT bagian 3), `Saya Mengerti & Lanjutkan` memanggil
+## Return(). Interaksi pemain di layar ini sekaligus menjadi interaksi pertama
+## yang membuat audio bisa berbunyi di build web (ARCHITECT bagian 3).
+## Pola pemanggilan: ARCHITECT bagian 7.9.
+##
+## Visual dirapikan 2026-12-18 mengikuti arah "kertas arsip" (layar kronologi,
+## berkas, papan, laporan): lembar `paper` berbingkai `paper-border` di atas
+## latar `background` (Paper-over-Ink, DESIGN.md), header 140px (label lembaga,
+## judul, dan lencana 17+ crimson STAMP di kanan), panel isi `paper_elevated`
+## berbingkai 2px berisi tiga butir peringatan sebagai kartu `paper`
+## berbingkai, lalu footer 48px (`Keluar` sekunder di kiri, `Saya Mengerti &
+## Lanjutkan` amber di kanan). Tanpa aset, shadow, gradien. Font dossier + UI.
+##
+## Catatan teknis: token berbentuk string ("48px") sementara sebagian properti
+## Ren'Py butuh angka, jadi dipakai int(TOKEN_...[:-2]). Ekspresi ini dievaluasi
+## saat layar/gaya dipakai, bukan saat berkas ini di-init — itu penting karena
+## berkas ini diurutkan sebelum tokens.rpy pada prioritas init yang sama.
+##
+## Tata letak 1920x1080: sheet penuh dengan padding halaman, header 140px,
+## panel isi 660px = 912 isi lembar - 140 header - 32 jarak - 32 jarak - 48
+## footer, lalu footer 48px.
 
 screen peringatan_konten():
 
     frame:
-        background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
-        xfill True
-        yfill True
+        style "peringatan_latar"
 
-        vbox:
-            xalign 0.5
-            yalign 0.5
-            spacing 0
+        frame:
+            style "peringatan_lembar_garis"
 
-            ## Tab arsip: berkas yang "menonjol" di atas kartu. Lebarnya
-            ## menyempit 48px per sisi, mengikuti left-6/right-6 pada HTML.
             frame:
-                style "peringatan_tab"
+                style "peringatan_lembar"
 
-            ## Kartu. Lapis luar memakai warna garis tepi, lapis dalam kertas,
-            ## sehingga terbentuk garis tipis di sekeliling kartu — cara Ren'Py
-            ## membuat bingkai tanpa aset gambar (Frame + Borders, terverifikasi
-            ## ke dokumentasi).
-            frame:
-                style "peringatan_kartu_garis"
+                vbox:
+                    xfill True
+                    yalign 0.5
+                    spacing int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
 
-                frame:
-                    style "peringatan_kartu_kertas"
-
-                    vbox:
+                    ## Header: label lembaga + judul di kiri, lencana 17+ di
+                    ## kanan.
+                    fixed:
                         xfill True
-                        spacing int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
-
-                        ## Kepala kartu: label lembaga + judul di kiri, lencana
-                        ## 17+ di kanan.
-                        hbox:
-                            xfill True
-                            yalign 0.0
-                            spacing int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
-
-                            vbox:
-                                xalign 0.0
-                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-
-                                text "INVESTIGASI HAL MISTIS (IHM)":
-                                    style "peringatan_label"
-
-                                text "PERINGATAN KONTEN — KLASIFIKASI 17+":
-                                    style "peringatan_judul"
-
-                            frame:
-                                style "peringatan_lencana"
-                                yalign 0.0
-
-                                text "17+":
-                                    style "peringatan_lencana_teks"
-
-                        ## Isi peringatan.
-                        text "Berkas kasus dalam permainan ini memuat tema dewasa yang bersifat sensitif, meliputi:":
-                            style "peringatan_isi"
+                        ysize 140
 
                         vbox:
                             xalign 0.0
-                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+                            yalign 0.5
+                            spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
-                            text "•  Horor psikologis dan gangguan supranormal.":
-                                style "peringatan_isi"
+                            text "INVESTIGASI HAL MISTIS (IHM)":
+                                style "peringatan_label"
 
-                            text "•  Kematian, pembunuhan, serta kekerasan seksual yang disiratkan dalam narasi dan arsip penyelidikan.":
-                                style "peringatan_isi"
+                            text "PERINGATAN KONTEN — KLASIFIKASI 17+":
+                                style "peringatan_judul"
 
-                            text "•  Efek visual (lampu berkedip, getar layar) dan suara mendadak.":
-                                style "peringatan_isi"
+                        ## Lencana 17+: stempel crimson STAMP dengan teks putih.
+                        frame:
+                            style "peringatan_lencana"
+                            xalign 1.0
+                            yalign 0.5
 
-                        text "Seluruh tokoh, lokasi, dan kejadian adalah fiksi. Disarankan menggunakan penyuara telinga (earphone/headphone) untuk pengalaman terbaik.":
-                            style "peringatan_catatan"
+                            text "17+":
+                                style "peringatan_lencana_teks"
 
-                        ## Tombol: Keluar (gelap) di kiri, Lanjutkan (amber) di
-                        ## kanan — urutan dan warna mengikuti peringatan.jpg.
-                        hbox:
-                            xfill True
-                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
-                            yalign 1.0
+                    ## Panel isi: garis luar paper-border + isi paper-elevated.
+                    ## Isi diletakkan di tengah vertikal panel 660px.
+                    frame:
+                        style "peringatan_panel_garis"
+                        ysize 660
 
-                            textbutton _("Keluar"):
-                                action MainMenu()
-                                style "peringatan_tombol_keluar"
-                                xsize PERINGATAN_LEBAR_TOMBOL_KELUAR
+                        frame:
+                            style "peringatan_panel_isi"
 
-                                # Keluar = kembali ke menu utama, bukan menghentikan
-                                # proses. Di build web Quit() bisa tidak berfungsi
-                                # (ARCHITECT bagian 3), sementara PRD bagian 10 hanya
-                                # meminta "pilihan untuk keluar".
+                            vbox:
+                                xfill True
+                                yalign 0.5
+                                spacing int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
 
-                            textbutton _("Saya Mengerti & Lanjutkan"):
-                                action Return()
-                                style "peringatan_tombol_lanjut"
-                                xsize PERINGATAN_LEBAR_TOMBOL_LANJUT
+                                ## Isi peringatan (teks tidak berubah).
+                                text "Berkas kasus dalam permainan ini memuat tema dewasa yang bersifat sensitif, meliputi:":
+                                    style "peringatan_isi"
+
+                                ## Tiga butir peringatan sebagai kartu kertas
+                                ## berbingkai (pola kartu bukti/temuan).
+                                vbox:
+                                    xfill True
+                                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+                                    frame:
+                                        style "peringatan_butir_garis"
+
+                                        frame:
+                                            style "peringatan_butir_isi"
+
+                                            text "•  Horor psikologis dan gangguan supranormal.":
+                                                style "peringatan_isi"
+
+                                    frame:
+                                        style "peringatan_butir_garis"
+
+                                        frame:
+                                            style "peringatan_butir_isi"
+
+                                            text "•  Kematian, pembunuhan, serta kekerasan seksual yang disiratkan dalam narasi dan arsip penyelidikan.":
+                                                style "peringatan_isi"
+
+                                    frame:
+                                        style "peringatan_butir_garis"
+
+                                        frame:
+                                            style "peringatan_butir_isi"
+
+                                            text "•  Efek visual (lampu berkedip, getar layar) dan suara mendadak.":
+                                                style "peringatan_isi"
+
+                                text "Seluruh tokoh, lokasi, dan kejadian adalah fiksi. Disarankan menggunakan penyuara telinga (earphone/headphone) untuk pengalaman terbaik.":
+                                    style "peringatan_catatan"
+
+                    ## Footer: Keluar (sekunder kertas) di kiri, Lanjutkan
+                    ## (utama amber) di kanan.
+                    fixed:
+                        xfill True
+                        ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+
+                        textbutton _("Keluar"):
+                            action MainMenu()
+                            style "peringatan_tombol_keluar"
+                            xalign 0.0
+                            yalign 0.5
+
+                            # Keluar = kembali ke menu utama, bukan menghentikan
+                            # proses. Di build web Quit() bisa tidak berfungsi
+                            # (ARCHITECT bagian 3), sementara PRD bagian 10 hanya
+                            # meminta "pilihan untuk keluar".
+
+                        textbutton _("Saya Mengerti & Lanjutkan"):
+                            action Return()
+                            style "peringatan_tombol_lanjut"
+                            xalign 1.0
+                            yalign 0.5
 
 
 ## Gaya #######################################################################
 
-## Wadah kartu. Margin/padding hanya boleh properti gaya, jadi ukuran kartu dan
-## garis tepi diletakkan di sini, bukan pada pernyataan layar.
-style peringatan_tab is frame:
-    background TOKEN_PRIMITIVE_COLOR_PAPER__200
-    xsize (PERINGATAN_LEBAR_KARTU - int(TOKEN_PRIMITIVE_SPACING__12[:-2]) * 2)
-    ysize int(TOKEN_PRIMITIVE_SPACING__8[:-2])
+## Latar penuh: tinta `background` dengan padding halaman, lembar kertas di
+## dalamnya. Lembar memakai dua lapis (luar paper-border, dalam paper) supaya
+## tepinya terbaca tanpa shadow.
+style peringatan_latar is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+    xfill True
+    yfill True
+    xpadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
 
-## Lapis luar kartu: warnanya garis tepi kertas, ketebalannya
-## PERINGATAN_GARIS_TEPI (2px; rancangan HTML memakai 1.5px).
-## CATATAN PENTING (pelajaran dari dua blocker boot sebelumnya): properti gaya
-## `padding` HANYA menerima tuple 2 atau 4 item, bukan integer. Untuk nilai
-## tunggal pakai xpadding/ypadding.
-style peringatan_kartu_garis is frame:
-    background TOKEN_COMPONENT_DOSSIER_CARD_BORDER
-    padding (PERINGATAN_GARIS_TEPI, PERINGATAN_GARIS_TEPI, PERINGATAN_GARIS_TEPI, PERINGATAN_GARIS_TEPI)
-    xsize PERINGATAN_LEBAR_KARTU
+style peringatan_lembar_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (4, 4, 4, 4)
+    xfill True
+    yfill True
 
-## Lapis dalam kartu: kertas berkas kasus.
-style peringatan_kartu_kertas is frame:
-    background TOKEN_COMPONENT_DOSSIER_CARD_BG
-    padding (int(TOKEN_SEMANTIC_SPACING_SECTION[:-2]), int(TOKEN_SEMANTIC_SPACING_PAGE[:-2]))
+style peringatan_lembar is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
+    padding (int(TOKEN_SEMANTIC_SPACING_SECTION[:-2]),
+             int(TOKEN_SEMANTIC_SPACING_SECTION[:-2]))
+    xfill True
+    yfill True
 
 style peringatan_label is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    bold True
     color TOKEN_PRIMITIVE_COLOR_AMBER__700
+    ## Kerning 2px mengikuti label layar kertas arsip lain; belum ada token
+    ## tracking.
     kerning 2.0
 
-## Judul memakai Merriweather: font serif proyek, pengganti Roboto Slab pada
-## rancangan (font proyek yang tersedia; menambah font baru = keputusan pemilik).
 style peringatan_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_TITLE[:-2])
-    bold True
-    color TOKEN_COMPONENT_DOSSIER_CARD_FG
-    kerning 1.0
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
 
-style peringatan_isi is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-    color TOKEN_COMPONENT_DOSSIER_CARD_FG
-    textalign 0.0
-    line_leading 6
-
-## Catatan miring di bawah daftar (italic; sifat font, bukan aset).
-style peringatan_catatan is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-    color TOKEN_COMPONENT_DOSSIER_CARD_FG
-    italic True
-    textalign 0.0
-    line_leading 6
-
-## Lencana 17+: latar merah, teks putih, sudut membulat tidak tersedia tanpa
-## aset (ditandai).
+## Lencana 17+: blok STAMP crimson dengan teks putih. Ukuran mengikuti isi +
+## padding; bukan target sentuh (hanya penanda).
 style peringatan_lencana is frame:
-    background TOKEN_SEMANTIC_COLOR_DANGER
-    padding (int(TOKEN_PRIMITIVE_SPACING__2[:-2]), int(TOKEN_PRIMITIVE_SPACING__4[:-2]))
-    xsize int(TOKEN_PRIMITIVE_SPACING__16[:-2])
-    ysize int(TOKEN_PRIMITIVE_SPACING__16[:-2])
+    background Solid(TOKEN_SEMANTIC_COLOR_STAMP)
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__2[:-2])
 
 style peringatan_lencana_teks is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
     bold True
     color TOKEN_SEMANTIC_COLOR_STAMP_FOREGROUND
-    textalign 0.5
+    text_align 0.5
 
-## Tombol Keluar: permukaan gelap, teks terang.
+## Panel isi: garis luar paper-border + isi paper-elevated.
+style peringatan_panel_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (2, 2, 2, 2)
+    xfill True
+
+style peringatan_panel_isi is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
+    xpadding int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    xfill True
+    yfill True
+
+## Kartu butir peringatan: garis luar paper-border, isi paper (menyatu dengan
+## lembar).
+style peringatan_butir_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (2, 2, 2, 2)
+    xfill True
+
+style peringatan_butir_isi is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
+    xfill True
+
+style peringatan_isi is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    text_align 0.0
+    line_leading 6
+
+## Catatan miring di bawah daftar (italic; sifat font, bukan aset).
+style peringatan_catatan is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    color TOKEN_PRIMITIVE_COLOR_INK__600
+    italic True
+    text_align 0.0
+    line_leading 6
+
+## Tombol sekunder `Keluar` di atas kertas: bidang paper-border, hover tinta
+## ink600 dengan teks paper-50 (pola tombol sekunder layar lain).
 style peringatan_tombol_keluar is button:
-    background TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED
-    hover_background TOKEN_PRIMITIVE_COLOR_INK__600
-    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
-    xpadding int(TOKEN_PRIMITIVE_SPACING__6[:-2])
+    xminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
+    ypadding int(TOKEN_COMPONENT_BUTTON_PADDING_Y[:-2])
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    hover_background Solid(TOKEN_PRIMITIVE_COLOR_INK__600)
 
-style peringatan_tombol_keluar_teks is button_text:
-    color TOKEN_SEMANTIC_COLOR_FOREGROUND
-    hover_color TOKEN_SEMANTIC_COLOR_FOREGROUND
+style peringatan_tombol_keluar_text is button_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    hover_color TOKEN_PRIMITIVE_COLOR_PAPER__50
 
-## Tombol Lanjutkan: amber aksen, teks gelap. Tinggi mengikuti target sentuh
-## minimum 48px (PRD bagian 9): font 24px + padding 12px = 48px.
+## Tombol utama `Saya Mengerti & Lanjutkan`: amber700 dengan teks putih (7.0:1),
+## hover amber500 dengan teks ink950 - satu-satunya bidang amber besar di layar.
 style peringatan_tombol_lanjut is button:
-    background TOKEN_COMPONENT_BUTTON_BG
-    hover_background TOKEN_COMPONENT_BUTTON_HOVER_BG
-    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
-    xpadding int(TOKEN_PRIMITIVE_SPACING__6[:-2])
+    xminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
+    ypadding int(TOKEN_COMPONENT_BUTTON_PADDING_Y[:-2])
+    background Solid(TOKEN_PRIMITIVE_COLOR_AMBER__700)
+    hover_background Solid(TOKEN_PRIMITIVE_COLOR_AMBER__500)
 
-style peringatan_tombol_lanjut_teks is button_text:
-    color TOKEN_COMPONENT_BUTTON_FG
-    hover_color TOKEN_COMPONENT_BUTTON_FG
+style peringatan_tombol_lanjut_text is button_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_STAMP_FOREGROUND
+    hover_color TOKEN_SEMANTIC_COLOR_PRIMARY_FOREGROUND

@@ -3,9 +3,15 @@
 ## satu salah tekan langsung mengakhiri permainan. Layar ini hanya tampilan:
 ## Return(True) = lanjut ke label menyerah kasus, Return(False) = batal.
 ##
-## Tanpa aset, bayangan, atau gradien. Bingkai memakai pola tanpa aset yang
-## sudah dipakai proyek: lapis luar = warna garis + padding, lapis dalam =
-## warna isi. Tombol memakai token sentuh 48px.
+## Kontrak mekanik TIDAK berubah: `call screen konfirmasi_menyerah`, `Batal`
+## memanggil `Return(False)`, `Laporkan` memanggil `Return(True)`. Tidak ada
+## state yang diubah dan tidak ada teks baru.
+##
+## Visual dirapikan 2026-12-18 mengikuti arah "kertas arsip" (layar kronologi,
+## berkas, papan): kartu dossier kertas `paper` berbingkai `paper-border` di
+## atas latar `background` (Paper-over-Ink, DESIGN.md), amber700 hanya untuk
+## eyebrow, tombol berbahaya tetap merah STAMP dengan teks putih. Tanpa aset,
+## shadow, gradien. Font dossier + UI saja.
 
 screen konfirmasi_menyerah():
     modal True
@@ -19,11 +25,18 @@ screen konfirmasi_menyerah():
             style "konfirmasi_menyerah_isi"
 
             vbox:
-                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
-                xsize 640
+                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+                xsize 760
 
-                text _("Hentikan kasus?"):
-                    style "konfirmasi_menyerah_judul"
+                vbox:
+                    spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
+                    xfill True
+
+                    text _("KONFIRMASI — HENTIKAN KASUS"):
+                        style "konfirmasi_menyerah_eyebrow"
+
+                    text _("Hentikan kasus?"):
+                        style "konfirmasi_menyerah_judul"
 
                 text _("Zayn dan Lily akan melapor ke Koordinator bahwa mereka tidak bisa menangani kasus ini. Kasus berakhir tanpa penyelesaian, dan tidak ada pencairan bayaran."):
                     style "konfirmasi_menyerah_teks"
@@ -32,10 +45,6 @@ screen konfirmasi_menyerah():
                     spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
                     xalign 1.0
 
-                    ## Batal harus terbaca sebagai tombol di dalam panel:
-                    ## bidang BORDER #2C303A (1.37:1 lawan SURFACE) dengan
-                    ## teks FOREGROUND (8.87:1). SURFACE di atas SURFACE akan
-                    ## menyisakan teks telanjang (1.00:1).
                     textbutton _("Batal"):
                         style "konfirmasi_menyerah_batal"
                         action Return(False)
@@ -47,55 +56,70 @@ screen konfirmasi_menyerah():
                         yalign 0.5
 
 
+## Kartu dossier dua lapis: luar paper-border, dalam paper. 760 lebar isi
+## (teks 3 baris nyaman); total kartu 832.
 style konfirmasi_menyerah_garis is frame:
-    background TOKEN_PRIMITIVE_COLOR_INK__400
-    padding (2, 2, 2, 2)
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (4, 4, 4, 4)
     xalign 0.5
     yalign 0.5
 
 style konfirmasi_menyerah_isi is frame:
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
-    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2]),
-             int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2]))
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
+    padding (int(TOKEN_SEMANTIC_SPACING_SECTION[:-2]),
+             int(TOKEN_SEMANTIC_SPACING_SECTION[:-2]))
+
+style konfirmasi_menyerah_eyebrow is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    bold True
+    color TOKEN_PRIMITIVE_COLOR_AMBER__700
+    ## Kerning 2px mengikuti label menu utama; belum ada token tracking.
+    kerning 2.0
 
 style konfirmasi_menyerah_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_TITLE[:-2])
-    color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
 
 style konfirmasi_menyerah_teks is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-    color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    ## Jarak baris 4px; belum ada token line-height yang dipakai di sini.
+    line_spacing 4
 
-## Batal: bidang BORDER #2C303A (1.37:1 lawan SURFACE, terbaca sebagai
-## tombol) dengan teks FOREGROUND #D1D5DE (8.87:1); hover INK__600 #434856
-## (teks tetap 6.21:1). Warna isi sengaja gelap, bukan merah seperti
-## "Laporkan": aksi berbahaya harus jadi satu-satunya sorotan.
+## Batal: tombol sekunder di atas kertas (pola kronologi_button): bidang
+## paper-border, hover tinta ink600 dengan teks paper-50. Sengaja tidak merah
+## supaya aksi berbahaya jadi satu-satunya sorotan.
 style konfirmasi_menyerah_batal is button:
-    background Solid(TOKEN_SEMANTIC_COLOR_BORDER)
+    xminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
+    ypadding int(TOKEN_COMPONENT_BUTTON_PADDING_Y[:-2])
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
     hover_background Solid(TOKEN_PRIMITIVE_COLOR_INK__600)
-    ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
-    xpadding int(TOKEN_PRIMITIVE_SPACING__6[:-2])
-    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
 
 style konfirmasi_menyerah_batal_text is button_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-    color TOKEN_SEMANTIC_COLOR_FOREGROUND
-    hover_color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    hover_color TOKEN_PRIMITIVE_COLOR_PAPER__50
 
 ## Tombol berbahaya: merah STAMP dengan teks putih (kontras 4.83:1); hover
 ## lebih gelap (CRIMSON__700) supaya tetap terbaca dan terasa berbeda.
 style konfirmasi_menyerah_tombol is button:
+    xminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
+    ypadding int(TOKEN_COMPONENT_BUTTON_PADDING_Y[:-2])
     background Solid(TOKEN_SEMANTIC_COLOR_STAMP)
     hover_background Solid(TOKEN_PRIMITIVE_COLOR_CRIMSON__700)
-    ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
-    xpadding int(TOKEN_PRIMITIVE_SPACING__6[:-2])
-    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
 
 style konfirmasi_menyerah_tombol_text is button_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
     color TOKEN_SEMANTIC_COLOR_STAMP_FOREGROUND
     hover_color TOKEN_SEMANTIC_COLOR_STAMP_FOREGROUND

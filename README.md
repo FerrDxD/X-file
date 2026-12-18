@@ -14,7 +14,7 @@ Supranatural, bukan kriminal; **logika bertemu firasat** — dua meteran selalu 
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 🎮 Memainkan game                                 | Bangun versi web (lihat perintah di bawah) lalu buka `web.zip`, atau jalankan proyek dari **Ren'Py Launcher** (8.5.3). Distribusi final: itch.io, gratis.                            |
 | 🧑‍💻 Berkontribusi                                 | Baca [AGENTS.md](AGENTS.md) → [docs/AGENTS.md](docs/AGENTS.md), `docs/GOVERNANCE.md`, dan `docs/PRD.md`. Perubahan kecil & terfokus; lint bersih; **jangan ubah canon**.              |
-| 📖 Memahami produk                                | [docs/PRD.md](docs/PRD.md) (keputusan produk, draf 0.7) → [PRODUCT.md](PRODUCT.md).                                                                                                     |
+| 📖 Memahami produk                                | [docs/PRD.md](docs/PRD.md) (keputusan produk, draf 0.9) → [PRODUCT.md](PRODUCT.md).                                                                                                     |
 | ⚙️ Mengubah mekanik inti                          | [docs/ARCHITECT.md](docs/ARCHITECT.md); mesin di `game/core/`, angka penyeimbang hanya di `game/core/tuning.rpy`.                                                                       |
 | 📚 Menambah kasus                                 | Folder baru `game/cases/caseNN/` + data; **mesin inti tidak perlu diubah**. Jaga canon.                                                                                                 |
 | 🎨 Mengubah token/tampilan                        | Edit `design-token.json`, lalu `python tools/gen_tokens.py`. **Jangan edit `game/ui/tokens.rpy` manual.**                                                                               |
@@ -41,7 +41,7 @@ Ren'Py tanpa engine tambahan. State yang berubah wajib `default` (ikut save & ro
 
 | Directory          | ℹ️ Description                                                                                                                                                                                                 |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `game/core/`       | Mesin inti: `meters.rpy`, `investigation.rpy`, `firasat.rpy`, `gates.rpy`, `evidence.rpy`, `deduction.rpy`, `navigation.rpy`; `tuning.rpy` satu tempat angka; `uji_*.rpy` uji mesin.       |
+| `game/core/`       | Mesin inti: `meters.rpy`, `investigation.rpy`, `firasat.rpy`, `gates.rpy`, `evidence.rpy`, `deduction.rpy`, `navigation.rpy`; `tuning.rpy` satu tempat angka. Berkas uji `uji_*.rpy` sudah dihapus 2026-12-07; pengujian kini manual lewat Ren'Py Launcher. |
 | `game/cases/caseNN/` | Data & naskah kasus. `case01/` kasus MVP: `data.rpy`, `b0_penugasan`, `b1_briefing`, `b2_lobi`, `b2_lantai_atas`. Kasus baru = folder baru tanpa ubah mesin.                                                  |
 | `game/ui/` + `game/screens.rpy` | Layar & style; `screen_papan`, `screen_survei`, `screen_analisis`, `screen_pesan`, `screen_meters`, dll. `game/ui/tokens.rpy` hasil generator.                                                         |
 | `game/images/`, `game/audio/`, `game/font/` | Aset siap-build **WebP 1920×1080**; sprite `spr_zayn_default`/`spr_lily_default`; font **Inter, JetBrains Mono, Merriweather (OFL 1.1)**; setiap aset wajib catatan sumber.                                  |
@@ -55,7 +55,7 @@ To learn more, read [docs/ARCHITECT.md](docs/ARCHITECT.md).
 
 **Batasan web:** tanpa threading; tanpa preload latar; file >50MB tidak di-cache; audio baru berbunyi setelah interaksi pertama; UI nyaman untuk sentuh (target ≥48px) maupun mouse; lanskap 16:9. Detail di `docs/ARCHITECT.md` bagian 3 & `docs/AGENTS.md` bagian 9.
 
-**Status:** MVP dalam pengerjaan (draf produk 0.7; milestone `docs/MILESTONES.md` draf 0.4). Belum ada klaim playtest/press; uji mesin `uji_*.rpy` dipanggil `call uji_mX` di mode dev (`config.developer`), testcase `renpy` lewat `renpy test`. Belum diuji penuh di build web Launcher dari lingkungan ini.
+**Status:** MVP dalam pengerjaan (draf produk 0.9; milestone `docs/MILESTONES.md` draf 0.4). Belum ada klaim playtest/press; berkas uji `uji_*.rpy` sudah dihapus 2026-12-07, jadi pengujian kini manual (lint + jalur yang diubah di Ren'Py Launcher). Belum diuji penuh di build web Launcher dari lingkungan ini.
 
 ## Links
 
@@ -68,7 +68,7 @@ To learn more, read [docs/ARCHITECT.md](docs/ARCHITECT.md).
 ### Development Roadmap
 
 - [docs/MILESTONES.md](docs/MILESTONES.md) — urutan pengerjaan M0…M12, status, dan "Selesai bila".
-- `docs/PRD.md` bagian 15 — keputusan terbuka produk/teknis/aset (draf 0.7).
+- `docs/PRD.md` bagian 15 — keputusan terbuka produk/teknis/aset (draf 0.9).
 
 ## License
 

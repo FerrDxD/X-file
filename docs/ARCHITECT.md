@@ -5,9 +5,9 @@
 | **Proyek** | Berkas Mistis (visual novel horor investigasi supranatural) |
 | **Engine** | Ren'Py **8.5.3** (dikunci, M0.1; rilis stabil terbaru yang mendukung build **Web (Beta)** saat penguncian) |
 | **Target MVP** | Web browser (HTML5) di itch.io, PC dan HP |
-| **Merujuk ke** | `PRD.md` v0.7 |
-| **Status** | Draf 0.9 |
-| **Tanggal** | 2026-12-01 |
+| **Merujuk ke** | `PRD.md` v0.9 |
+| **Status** | Draf 0.37 |
+| **Tanggal** | 2026-12-18 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran teknis yang belum dikunci. Angka-angka penyeimbang (nilai meteran, ambang) adalah titik awal untuk di-tuning lewat playtest.
 
@@ -488,15 +488,15 @@ Diukur dengan **jumlah aksi investigasi** (`aksi_di_lokasi`), bukan waktu nyata.
 
 | Kondisi | Efek (angka di `tuning.rpy`, aturan ditetapkan di `PRD.md` §15.2) |
 |---|---|
-| `rasionalitas <= RASIO_AMBANG_RENDAH` | Sebagian opsi dialog tenang hilang; opsi analisis menyempit |
-| `ketakutan >= TAKUT_AMBANG_TINGGI` | Efek gangguan visual dan audio menguat; firasat kurang andal |
-| `rasionalitas == 0` atau `ketakutan == maks` | Memicu ending buruk atau memaksa kasus dihentikan |
+| `rasionalitas <= RASIO_AMBANG_RENDAH` | Saat ambang tercapai: blackout sesaat (`tampil_blackout()`). Konten membaca `status_rasio` untuk dialog status. `opsi_analisis()` menyembunyikan opsi bertanda `~` saat status bukan `normal`, tetapi belum dipakai di kasus 1 |
+| `ketakutan >= TAKUT_AMBANG_TINGGI` | Saat ambang tercapai: lampu berkedip (`kedip_lampu()`). Firasat memakai `teks_samar` bila konten menyediakannya. Konten membaca `status_takut` untuk dialog status |
+| `rasionalitas == 0` atau `ketakutan == maks` | `tentukan_ending()` memprioritaskan ending buruk dengan alasan `meter`; overlay `fx_reaktif` rutin menyala |
 
 ### 8.4 UI meteran
 
 - Dua bar, **tanpa label nama dan tanpa ikon karakter**, dibedakan **hanya lewat warna** (nilai warna di `design-token.json`).
 - Posisi tetap di layar (rasionalitas selalu di satu sisi, ketakutan di sisi lain) agar tetap terbaca bagi pemain buta warna.
-- Implementasi dengan `bar value FieldValue(rasionalitas, "nilai", range=RASIO_MAKS)`; satu bar tidak perlu teks.
+- Implementasi dengan `MeterBar` (subclass `BarValue` hanya-baca, `adjustable=False`) di `ui/screen_meters.rpy`, bukan `FieldValue`: `FieldValue` bisa diseret pemain dan menulis nilai meteran tanpa lewat `Meter.ubah()`/`cek_ambang()`. Arah isi berlawanan (rasionalitas dari kanan, ketakutan dari kiri) sebagai pembeda selain warna. Satu bar tidak perlu teks.
 
 ### 8.5 Audio
 
@@ -541,7 +541,7 @@ init python:
 | Lint | Jalankan Ren'Py lint secara rutin |
 | Uji logika mesin | **Dihapus 2026-12-07 atas permintaan pemilik** (game rampung): berkas `core/uji_*.rpy` beserta kerangka `uji_kerangka.rpy`, registry `UJI_MILESTONE`, dan label `uji_semua` tidak ada lagi di repo. Riwayat pengujian per milestone tetap tersimpan di git log dan tercatat sebagai riwayat di `MILESTONES.md`. Pengujian kini manual: jalur lengkap menuju 3 ending di Launcher/HP |
 | Verifikasi cepat saat mengubah kode | `lint` (bukti dari `log.txt`, bukan status keluar) lalu jalankan jalur yang diubah secara manual di Launcher |
-| Debug | Konsol dev (Shift+O) dan menu debug yang aktif hanya saat `config.developer` |
+| Debug | Konsol dev (Shift+O). Menu debug §11.3 masih usulan dan belum ada di kode |
 | Jalur lengkap | Selesaikan kasus 1 menuju masing-masing dari 3 ending |
 | Meteran | Uji ambang dan pemicu ending buruk |
 | Rollback | Pastikan penalti tidak bisa dihindari lewat rollback |
@@ -590,6 +590,7 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.37 | 2026-12-18 | Sinkronisasi dokumen dengan kode: §8.3 tabel ambang diselaraskan dengan perilaku nyata (`tampil_blackout()`, `kedip_lampu()`, `teks_samar`, prioritas ending buruk alasan `meter`; `opsi_analisis()` belum dipakai di kasus 1); §8.4 `FieldValue` diganti `MeterBar`; §11.2 baris debug tidak lagi menyebut menu debug yang belum ada; header merujuk `PRD.md` v0.9. |
 | 0.36 | 2026-12-08 | **Pelat nama kembali jadi tab TERTUTUP - keputusan final pemilik atas rev 0.35 (2026-12-08: "tab tertutup biasa sih. jadi bentuknya persegi panjang utuh tanpa ada rusuk/garis yang terpotong").** Rev 0.35 sudah memindahkan pelat ke atas garis kotak, tetapi sisi atasnya sengaja dibiarkan terbuka; pemilik menilai bentuk itu tetap terbaca sebagai rusuk terpotong. (1) **Perubahan:** padding `namebox` kembali simetris di empat sisi (`NAMEPLATE_GARIS_TEPI` di atas, kiri, kanan, bawah), jadi pelat kini persegi panjang utuh dengan garis penuh di keempat sisi seperti tab arsip. `yanchor 1.0` + `ypos 0` tetap: tepi bawah pelat berimpit dengan garis atas kotak dialog, sehingga pelat duduk di atas kotak, bukan menggantung di bawahnya. (2) **Ketebalan garis 2px -> 3px.** Diukur pada matriks piksel tangkapan 775x435 (skala 0,40) dan 600x337 (skala 0,31): pita 2px kadang jatuh ke fase pembulatan yang menyusut ke 0-1 px dan sisi atas sempat tidak terlihat, sedangkan pita 3px selalu menyisakan minimal satu baris piksel di semua ukuran uji. `DIALOG_GARIS_TEPI` kotak dialog tetap 2px (tidak diubah). (3) **Yang tidak berubah:** `namebox_isi` (`SURFACE_ELEVATED` + padding 8px), warna garis `INK__400`, posisi horizontal `gui.name_xpos` 360, tinggi kotak dialog. Satu perubahan gaya global: berlaku untuk semua pembicara di semua adegan. (4) **Verifikasi:** `renpy test` sementara (dihapus sesudahnya) menangkap Zayn, Lily, Koordinator, Suhendra pada 1184x666, 775x435, dan 600x337, plus adegan prolog `c01_b0_penugasan` (Koordinator menugaskan Zayn dan Lily) pada 775x435. Keempat sisi garis terbaca di semua skala, tidak ada garis ganda, dan pelat tidak menutupi teks dialog. `lint` bersih, tanpa `errors.txt`. |
 | 0.35 | 2026-12-08 | **Pelat nama duduk di ATAS garis kotak dialog - "terbalik" akhirnya selesai (laporan pemilik 2026-12-08: "kotak tag namanya masih terbalik, seharusnya yang ada garisnya yang di bawah").** (1) **Sebabnya bukan padding lagi:** rev 0.33 sudah menghapus pita garis di sisi atas pelat, tetapi pelat masih menempel dari ATAS kotak dialog (`ypos 0`, tanpa anchor). Tepi atas pelat karena itu persis berimpit dengan garis atas kotak dialog, sehingga yang terlihat tetap garis di ATAS pelat dan pelat terbaca sebagai kotak yang menggantung di bawah garis - persis cacat yang dilaporkan, dan terjadi pada keempat nama karena ini gaya global `style namebox`, bukan susunan per-nama. (2) **Perbaikan:** `style namebox` diberi `yanchor 1.0` (dengan `ypos gui.name_ypos` = 0). Tepi BAWAH pelat kini jatuh di tepi atas isi kotak, jadi pelat duduk di atas garis kotak: sisi bawahnya berimpit dengan garis atas kotak dialog (pita garis pelat 2px menutupi pita kotak yang sama, jadi tetap satu garis), sedangkan sisi atasnya benar-benar terbuka. Kiri/kanan/bawah tetap bergaris 2px, sisi atas tanpa pita - sama dengan keputusan rev 0.33, sekarang benar-benar terlihat. (3) **Yang tidak berubah:** `namebox_isi` (`SURFACE_ELEVATED` + padding 8px), `NAMEPLATE_GARIS_TEPI` 2px, `INK__400` sebagai warna garis, posisi horizontal (`gui.name_xpos` 360). Tidak ada perbaikan per-karakter: satu perubahan gaya berlaku untuk semua pembicara di semua adegan. (4) **Verifikasi:** `renpy test` sementara (dihapus sesudahnya) menangkap keempat nama - Zayn, Lily, Koordinator, Suhendra - pada 1184x666 (skala 0,62) dan 775x435 (skala 0,40): semuanya tanpa garis atas, garis kiri/kanan turun ke garis kotak, dan tidak ada garis ganda. Latar uji `INK__800` (`#1E2128`) sengaja dipakai karena sama dengan isi pelat (1.00:1) - kalau pelat masih menyisakan pita garis di atas, pita itu akan terlihat jelas di latar ini. `lint` bersih, tanpa `errors.txt`. (5) **Konsekuensi tata letak:** pelat kini menempati area di atas kotak dialog (sekitar 50px pada 1920x1080), bukan di dalam kotak. Kotak dialog dan teks dialog tidak bergeser. |
 | 0.34 | 2026-12-08 | **Jalur menghentikan kasus lewat ponsel (permintaan pemilik).** Ponsel di papan tidak lagi membuka riwayat pesan: `PAPAN_PESAN` (nilai kawat rilis dipertahankan) sekarang membuka `screen konfirmasi_menyerah`, lalu memanggil label kasus yang didaftarkan lewat `def_menyerah(kasus, label)` (`MENYERAH` di `core/navigation.rpy`, pola `def_lokasi`). Konfirmasi wajib karena ponsel adalah tombol besar di layar sentuh. Konten baru `cases/case01/b8_menyerah.rpy`: percakapan telepon layar hitam tanpa sprite (pola `b7`) + pembungkus `c01_b8_menyerah` yang mencatat ending baru `c01_menyerah` lewat `catat_kasus_menyerah(kasus)` (`core/endings.rpy`; memblokir rollback) lalu `renpy.full_restart()`. **Tidak** ada `screen laporan`, laporan kasus berhasil, atau pencairan bayaran — pengecualian sadar terhadap PRD §7.6 yang dicatat di sana. `screen pesan` tidak lagi punya pemanggil, tetapi `riwayat_pesan` tetap dipakai prolog/indikator panggilan. Tabel API §7.10, pohon §4, dan §7.11/§7.12 diperbarui. `lint` bersih; uji jalur nyata dilakukan lewat Launcher/HP (tanpa berkas uji baru). |

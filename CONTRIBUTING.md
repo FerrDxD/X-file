@@ -45,7 +45,7 @@ Terima kasih! Proyek ini **open source** dengan **maintainer tunggal** (`docs/GO
 | Kompilasi cepat | `renpy.exe <folder-proyek> --compile`. |
 | Build web | **Launcher → Web (Beta) → Build Web Application** → `web.zip`. *(tidak lewat CLI)* |
 | Hasilkan token | `python tools/gen_tokens.py` (`--check` validasi). |
-| Uji mesin | `call uji_mX` di mode dev (`config.developer`); testcase `renpy` lewat `renpy test`. |
+| Uji manual | Jalankan jalur yang diubah di **Ren'Py Launcher** atau build web. Berkas uji `uji_*.rpy` sudah dihapus 2026-12-07; tidak ada lagi `call uji_mX` maupun `uji_semua`. |
 
 ## 5. Kriteria penerimaan
 

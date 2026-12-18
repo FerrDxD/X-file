@@ -4,6 +4,17 @@
 ## protokol survei (SURVEI_BERKAS/SURVEI_LILY/SURVEI_KELUAR) yang dimiliki
 ## core/investigation.rpy — bukan literal di sini (laporan arsitektur 2026-12-01,
 ## kandidat 4). Nilai kawatnya tetap sama: id hotspot, "berkas", "lily", "keluar".
+##
+## Kontrak mekanik TIDAK berubah: loop `daftar_hotspot(lokasi)` dan area
+## hotspot tetap sama, tombol bersama tetap memakai `Return(SURVEI_*)`.
+##
+## Visual dirapikan 2026-12-18 mengikuti arah "kertas arsip" (layar kronologi,
+## berkas, papan, laporan): tombol bersama (Tanya Lily, Berkas, Kembali)
+## diletakkan di slip kertas `paper_elevated` berbingkai `paper-border` di atas
+## adegan lokasi. Hotspot tetap transparan; sorotan hover tidak berubah. Tombol
+## memakai bidang `paper-border` dengan teks tinta kertas, hover tinta `ink600`
+## dengan teks `paper-50` (pola tombol sekunder layar lain). Tanpa aset, shadow,
+## gradien. Font UI saja.
 
 screen survei(lokasi):
 
@@ -14,64 +25,67 @@ screen survei(lokasi):
             style "survei_hotspot"
             action Return(h["id"])
 
-    hbox:
+    ## Slip tombol bersama di bawah tengah. `yoffset -32` memberi jarak dari
+    ## tepi bawah layar; koordinat hotspot tidak berubah.
+    frame:
+        style "survei_slip_garis"
         xalign 0.5
         yalign 1.0
-        spacing int(TOKEN_PRIMITIVE_SPACING__4[:-2])
+        yoffset -32
 
-        textbutton _("Tanya Lily"):
-            style "survei_tombol"
-            action Return(SURVEI_LILY)
+        frame:
+            style "survei_slip"
 
-        textbutton _("Berkas"):
-            style "survei_tombol"
-            action Return(SURVEI_BERKAS)
+            hbox:
+                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
 
-        textbutton _("Kembali"):
-            style "survei_tombol"
-            action Return(SURVEI_KELUAR)
+                textbutton _("Tanya Lily"):
+                    style "survei_tombol"
+                    action Return(SURVEI_LILY)
+
+                textbutton _("Berkas"):
+                    style "survei_tombol"
+                    action Return(SURVEI_BERKAS)
+
+                textbutton _("Kembali"):
+                    style "survei_tombol"
+                    action Return(SURVEI_KELUAR)
 
 
+## Hotspot: bidang transparan, sorotan hover dari token (tidak diubah).
 style survei_hotspot is button:
     background None
     hover_background TOKEN_COMPONENT_HOTSPOT_HOVER_BG
 
-## Tombol navigasi bersama: dipakai 16 tempat di 9 layar (analisis, basement,
-## berkas, laporan, papan, pesan, survei).
-##
-## Perbaikan 2026-12-07 (temuan rev 0.25, dikerjakan karena ini yang paling
-## merugikan pemain): tiga tempat memakai `sensitive` untuk mengunci tombol -
-## "Simpulkan" di layar analisis (`sensitive pilihan_lengkap()`), "Buka pintu"
-## dan "Konfirmasi" di basement - tetapi gaya ini tidak punya
-## `insensitive_background` maupun `insensitive_color`. Akibatnya tombol yang
-## mati tampak persis sama dengan yang hidup: pemain mengklik "Simpulkan" tanpa
-## melengkapi slot, tidak terjadi apa-apa, dan tidak ada satu pun petunjuk
-## kenapa. Itu dead-end yang menipu, bukan sekadar kotak yang tak terlihat.
-##
-## Keadaan mati dibuat semantik, bukan sekadar lebih gelap: bidangnya HILANG
-## (`None`) dan teksnya redup, sehingga yang tersisa hanya label - "ini bukan
-## tombol". Bidang mati tidak mungkin disamakan dengan latar karena tombol ini
-## dipakai di atas adegan bergambar (screen_survei), latar BACKGROUND
-## (analisis), dan panel basement, jadi `None` adalah satu-satunya pilihan yang
-## benar di semua tempat. Teks redup tetap MUTED_FOREGROUND #8B92A3 - 6.28:1
-## lawan BACKGROUND, 5.81:1 lawan SURFACE - karena mematikan tombol tidak boleh
-## menyembunyikan informasi.
-##
-## `hover_background` dinaikkan dari SURFACE_ELEVATED #1E2128 (delta hanya
-## 1.12:1 dari bidang diam, praktis tak terasa) ke INK__600 #434856 (2.03:1).
-## Nilai ini sama dengan garis diam slot analisis dan tombol bukti, jadi
-## kosakata visualnya konsisten; teks #D1D5DE di atasnya tetap 6.21:1.
+## Slip tombol bersama: dua lapis (luar paper-border, dalam paper-elevated),
+## sudut tegas tanpa bayangan.
+style survei_slip_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (4, 4, 4, 4)
+
+style survei_slip is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+## Tombol navigasi bersama: dipakai di layar survei (Tanya Lily, Berkas,
+## Kembali). Bidang paper-border di atas slip kertas, hover tinta ink600 dengan
+## teks paper-50 (kontras tetap tinggi). Keadaan mati tetap semantik: bidang
+## hilang (`None`) dan teks redup ink600 di atas slip terang, sehingga tombol
+## mati terbaca sebagai label, bukan tombol.
 style survei_tombol is button:
-    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE)
+    xminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
+    ypadding int(TOKEN_COMPONENT_BUTTON_PADDING_Y[:-2])
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
     hover_background Solid(TOKEN_PRIMITIVE_COLOR_INK__600)
     insensitive_background None
-    ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
-    xpadding int(TOKEN_PRIMITIVE_SPACING__6[:-2])
-    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
 
 style survei_tombol_text is button_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-    color TOKEN_SEMANTIC_COLOR_FOREGROUND
-    hover_color TOKEN_SEMANTIC_COLOR_FOREGROUND
-    insensitive_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    hover_color TOKEN_PRIMITIVE_COLOR_PAPER__50
+    insensitive_color TOKEN_PRIMITIVE_COLOR_INK__600

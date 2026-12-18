@@ -9,6 +9,10 @@
 
 init python:
     renpy.music.register_channel("ambient", mixer="sfx", loop=True)
+    ## Ambient juga berhenti saat kembali ke menu utama atau memuat save.
+    ## Bawaan Ren'Py hanya menghentikan sound/voice/movie.
+    if "ambient" not in config.main_menu_stop_channels:
+        config.main_menu_stop_channels.append("ambient")
 
 
 ## === Transform efek (M5.1) ==============================================
@@ -81,10 +85,28 @@ init python:
             return
         renpy.show_layer_at(fx_habis, FX_LAYER, reset=True)
 
+    def putar_suara(berkas):
+        ## Efek suara pendek di channel "sound". Aman bila berkas belum termuat
+        ## atau gagal diputar (mis. audio diblokir browser): cerita tetap lanjut
+        ## tanpa suara, bukan berhenti karena galat audio.
+        if not _fx_boleh():
+            return
+        if not renpy.loadable(berkas):
+            return
+        try:
+            renpy.sound.play(berkas)
+        except Exception:
+            pass
+
     def mulai_dengung(berkas):
         if not _fx_boleh():
             return
-        renpy.music.play(berkas, channel="ambient", loop=True)
+        if not renpy.loadable(berkas):
+            return
+        try:
+            renpy.music.play(berkas, channel="ambient", loop=True)
+        except Exception:
+            pass
 
     def hentikan_dengung():
         ## Guard di sini redundan (music.stop sudah diam saat init) — disimpan

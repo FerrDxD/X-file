@@ -46,7 +46,7 @@ init python:
             "menunggu penutup kasus."
         ),
         teks_alasan={
-            "pemakaman": "Kesimpulan `benar` + pilihan pemakaman layak.",
+            "pemakaman": "Simpulan dibaca utuh, lalu jasad korban diserahkan kepada klien untuk diuruskan dengan layak.",
         },
     )
     def_ending(
@@ -60,8 +60,8 @@ init python:
             "sementara; akar belum selesai. Pencairan terbatas menunggu penutup kasus."
         ),
         teks_alasan={
-            "pengusiran": "Kesimpulan `benar` + pilihan pengusiran paksa tanpa memindahkan jasad.",
-            "sebagian": "Kesimpulan `sebagian`; penyelesaian terbuka tetapi opsi terbatas.",
+            "pengusiran": "Simpulan dibaca utuh, tetapi jasad korban tidak dipindahkan; pengusiran hanya meredakan gangguan untuk sementara.",
+            "sebagian": "Bukti hanya cukup untuk sebagian simpulan; yang bisa ditunjukkan ditutup dengan hati-hati.",
         },
     )
     def_ending(
@@ -74,9 +74,9 @@ init python:
             "Laporan apa adanya diserahkan; pencairan pembayaran ditunda."
         ),
         teks_alasan={
-            "tanpa_sumber": "Menutup kasus tanpa menemukan sumber gangguan, atau kesimpulan kosong.",
-            "salah_baca": "Kesimpulan dari bukti keliru.",
-            "meter": "Meteran ekstrem memicu ending buruk.",
+            "tanpa_sumber": "Kasus ditutup sebelum sumber gangguan ditemukan dan dihadapi.",
+            "salah_baca": "Simpulan yang dicatat keliru; bukti dibaca dengan cara yang salah.",
+            "meter": "Zayn dan Lily sampai di ujung kekuatan mereka sebelum kasus ini selesai.",
         },
     )
 
@@ -123,6 +123,18 @@ label c01_b6_penyelesaian:
 
     suhendra "Dan apa arti temuan itu untuk gedung ini?"
     z "Jasadnya harus dipindahkan + diuruskan dengan layak; sumber gangguan di ruang listrik harus dihadapi, bukan ditutup rapi. Pilihan yang ada saya sampaikan seadanya."
+
+    ## Dampak meteran di cerita (hanya membaca status, R2). Bila meteran
+    ## ekstrem, kondisi Zayn/Lily terlihat sebelum pilihan penyelesaian,
+    ## sehingga ending buruk karena meteran (M8.3) punya sebab yang terbaca.
+    if status_takut in ("tinggi", "penuh"):
+        show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+        l "Zayn... beratnya masih terbawa. Tanganku belum berhenti gemetar."
+        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+        z "Kita selesaikan di meja ini. Setelah itu kita keluar."
+    if status_rasio in ("rendah", "habis"):
+        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+        z "Aku akan menjawab pelan-pelan. Kepalaku belum sejernih tadi pagi."
 
     menu:
         "Bagaimana menghadapi arwah korban?"

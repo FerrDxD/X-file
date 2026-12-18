@@ -12,7 +12,7 @@
 ##
 ## Tanda _() yang mengelilingi string menandai itu dapat di terjemahkan.
 
-define config.name = _("berkas_mistis")
+define config.name = _("Berkas Mistis")
 
 
 ## Versi Permainan.
@@ -41,8 +41,8 @@ define build.name = "berkas_mistis"
 ## False akan menyembunyikan mixer yang sesuai.
 
 define config.has_sound = True
-define config.has_music = True
-define config.has_voice = True
+define config.has_music = False
+define config.has_voice = False
 
 
 ## Untuk mengijinkan pengguna memainkan test suara di chanel suara atau musik,

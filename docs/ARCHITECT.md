@@ -209,7 +209,7 @@ Semua dideklarasikan dengan `default` supaya ikut save dan rollback.
 | Konstanta | Nilai awal | Keterangan |
 |---|---|---|
 | `RASIO_MAKS` / `RASIO_AWAL` | 100 / 100 | Meteran Zayn mulai penuh |
-| `RASIO_PENALTI_SALAH` | 10 | Pengurang per keputusan salah |
+| `RASIO_PENALTI_SALAH` | 25 | Pengurang per simpulan analisis yang salah (diperkuat 2026-12-18 dari 10; tiga kali salah di bawah `RASIO_AMBANG_RENDAH`, empat kali -> habis) |
 | `TAKUT_MAKS` / `TAKUT_AWAL` | 100 / 0 | Meteran Lily mulai kosong |
 | `TAKUT_PER_AKSI` | 2 | Penambah per aksi investigasi di lokasi |
 | `TAKUT_PER_FIRASAT` | 8 | Penambah per pemakaian Tanya Lily |

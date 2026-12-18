@@ -159,6 +159,7 @@ label c01_b2_lantai_atas:
             z "Atau mungkin memang sengaja tidak ditinggalkan."
 
     # Insiden: suasana memburuk. Ketakutan Lily naik dari lingkungan.
+    $ putar_suara("audio/sfx/pintu_banting.ogg")
     "Saat aku berbalik, pintu kamar bergerak sendiri — pelan, lalu membanting. Lampu di lorong mati semua sekaligus."
     show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
     show spr_lily_default as lily at spr_lily_kiri with dissolve

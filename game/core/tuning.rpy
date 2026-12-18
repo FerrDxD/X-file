@@ -3,7 +3,12 @@
 
 define -100 RASIO_MAKS = 100
 define -100 RASIO_AWAL = 100
-define -100 RASIO_PENALTI_SALAH = 10
+## Penalti simpulan analisis yang salah (M7.2; ARCHITECT 7.7). Diperkuat dari
+## 10 menjadi 25 (seperempat bar, sama dengan keputusan terburu-buru lantai
+## atas) supaya kesalahan membaca bukti terasa: satu salah -> 75, dua -> 50,
+## tiga -> 25 (di bawah RASIO_AMBANG_RENDAH 30: memicu blackout),
+## empat -> 0 (habis: memicu ending buruk lewat meteran).
+define -100 RASIO_PENALTI_SALAH = 25
 define -100 RASIO_AMBANG_RENDAH = 30
 define -100 TAKUT_MAKS = 100
 define -100 TAKUT_AWAL = 0
@@ -17,8 +22,8 @@ define -100 TAKUT_AMBANG_TINGGI = 70
 ## dan bar tidak menampilkan angka, jadi 8% dari lebar bar praktis tak terbaca.
 ## Sekarang tiap keputusan terburu-buru -25 (seperempat bar) dan tiap keputusan
 ## metodis +10. Scene ini punya TIGA titik keputusan, jadi:
-##   3x terburu-buru          -> 100 - 75 = 25  -> melewati RASIO_AMBANG_RENDAH
-##                               (30): blackout + opsi analisis menyempit
+##   3x terburu-buru          -> 100 - 75 = 25  -> di bawah RASIO_AMBANG_RENDAH
+##                               (30): memicu blackout
 ##   2 terburu-buru, 1 metodis -> 100 - 50 + 10 = 60
 ##   1 terburu-buru, 2 metodis -> 100 - 25 + 20 = 95
 ## Pemulihan sengaja lebih kecil dari penalti: satu keputusan metodis tidak

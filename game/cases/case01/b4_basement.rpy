@@ -55,6 +55,11 @@ label c01_b4_basement:
     if c01_basement_selesai:
         jump .selesai
 
+    ## Dengung ambient basement (mixer sfx, ARCHITECT 8.5). Berhenti saat arus
+    ## putus, saat pemain menunda, dan saat keluar ke penyelesaian. Papan
+    ## navigasi juga menghentikannya sebagai jaring pengaman saat kembali.
+    $ mulai_dengung("audio/ambient/dengung_basement.ogg")
+
     if c01_basement_diperkenalkan:
         jump .denah
 
@@ -76,6 +81,7 @@ label c01_b4_basement:
     ## lewat API meteran (M2); angka dari tuning.rpy.
     $ tambah_ketakutan(TAKUT_BASEMENT_GELAP)
     $ kedip_lampu()
+    $ putar_suara("audio/sfx/lampu_kedip.ogg")
     "Senter berkedip sekali. Di ujung lorong, sesuatu seperti berdesir lalu diam."
     show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
     show spr_lily_default as lily at spr_lily_kiri with dissolve
@@ -91,6 +97,7 @@ label .denah:
     $ pintu_pilihan = _return
 
     if pintu_pilihan is None:
+        $ hentikan_dengung()
         "Kami menunda. Basement terlalu gelap untuk diterangi setengah hati."
         return
 
@@ -118,6 +125,7 @@ label .listrik:
     $ urutan_listrik = _return
 
     if urutan_listrik is None:
+        $ hentikan_dengung()
         "Kami mundur dari panel. Masuk dengan arus masih hidup terlalu berisiko."
         return
 
@@ -127,6 +135,7 @@ label .listrik:
         $ tambah_ketakutan(TAKUT_BASEMENT_LISTRIK_SALAH)
         $ kedip_lampu()
         $ getar_layar()
+        $ putar_suara("audio/sfx/getar_listrik.ogg")
         "Urutan putusnya salah. Lampu darurat menyala terlalu terang lalu mati; dengung naik satu oktaf, lalu diam."
         show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
         show spr_lily_default as lily at spr_lily_kiri with dissolve
@@ -137,6 +146,7 @@ label .listrik:
         jump .listrik
 
     ## Urutan benar: arus putus, ruang listrik aman dimasuki.
+    $ hentikan_dengung()
     "Panel utama, lalu cadangan, terakhir sisa dengung — satu per satu arus meredam. Diam yang asing mengikuti."
     show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
@@ -156,9 +166,31 @@ label .listrik:
     ## tanpa penjelasan cara jasad berada di sana.
     $ temukan_bukti("c01_konfirmasi_ruang_listrik")
 
+    ## Dampak meteran di cerita (hanya membaca status, R2): rasa lelah dan
+    ## takut mereka mewarnai penutup basement. Canon tidak berubah: tidak ada
+    ## jawaban baru soal pelaku, korban, atau cara jasad di sini.
+    if status_takut in ("tinggi", "penuh"):
+        show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+        show spr_lily_default as lily at spr_lily_kiri with dissolve
+        l "Zayn. Cepat. Aku tidak bisa berlama-lama di sini."
+        show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+        show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+        z "Sudah selesai. Kita naik."
+    if status_rasio in ("rendah", "habis"):
+        show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+        show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+        z "Catatannya harus rapi. Tanganku gemetar... bukan karena dingin."
+        show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+        show spr_lily_default as lily at spr_lily_kiri with dissolve
+        l "Kamu yang tadi bilang tetap terang."
+        show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+        show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+        z "Iya. Aku sedang berusaha."
+
     $ c01_basement_selesai = True
 
 label .selesai:
+    $ hentikan_dengung()
     ## Setelah area 4 selesai, story otomatis melanjutkan ke penyelesaian kasus
     ## (M9.8 b6): percakapan dengan Suhendra lagi, laporan + kesimpulan Zayn,
     ## pilihan pengaruhi ending. Hanya sekali (flag `c01_kasus_selesai`).

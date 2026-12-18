@@ -97,7 +97,11 @@ label .loop:
     if _return == PAPAN_ANALISIS:
         if kasus in ANALISIS:
             call screen analisis(kasus)
-            if _return == SURVEI_BERKAS:
+            if _return == "salah":
+                ## Umpan balik langsung atas penalti analisis (M7.2): pemain
+                ## tahu simpulannya keliru dan rasionalitas Zayn turun.
+                $ renpy.notify("Simpulan keliru. Rasionalitas Zayn turun.")
+            elif _return == SURVEI_BERKAS:
                 call screen berkas
         jump .loop
 
@@ -107,4 +111,7 @@ label .loop:
     ## Pergantian area dihitung satu aksi investigasi (PRD §6).
     $ on_aksi_investigasi()
     call expression LOKASI[_return]["label"]
+    ## Jaring pengaman: apa pun jalur keluar area (termasuk kembali ke lobi),
+    ## dengung ambient tidak boleh terbawa ke papan navigasi.
+    $ hentikan_dengung()
     jump .loop

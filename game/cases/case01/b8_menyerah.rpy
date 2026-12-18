@@ -32,7 +32,7 @@ init python:
             "Tidak ada laporan yang bisa diserahkan ke klien; pencairan tidak diproses."
         ),
         teks_alasan={
-            "menyerah": "Pemain menghentikan kasus lewat ponsel di papan.",
+            "menyerah": "Zayn memilih menghentikan kasus lewat ponsel, bukan menutupnya diam-diam.",
         },
     )
 

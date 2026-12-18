@@ -3,15 +3,30 @@
 ## Berkas/Analisis/Pesan ada di core/navigation.rpy. Lokasi berasal dari
 ## registry LOKASI milik data kasus, bukan literal di sini.
 ##
-## V2 (2026-12-02): papan menjadi meja investigasi. Polaroid lokasi, buku dua
-## halaman (analisis + status simpulan), perkamen berkas, ponsel, stempel
-## progres, catatan tugas, dan denah hotel sebagai latar. Semua bentuk dari
-## Solid/frame; tanpa aset dan tanpa bayangan (DESIGN.md). "Kedalaman" memakai
-## lembar kertas yang digeser, bukan drop shadow. Sejak 2026-12-08 ponsel
-## membuka konfirmasi menyerah, bukan riwayat pesan.
+## Kontrak mekanik TIDAK berubah: `call screen papan(kasus)` mengembalikan id
+## lokasi dari `daftar_lokasi()` — lokasi bersyarat yang belum terbuka tetap
+## disembunyikan oleh registry, jadi area Y baru muncul setelah syarat area X
+## terpenuhi — atau PAPAN_BERKAS / PAPAN_ANALISIS / PAPAN_PESAN / PAPAN_KELUAR.
+## Tombol Analisis tetap mati selama `kasus` belum terdaftar di ANALISIS.
+## `posisi` di registry LOKASI (kontrak ARCHITECT 7.10) tidak diubah; layar
+## menata kartu dalam kisi 2 kolom supaya lokasi yang terbuka selalu rapi tanpa
+## tumpang tindih (4 lokasi kasus 1 mengisi penuh kisi 2x2).
+##
+## Visual dirapikan 2026-12-18 mengikuti layar kronologi/berkas (arah "kertas
+## arsip"): lembar `paper` berbingkai `paper-border` di atas latar `background`
+## (Paper-over-Ink, DESIGN.md), kartu dan panel `paper_elevated` berbingkai,
+## catatan tugas sticky note, stempel progres crimson, amber700 hanya untuk
+## aksen (eyebrow, nama lokasi, aksi, judul tindakan, hover). Tanpa aset,
+## shadow, gradien. Font dossier + UI saja.
+##
+## Tata letak 1920x1080: sheet penuh dengan padding halaman, header 140px
+## (eyebrow kasus, judul, petunjuk, stempel progres di kanan), isi 660px dua
+## kolom (kiri 1160: kisi 2x2 kartu lokasi 568x300; kanan 568: panel tindakan
+## dan catatan tugas), footer 48px (‹ Kembali di kiri). Angka tanpa padanan
+## token ditandai di komentarnya (pola M1.5).
 
-## Rotasi kecil untuk kertas yang ditempel. Tombol tetap persegi (area sentuh
-## tidak ikut miring); hanya isi visualnya yang diputar.
+## Rotasi kecil untuk stempel. Stempel bukan tombol, jadi area sentuh tidak
+## terpengaruh; hanya isi visualnya yang diputar.
 transform papan_miring(sudut=0.0):
     rotate sudut
 
@@ -19,326 +34,421 @@ screen papan(kasus):
 
     modal True
 
+    $ lokasi = daftar_lokasi()
     $ jumlah_bukti = len(bukti_ditemukan)
     $ hasil_simpulan = hasil_analisis.get(kasus, "")
+    $ analisis_tersedia = kasus in ANALISIS
 
-    fixed:
-        add Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
-
-        ## Papan kertas: bingkai tipis, lalu permukaan. Tanpa bayangan.
-        add Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER):
-            xpos 150
-            ypos 110
-            xysize (1620, 860)
-        add Solid(TOKEN_SEMANTIC_COLOR_PAPER):
-            xpos 160
-            ypos 120
-            xysize (1600, 840)
-
-        ## Denah hotel samar: garis lipatan di atas kertas, bukan gambar.
-        ## Digambar sebelum objek supaya polaroid dan buku menutupinya.
-        for denah in (
-                (720, 190, 980, 2), (720, 928, 980, 2),
-                (720, 190, 2, 740), (1698, 190, 2, 740),
-                (1180, 190, 2, 740), (720, 560, 980, 2),
-                (950, 190, 2, 370), (1460, 190, 2, 370),
-                (950, 560, 2, 370), (1460, 560, 2, 370),
-                (1180, 780, 520, 2), (1180, 780, 2, 150)):
-
-            add Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER):
-                xpos denah[0]
-                ypos denah[1]
-                xysize (denah[2], denah[3])
-                alpha 0.35
-
-        ## Judul dossier.
-        text _("PAPAN INVESTIGASI"):
-            style "papan_judul"
-            xpos 208
-            ypos 168
-
-        text _("Kasus 01 — Hotel Jakarta Barat"):
-            style "papan_subjudul"
-            xpos 208
-            ypos 236
-
-        text _("Pilih polaroid untuk masuk — klik atau Enter."):
-            style "papan_petunjuk"
-            xpos 208
-            ypos 292
-
-        ## Catatan tugas: pengingat mekanik, bukan teks cerita.
-        add Solid(TOKEN_COMPONENT_STICKY_NOTE_BG):
-            xpos 208
-            ypos 330
-            xysize (420, 116)
-
-        add Solid(TOKEN_SEMANTIC_COLOR_STAMP):
-            xpos 372
-            ypos 322
-            xysize (84, 14)
-
-        fixed:
-            xpos 228
-            ypos 346
-            xysize (380, 86)
-
-            vbox:
-                spacing int(TOKEN_PRIMITIVE_SPACING__2[:-2])
-
-                text _("CATATAN TUGAS"):
-                    style "papan_catatan_judul"
-
-                text _("Kumpulkan bukti di tiap lokasi, lalu buka buku untuk menyimpulkan."):
-                    style "papan_catatan_isi"
-
-        ## Stempel progres: blok merah solid (STAMP) dengan teks putih, sesuai
-        ## S02 papan(kasus): jumlah bukti yang sudah masuk berkas.
-        fixed:
-            xpos 1456
-            ypos 155
-            xysize (250, 110)
-            at papan_miring(-6.0)
-
-            add Solid(TOKEN_SEMANTIC_COLOR_STAMP):
-                xysize (250, 110)
-
-            vbox:
-                xalign 0.5
-                yalign 0.5
-                spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
-
-                text _("C01"):
-                    style "papan_stempel_judul"
-
-                text _("[jumlah_bukti] BUKTI"):
-                    style "papan_stempel_kecil"
-
-        ## Polaroid lokasi: kertas foto yang ditempel di denah.
-        for l in daftar_lokasi():
-
-            button:
-                style "papan_polaroid"
-                xpos l["posisi"][0]
-                ypos l["posisi"][1]
-                action Return(l["id"])
-
-                fixed:
-                    xysize (360, 300)
-                    at papan_miring(-2.0)
-
-                    ## Lembar di belakang: tumpukan kertas, bukan bayangan.
-                    add Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER):
-                        xpos 10
-                        ypos 10
-                        xysize (350, 290)
-
-                    add Solid(TOKEN_SEMANTIC_COLOR_PAPER):
-                        xysize (350, 290)
-
-                    ## "Foto": bidang ink dengan nama lokasi, karena belum ada aset.
-                    add Solid(TOKEN_SEMANTIC_COLOR_SURFACE):
-                        xpos 12
-                        ypos 12
-                        xysize (326, 196)
-
-                    add Solid(TOKEN_COMPONENT_STICKY_NOTE_BG):
-                        xpos 145
-                        ypos -8
-                        xysize (60, 16)
-
-                    fixed:
-                        xpos 12
-                        ypos 12
-                        xysize (326, 196)
-
-                        text l["nama"] substitute False:
-                            style "papan_polaroid_nama"
-                            xalign 0.5
-                            yalign 0.5
-                            xsize 290
-                            text_align 0.5
-
-                    text _("Klik / Enter"):
-                        style "papan_polaroid_keterangan"
-                        xpos 20
-                        ypos 222
-                        xsize 310
-                        text_align 0.5
-
-        ## Buku: sampul kertas, dua halaman. Halaman kiri membuka analisis;
-        ## halaman kanan hanya membaca status simpulan (mekaniknya di layar
-        ## analisis, bukan di sini).
-        add Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER):
-            xpos 196
-            ypos 458
-            xysize (492, 340)
-
-        button:
-            style "papan_buku_halaman"
-            xpos 208
-            ypos 470
-            xsize 228
-            ysize 308
-            sensitive (kasus in ANALISIS)
-            action Return(PAPAN_ANALISIS)
-
-            vbox:
-                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-
-                text _("ANALISIS BUKTI"):
-                    style "papan_buku_judul"
-
-                text _("Pilih bukti, isi slot, lalu simpulkan."):
-                    style "papan_buku_isi"
-
-                if kasus in ANALISIS:
-                    text _("Buka halaman →"):
-                        style "papan_buku_aksi"
-                else:
-                    text _("Belum tersedia."):
-                        style "papan_buku_isi"
-
-        add Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER):
-            xpos 440
-            ypos 470
-            xysize (4, 308)
+    frame:
+        style "papan_latar"
 
         frame:
-            style "papan_buku_halaman_stat"
-            xpos 448
-            ypos 470
-            xsize 228
-            ysize 308
+            style "papan_lembar_garis"
 
-            vbox:
-                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-
-                text _("SIMPULAN"):
-                    style "papan_buku_judul"
-
-                if hasil_simpulan == "":
-                    text _("Belum ada simpulan."):
-                        style "papan_buku_isi"
-                elif hasil_simpulan == "benar":
-                    text _("Benar"):
-                        style "papan_buku_simpulan"
-                elif hasil_simpulan == "sebagian":
-                    text _("Sebagian"):
-                        style "papan_buku_simpulan"
-                else:
-                    text _("Salah"):
-                        style "papan_buku_simpulan"
-
-                text _("Simpulan dibuat lewat halaman analisis."):
-                    style "papan_buku_isi"
-
-        ## Perkamen berkas: bukti fisik dan kesaksian yang sudah ditemukan.
-        add Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER):
-            xpos 788
-            ypos 820
-            xysize (440, 118)
-
-        button:
-            style "papan_perkamen"
-            xpos 780
-            ypos 812
-            xsize 440
-            ysize 118
-            action Return(PAPAN_BERKAS)
-
-            vbox:
-                spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
-
-                text _("BERKAS KASUS"):
-                    style "papan_perkamen_judul"
-
-                text _("Bukti ditemukan: [jumlah_bukti]"):
-                    style "papan_perkamen_isi"
-
-                text _("Buka berkas →"):
-                    style "papan_perkamen_aksi"
-
-        ## Ponsel: jalur menghentikan kasus (permintaan pemilik 2026-12-08).
-        ## Nilai kawat PAPAN_PESAN dipertahankan; isinya bukan riwayat pesan.
-        button:
-            style "papan_ponsel"
-            xpos 1570
-            ypos 640
-            xsize 160
-            ysize 270
-            action Return(PAPAN_PESAN)
-
-            fixed:
-                xysize (160, 270)
-
-                add Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED):
-                    xysize (160, 270)
-
-                add Solid(TOKEN_SEMANTIC_COLOR_BORDER):
-                    xpos 56
-                    ypos 10
-                    xysize (48, 4)
-
-                add Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND):
-                    xpos 12
-                    ypos 24
-                    xysize (136, 180)
-
-                add Solid(TOKEN_SEMANTIC_COLOR_BORDER):
-                    xpos 56
-                    ypos 250
-                    xysize (48, 4)
+            frame:
+                style "papan_lembar"
 
                 vbox:
-                    xpos 22
-                    ypos 40
-                    xsize 116
-                    spacing int(TOKEN_PRIMITIVE_SPACING__2[:-2])
+                    xfill True
+                    yalign 0.5
+                    spacing int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
 
-                    text _("TELEPON"):
-                        style "papan_ponsel_judul"
+                    ## Header: judul kiri, stempel progres kanan.
+                    fixed:
+                        xfill True
+                        ysize 140
 
-                    text _("Koordinator"):
-                        style "papan_ponsel_isi"
+                        vbox:
+                            xalign 0.0
+                            yalign 0.5
+                            spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
-                    text _("Lapor →"):
-                        style "papan_ponsel_aksi"
+                            text _("KASUS 01 — HOTEL JAKARTA BARAT"):
+                                style "papan_eyebrow"
 
-        ## Tombol kembali (mockup: di kanan meter kiri, lihat D-68).
-        textbutton _("‹ Kembali"):
-            style "survei_tombol"
-            xpos 480
-            ypos 30
-            action Return(PAPAN_KELUAR)
+                            text _("Papan Investigasi"):
+                                style "papan_judul"
 
+                            text _("Pilih lokasi untuk masuk dan menyelidiki — klik atau tekan Enter."):
+                                style "papan_petunjuk"
+
+                        ## Stempel progres: blok merah solid (STAMP) dengan teks
+                        ## putih, sesuai S02 papan(kasus): jumlah bukti yang
+                        ## sudah masuk berkas.
+                        fixed:
+                            xalign 1.0
+                            yalign 0.5
+                            xysize (220, 112)
+                            at papan_miring(-5.0)
+
+                            add Solid(TOKEN_SEMANTIC_COLOR_STAMP):
+                                xysize (220, 112)
+
+                            vbox:
+                                xalign 0.5
+                                yalign 0.5
+                                spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
+
+                                text _("C01"):
+                                    style "papan_stempel_judul"
+
+                                text ("%d BUKTI" % jumlah_bukti):
+                                    style "papan_stempel_kecil"
+
+                    ## Isi 660px = 912 isi lembar - 140 header - 32 jarak -
+                    ## 32 jarak - 48 footer.
+                    fixed:
+                        xfill True
+                        ysize 660
+
+                        hbox:
+                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+                            xfill True
+                            yfill True
+
+                            ## Kolom kiri: kisi lokasi (2 kolom, kartu 568x300;
+                            ## 2 baris + 1 jarak 24 = 624).
+                            vbox:
+                                xsize 1160
+                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+
+                                fixed:
+                                    xfill True
+                                    ysize int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+
+                                    text _("LOKASI PENYELIDIKAN"):
+                                        style "papan_bagian_label"
+                                        xalign 0.0
+                                        yalign 0.5
+
+                                    text _("Pilih lokasi untuk masuk dan menyelidiki."):
+                                        style "papan_bagian_petunjuk"
+                                        xalign 1.0
+                                        yalign 0.5
+
+                                if not lokasi:
+                                    frame:
+                                        style "papan_kosong_garis"
+                                        ysize 624
+
+                                        frame:
+                                            style "papan_kosong_panel"
+
+                                            vbox:
+                                                xalign 0.5
+                                                yalign 0.5
+                                                spacing int(TOKEN_PRIMITIVE_SPACING__2[:-2])
+
+                                                text _("Belum ada lokasi yang terbuka."):
+                                                    style "papan_kosong_judul"
+                                                    xalign 0.5
+
+                                                text _("Selesaikan area sebelumnya untuk membuka lokasi berikutnya."):
+                                                    style "papan_kosong_isi"
+                                                    xalign 0.5
+                                else:
+                                    vbox:
+                                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+                                        xfill True
+
+                                        for baris in range(0, len(lokasi), 2):
+                                            hbox:
+                                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+
+                                                for kolom in range(2):
+                                                    $ indeks = baris + kolom
+                                                    if indeks < len(lokasi):
+                                                        $ lok = lokasi[indeks]
+                                                        ## Kartu lokasi: garis luar
+                                                        ## paper-border, hover amber700;
+                                                        ## isi selalu paper_elevated
+                                                        ## supaya teks tidak berganti
+                                                        ## latar saat disorot.
+                                                        button:
+                                                            style "papan_lokasi"
+                                                            action Return(lok["id"])
+
+                                                            frame:
+                                                                style "papan_lokasi_isi"
+
+                                                                fixed:
+                                                                    xfill True
+                                                                    yfill True
+
+                                                                    ## Nomor indeks 56px
+                                                                    ## (bukan target sentuh;
+                                                                    ## hanya penanda).
+                                                                    frame:
+                                                                        style "papan_lokasi_nomor"
+                                                                        xpos 0
+                                                                        ypos 0
+
+                                                                        text ("%02d" % (indeks + 1)):
+                                                                            style "papan_lokasi_nomor_angka"
+
+                                                                    text _("LOKASI PENYELIDIKAN"):
+                                                                        style "papan_lokasi_label"
+                                                                        xpos 68
+                                                                        ypos 16
+
+                                                                    vbox:
+                                                                        xsize 512
+                                                                        xalign 0.0
+                                                                        yalign 0.5
+                                                                        spacing int(TOKEN_PRIMITIVE_SPACING__2[:-2])
+
+                                                                        text lok["nama"] substitute False:
+                                                                            style "papan_lokasi_nama"
+
+                                                                        text _("Klik untuk masuk dan menyelidiki area ini."):
+                                                                            style "papan_lokasi_ket"
+
+                                                                    text _("Buka lokasi →"):
+                                                                        style "papan_lokasi_aksi"
+                                                                        xpos 0
+                                                                        yalign 1.0
+
+                            ## Kolom kanan: panel tindakan + catatan tugas.
+                            ## 568 = 1752 lebar isi lembar - 1160 kiri - 24 jarak.
+                            vbox:
+                                xsize 568
+                                yfill True
+                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+
+                                vbox:
+                                    xfill True
+                                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+
+                                    fixed:
+                                        xfill True
+                                        ysize int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+
+                                        text _("TINDAKAN"):
+                                            style "papan_bagian_label"
+                                            xalign 0.0
+                                            yalign 0.5
+
+                                        text _("Berkas, analisis, telepon."):
+                                            style "papan_bagian_petunjuk"
+                                            xalign 1.0
+                                            yalign 0.5
+
+                                    ## Panel tindakan: garis luar paper-border +
+                                    ## isi paper-elevated. Tiga baris aksi setinggi
+                                    ## tetap 120px supaya tata letak tidak melompat
+                                    ## saat status simpulan berubah.
+                                    frame:
+                                        style "papan_tindakan_garis"
+
+                                        frame:
+                                            style "papan_tindakan_panel"
+
+                                            vbox:
+                                                xfill True
+                                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+
+                                                ## Analisis: halaman buku lama.
+                                                ## Tetap mati selama kasus belum
+                                                ## terdaftar di ANALISIS.
+                                                button:
+                                                    style "papan_aksi"
+                                                    sensitive analisis_tersedia
+                                                    action Return(PAPAN_ANALISIS)
+
+                                                    frame:
+                                                        style "papan_aksi_isi"
+
+                                                        fixed:
+                                                            xfill True
+                                                            yfill True
+
+                                                            vbox:
+                                                                xalign 0.0
+                                                                yalign 0.5
+                                                                spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
+
+                                                                text _("ANALISIS BUKTI"):
+                                                                    style "papan_aksi_judul"
+
+                                                                if hasil_simpulan == "":
+                                                                    text _("Simpulan: belum ada."):
+                                                                        style "papan_aksi_ket"
+                                                                elif hasil_simpulan == "benar":
+                                                                    text _("Simpulan: Benar"):
+                                                                        style "papan_aksi_ket"
+                                                                elif hasil_simpulan == "sebagian":
+                                                                    text _("Simpulan: Sebagian"):
+                                                                        style "papan_aksi_ket"
+                                                                else:
+                                                                    text _("Simpulan: Salah"):
+                                                                        style "papan_aksi_ket"
+
+                                                            if analisis_tersedia:
+                                                                text _("Buka halaman →"):
+                                                                    style "papan_aksi_buka"
+                                                                    xalign 1.0
+                                                                    yalign 0.5
+                                                            else:
+                                                                text _("Belum tersedia."):
+                                                                    style "papan_aksi_mati"
+                                                                    xalign 1.0
+                                                                    yalign 0.5
+
+                                                ## Berkas kasus: bukti fisik dan
+                                                ## kesaksian yang sudah ditemukan.
+                                                button:
+                                                    style "papan_aksi"
+                                                    action Return(PAPAN_BERKAS)
+
+                                                    frame:
+                                                        style "papan_aksi_isi"
+
+                                                        fixed:
+                                                            xfill True
+                                                            yfill True
+
+                                                            vbox:
+                                                                xalign 0.0
+                                                                yalign 0.5
+                                                                spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
+
+                                                                text _("BERKAS KASUS"):
+                                                                    style "papan_aksi_judul"
+
+                                                                text ("Bukti ditemukan: %d" % jumlah_bukti):
+                                                                    style "papan_aksi_ket"
+
+                                                            text _("Buka berkas →"):
+                                                                style "papan_aksi_buka"
+                                                                xalign 1.0
+                                                                yalign 0.5
+
+                                                ## Telepon: jalur menghentikan kasus
+                                                ## (permintaan pemilik 2026-12-08).
+                                                ## Nilai kawat PAPAN_PESAN
+                                                ## dipertahankan; isinya bukan
+                                                ## riwayat pesan.
+                                                button:
+                                                    style "papan_aksi"
+                                                    action Return(PAPAN_PESAN)
+
+                                                    frame:
+                                                        style "papan_aksi_isi"
+
+                                                        fixed:
+                                                            xfill True
+                                                            yfill True
+
+                                                            vbox:
+                                                                xalign 0.0
+                                                                yalign 0.5
+                                                                spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
+
+                                                                text _("TELEPON"):
+                                                                    style "papan_aksi_judul"
+
+                                                                text _("Koordinator"):
+                                                                    style "papan_aksi_ket"
+
+                                                            text _("Lapor →"):
+                                                                style "papan_aksi_buka"
+                                                                xalign 1.0
+                                                                yalign 0.5
+
+                                ## Catatan tugas: pengingat mekanik, bukan teks
+                                ## cerita. Selotip paper-border di tepi atas.
+                                frame:
+                                    style "papan_catatan"
+                                    yfill True
+
+                                    fixed:
+                                        xfill True
+                                        yfill True
+
+                                        add Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER):
+                                            xalign 0.5
+                                            ypos 0
+                                            xysize (96, 12)
+
+                                        vbox:
+                                            xpos 24
+                                            yalign 0.5
+                                            xsize 520
+                                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+
+                                            text _("CATATAN TUGAS"):
+                                                style "papan_catatan_judul"
+
+                                            text _("Kumpulkan bukti di tiap lokasi, lalu buka buku untuk menyimpulkan."):
+                                                style "papan_catatan_isi"
+
+                    ## Footer: tombol kembali di kiri.
+                    fixed:
+                        xfill True
+                        ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+
+                        textbutton _("‹ Kembali"):
+                            style "papan_button"
+                            xalign 0.0
+                            yalign 0.5
+                            action Return(PAPAN_KELUAR)
+
+
+## Latar penuh: tinta `background` dengan padding halaman, lembar kertas di
+## dalamnya. Lembar memakai dua lapis (luar paper-border, dalam paper) supaya
+## tepinya terbaca tanpa shadow.
+style papan_latar is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+    xfill True
+    yfill True
+    xpadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+
+style papan_lembar_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (4, 4, 4, 4)
+    xfill True
+    yfill True
+
+style papan_lembar is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
+    padding (int(TOKEN_SEMANTIC_SPACING_SECTION[:-2]),
+             int(TOKEN_SEMANTIC_SPACING_SECTION[:-2]))
+    xfill True
+    yfill True
+
+style papan_eyebrow is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    bold True
+    color TOKEN_PRIMITIVE_COLOR_AMBER__700
+    ## Kerning 2px mengikuti label menu utama; belum ada token tracking.
+    kerning 2.0
 
 style papan_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_TITLE[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
 
-style papan_subjudul is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
-    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
-
 style papan_petunjuk is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
     color TOKEN_PRIMITIVE_COLOR_INK__600
 
-style papan_catatan_judul is gui_text:
+## Label bagian di atas kolom (LOKASI PENYELIDIKAN / TINDAKAN).
+style papan_bagian_label is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     bold True
-    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    color TOKEN_PRIMITIVE_COLOR_INK__600
+    kerning 2.0
 
-style papan_catatan_isi is gui_text:
+style papan_bagian_petunjuk is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
-    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    color TOKEN_PRIMITIVE_COLOR_INK__600
 
+## Stempel progres: blok STAMP dengan teks putih.
 style papan_stempel_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_PRIMITIVE_FONTSIZE_LG[:-2])
@@ -351,101 +461,172 @@ style papan_stempel_kecil is gui_text:
     color TOKEN_SEMANTIC_COLOR_STAMP_FOREGROUND
     text_align 0.5
 
-## Polaroid memakai paper, bukan sticky note: foto adalah benda, bukan catatan.
-style papan_polaroid is button:
-    background None
-    xsize 360
+## Kartu lokasi 568x300: 2 kolom + 1 jarak 24 = 1160, lebar isi kolom kiri.
+style papan_lokasi is button:
+    xsize 568
     ysize 300
+    padding (4, 4, 4, 4)
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    hover_background Solid(TOKEN_PRIMITIVE_COLOR_AMBER__700)
 
-style papan_polaroid_nama is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
-    color TOKEN_SEMANTIC_COLOR_PAPER
-    text_align 0.5
+style papan_lokasi_isi is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    xfill True
+    yfill True
 
-style papan_polaroid_keterangan is gui_text:
+## Nomor lokasi: kotak 56px (bukan target sentuh; hanya penanda). Bidang
+## paper-border dengan angka tinta; bukan aksen amber.
+style papan_lokasi_nomor is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    xminimum 56
+    yminimum 56
+    padding (0, 0, 0, 0)
+
+style papan_lokasi_nomor_angka is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_CODE
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    xalign 0.5
+    yalign 0.5
+
+style papan_lokasi_label is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
-    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
-    hover_color TOKEN_PRIMITIVE_COLOR_AMBER__700
-    text_align 0.5
+    bold True
+    color TOKEN_PRIMITIVE_COLOR_INK__600
+    kerning 2.0
 
-style papan_buku_halaman is button:
-    background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
-    hover_background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
-    insensitive_background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
-    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2]),
-             int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2]))
-
-style papan_buku_halaman_stat is frame:
-    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
-    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2]),
-             int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2]))
-
-style papan_buku_judul is gui_text:
+style papan_lokasi_nama is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
-    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
-    insensitive_color TOKEN_PRIMITIVE_COLOR_INK__600
+    color TOKEN_PRIMITIVE_COLOR_AMBER__700
+    ## Jarak baris 4px; belum ada token line-height yang dipakai di sini.
+    line_spacing 4
 
-style papan_buku_isi is gui_text:
+style papan_lokasi_ket is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
-    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
-    insensitive_color TOKEN_PRIMITIVE_COLOR_INK__600
+    color TOKEN_PRIMITIVE_COLOR_INK__600
+    line_spacing 4
 
-style papan_buku_aksi is gui_text:
+style papan_lokasi_aksi is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     bold True
     color TOKEN_PRIMITIVE_COLOR_AMBER__700
 
-style papan_buku_simpulan is gui_text:
+## Keadaan kosong di dalam kolom lokasi.
+style papan_kosong_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (2, 2, 2, 2)
+    xfill True
+
+style papan_kosong_panel is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
+    padding (0, 0, 0, 0)
+    xfill True
+    yfill True
+
+style papan_kosong_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
-    size int(TOKEN_PRIMITIVE_FONTSIZE_XL[:-2])
-    color TOKEN_PRIMITIVE_COLOR_AMBER__700
-
-style papan_perkamen is button:
-    background Solid(TOKEN_SEMANTIC_COLOR_PAPER)
-    hover_background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
-    padding (int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2]),
-             int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2]))
-
-style papan_perkamen_judul is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
-    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
-
-style papan_perkamen_isi is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
     color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    text_align 0.5
 
-style papan_perkamen_aksi is gui_text:
+style papan_kosong_isi is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    color TOKEN_PRIMITIVE_COLOR_INK__600
+    text_align 0.5
+
+## Panel tindakan: garis luar paper-border + isi paper-elevated.
+style papan_tindakan_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (2, 2, 2, 2)
+    xfill True
+
+style papan_tindakan_panel is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+    xfill True
+
+## Baris aksi setinggi 120px (di atas target sentuh 48px). Garis tepi membawa
+## keadaan: diam paper-border, kena kursor amber700, mati paper-border dengan
+## teks redup. Isi selalu paper_elevated supaya teks tidak duduk di bidang
+## terang.
+style papan_aksi is button:
+    xfill True
+    ysize 120
+    padding (2, 2, 2, 2)
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    hover_background Solid(TOKEN_PRIMITIVE_COLOR_AMBER__700)
+    insensitive_background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+
+style papan_aksi_isi is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_ELEVATED)
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
+    xfill True
+    yfill True
+
+style papan_aksi_judul is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    color TOKEN_PRIMITIVE_COLOR_AMBER__700
+    insensitive_color TOKEN_PRIMITIVE_COLOR_INK__600
+
+style papan_aksi_ket is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    color TOKEN_PRIMITIVE_COLOR_INK__600
+
+style papan_aksi_buka is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
     size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     bold True
     color TOKEN_PRIMITIVE_COLOR_AMBER__700
 
-style papan_ponsel is button:
-    background None
-    xsize 160
-    ysize 270
+style papan_aksi_mati is papan_aksi_buka:
+    color TOKEN_PRIMITIVE_COLOR_INK__600
 
-style papan_ponsel_judul is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
-    size int(TOKEN_PRIMITIVE_FONTSIZE_LG[:-2])
-    color TOKEN_SEMANTIC_COLOR_FOREGROUND
-    hover_color TOKEN_SEMANTIC_COLOR_PRIMARY_HOVER
+## Catatan tugas: sticky note kuning (token sticky note), sudut tegas, tanpa
+## bayangan; selotip paper-border di tepi atas menjadi "perekat" visual.
+style papan_catatan is frame:
+    background Solid(TOKEN_COMPONENT_STICKY_NOTE_BG)
+    padding (0, 0, 0, 0)
+    xfill True
+    yfill True
 
-style papan_ponsel_isi is gui_text:
+style papan_catatan_judul is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
-    color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
-
-style papan_ponsel_aksi is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
     bold True
-    color TOKEN_SEMANTIC_COLOR_PRIMARY
-    hover_color TOKEN_SEMANTIC_COLOR_PRIMARY_HOVER
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    kerning 2.0
+
+style papan_catatan_isi is gui_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    line_spacing 4
+
+## Tombol sekunder di atas kertas: bidang paper-border, hover tinta ink600
+## dengan teks paper-50 (kontras tetap tinggi).
+style papan_button is button:
+    xminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    xpadding int(TOKEN_COMPONENT_BUTTON_PADDING_X[:-2])
+    ypadding int(TOKEN_COMPONENT_BUTTON_PADDING_Y[:-2])
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    hover_background Solid(TOKEN_PRIMITIVE_COLOR_INK__600)
+
+style papan_button_text is button_text:
+    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_PAPER_FOREGROUND
+    hover_color TOKEN_PRIMITIVE_COLOR_PAPER__50

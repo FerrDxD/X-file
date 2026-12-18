@@ -23,6 +23,10 @@ define suhendra = Character("Suhendra")         # klien kasus 1: pemilik hotel (
 ## diputuskan pemilik proyek 2026-12-06): assets-src/ASET-SUMBER.md bagian 2.
 image spr_zayn_default = "sprite/spr_zayn_default.webp"
 image spr_lily_default = "sprite/spr_lily_default.webp"
+## Sprite NPC: Suhendra, klien kasus 1 (pemilik hotel). Dibuat sendiri oleh
+## pemilik proyek; asal-usul dan lisensi dicatat di
+## assets-src/ASET-SUMBER.md bagian 2.
+image spr_suhendra_default = "sprite/spr_suhendra_default.webp"
 
 ## Penempatan sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56):
 ## - IHM (Zayn, Lily) selalu di KANAN; NPC/klien/narasumber di KIRI.
@@ -61,6 +65,11 @@ transform spr_lily_kiri_pudar:
     zoom 0.383
     alpha 0.6
 
+## Slot kiri untuk NPC/klien. Zoom dikalibrasi untuk sprite setinggi 1536px
+## (1024x1536, sama dengan sprite Zayn dan Suhendra); sesuaikan bila sprite
+## NPC baru punya tinggi native berbeda.
 transform spr_npc_kiri:
     xalign 0.20
     yalign 1.0
+    zoom 0.60          # 1536px * 0.60 ≈ 921px
+    alpha 1.0

@@ -24,10 +24,9 @@
 ## ini penutup penyelesaian; penutup penyelesaian laporan + pencairan bayaran
 ## koordinator (PRD §7.4 babak 7) menyusul M9.9.
 ##
-## Sprite (D-55/D-56): Suhendra = NPC di kiri; hanya pembicara IHM tampil
-## (Zayn/lily saling menggantikan di slot kanan `pembicara`); non-pembicara
-## `*_pudar`; `with dissolve`. Jendela dialog dijaga tetap terbuka. Suhendra
-## belum punya sprite; tidak ada sprite NPC.
+## Sprite (D-55/D-56): Suhendra = NPC di kiri (`spr_npc_kiri`); pembicara IHM
+## bergantian di slot kanan (`pembicara`); non-pembicara `*_pudar`;
+## `with dissolve`. Jendela dialog dijaga tetap terbuka.
 
 init python:
     ## Ending kasus 1 (PRD §7.6; kontrak endings.rpy M8; id stabil, tidak boleh
@@ -85,6 +84,7 @@ label c01_b6_penyelesaian:
     scene bg_c01_hotel with fade
 
     "Kami kembali ke ruang depan. Suhendra sudah menunggu di kursi pemilik, kertas melipat di atas meja, kunci basement masih di tangan Zayn."
+    show spr_suhendra_default as suhendra at spr_npc_kiri with dissolve
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
     z "Pak Suhendra."
     suhendra "Kalian ketemu apa di basement. Saya bisa melihatnya di wajah kalian."
@@ -172,6 +172,7 @@ label c01_b6_penyelesaian:
     $ laporan = selesaikan_kasus({"kasus": "c01", "cara": cara})
 
     hide pembicara with dissolve
+    hide suhendra with dissolve
 
     call screen laporan
 

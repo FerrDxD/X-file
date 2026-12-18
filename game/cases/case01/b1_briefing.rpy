@@ -8,10 +8,9 @@
 ##
 ## Hotel dipakai sebagai latar briefing; lobi investigasi tetap menunggu asetnya.
 ##
-## Sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56): Suhendra = NPC, jadi
-## hanya pembicara IHM yang tampil — Zayn/lily saling menggantikan di slot kanan
-## lewat tag `pembicara` (fade dissolve). Suhendra belum punya sprite, jadi
-## garisnya tidak mengubah sprite; sprite terakhir tetap tampil.
+## Sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56): Suhendra = NPC di
+## slot kiri (`spr_npc_kiri`); pembicara IHM bergantian di slot kanan lewat tag
+## `pembicara` (fade dissolve).
 
 label c01_b1_briefing:
     # Koordinator sengaja tidak divisualkan; adegan briefing terjadi di hotel.
@@ -20,6 +19,7 @@ label c01_b1_briefing:
     "Jakarta Barat, keesokan paginya."
     "Lobi hotel itu lebih besar dari bayangan Zayn. Debu menutupi lampu gantung yang sudah lama tidak menyala."
 
+    show spr_suhendra_default as suhendra at spr_npc_kiri with dissolve
     suhendra "Zayn? Lily? Terima kasih sudah datang."
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
     z "Pak Suhendra."
@@ -46,7 +46,7 @@ label c01_b1_briefing:
     suhendra "Semuanya. Tidak ada yang mau menjelaskan alasannya."
 
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
-    z "Kami dari IHM swasta. Kami tidak menangani pidana, dan kami tidak menjanjikan identitas pelaku."
+    z "Kami dari IHM. Kami tidak menangani pidana, dan kami tidak menjanjikan identitas pelaku."
     suhendra "Saya tidak minta itu. Saya hanya ingin tahu apakah gedung ini masih bisa dijual."
     z "Kami akan memeriksa sumber gangguannya. Kalau ada yang bisa dijelaskan secara teknis, kami catat. Kalau tidak, kami catat juga."
 
@@ -89,4 +89,5 @@ label c01_b1_briefing:
     z "Baik. Kita mulai."
 
     hide pembicara with dissolve
+    hide suhendra with dissolve
     return

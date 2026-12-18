@@ -16,8 +16,7 @@ label c01_b2_lobi:
     if c01_lobi_diperkenalkan:
         jump .survei
 
-    # Latar sementara dari token, bukan aset final (M10).
-    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__800) with fade
+    scene bg_c01_lobi with fade
 
     "Lobi itu menyimpan sisa masa jayanya: lampu gantung yang redup, meja resepsionis berdebu, dan deretan kursi yang ditutup kain."
     "Suhendra menunggu di ruang depan. Yang tersisa di sini hanya bunyi langkah Zayn dan Lily."
@@ -45,7 +44,7 @@ label c01_b2_lobi:
     $ c01_lobi_diperkenalkan = True
 
 label .survei:
-    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__800) with fade
+    scene bg_c01_lobi with fade
     $ lokasi_survei = "c01_lobi"
     call investigasi_lokasi
     return

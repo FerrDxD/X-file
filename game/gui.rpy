@@ -170,6 +170,7 @@ define gui.main_menu_background = im.Scale("images/bg/bg_menu_utama.webp", confi
 define gui.game_menu_background = Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
 
 ## Latar menyesuaikan kanvas, bukan ukuran piksel sumber gambarnya.
+image bg_c01_lobi = im.Scale("images/bg/bg_c01_lobi.webp", config.screen_width, config.screen_height)
 image bg_c01_hotel = im.Scale("images/bg/bg_c01_hotel.webp", config.screen_width, config.screen_height)
 image bg_c01_lantai_atas = im.Scale("images/bg/bg_c01_lantai_atas.webp", config.screen_width, config.screen_height)
 image bg_c01_kamar_207 = im.Scale("images/bg/bg_c01_kamar_207.webp", config.screen_width, config.screen_height)

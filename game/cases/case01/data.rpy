@@ -128,9 +128,12 @@ init python:
         ],
     )
 
-    def_hotspot("c01_lobi", "buku_keluhan", (420, 610, 260, 140), "c01_lobi_buku_keluhan")
-    def_hotspot("c01_lobi", "penjaga", (900, 560, 380, 200), "c01_lobi_penjaga")
-    def_hotspot("c01_lobi", "housekeeping", (1240, 520, 320, 220), "c01_lobi_housekeeping")
+    ## Area hotspot mengikuti objek pada bg_c01_lobi.webp (dicalibrasi pada
+    ## kanvas 1920x1080): buku di meja resepsionis kiri, pintu samping tempat
+    ## penjaga muncul (kiri tengah), dan kursi di sudut kanan untuk housekeeping.
+    def_hotspot("c01_lobi", "buku_keluhan", (315, 570, 140, 100), "c01_lobi_buku_keluhan")
+    def_hotspot("c01_lobi", "penjaga", (450, 340, 120, 210), "c01_lobi_penjaga")
+    def_hotspot("c01_lobi", "housekeeping", (1370, 640, 300, 220), "c01_lobi_housekeeping")
 
     ## Firasat lobi: makin sering dipakai, makin spesifik. Versi samar dipakai
     ## saat ketakutan tinggi (mekanisme firasat.rpy), jadi teksnya sengaja tidak

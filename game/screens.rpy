@@ -551,6 +551,11 @@ screen main_menu():
 
     add gui.main_menu_background
 
+    ## Scrim tinta tipis di atas gambar latar supaya judul, label, dan daftar
+    ## menu tetap terbaca tanpa menutupi tokoh. Nilai alpha 0.35 tidak punya
+    ## padanan token — ditandai (pola sama dengan scrim di screens.rpy).
+    add Solid(TOKEN_PRIMITIVE_COLOR_INK__950, alpha=0.35)
+
     frame:
         background None
         xfill True
@@ -583,66 +588,72 @@ screen main_menu():
                     text "BERKAS\nMISTIS":
                         style "menu_utama_judul"
 
-                ## Kanan bawah: daftar menu lurus kanan. Rancangan HTML memberi kolom kanan
-                ## padding-bawah 24px (pb-6) dan padding-kanan 16px (pr-4), serta
-                ## jarak antar item 16px (space-y-4).
-                vbox:
-                    style "menu_utama_kolom_kanan"
+                ## Kanan bawah: daftar menu lurus kanan di panel tinta berbingkai
+                ## kertas. Rancangan HTML memberi jarak antar item 16px
+                ## (space-y-4); panel menjaga daftar menu tidak menempel langsung
+                ## di atas tokoh pada gambar latar.
+                frame:
+                    style "menu_utama_panel_garis"
                     xalign 1.0
                     yalign 1.0
-                    spacing int(TOKEN_PRIMITIVE_SPACING__6[:-2])
-                    style_prefix "menu_utama"
 
-                    ## Penanda item aktif: batang amber kecil di kiri teks,
-                    ## muncul saat kursor menyentuh item (satu-satunya keadaan
-                    ## "aktif" yang dimiliki menu utama Ren'Py). Batang dipakai
-                    ## alih-alih glyph ⪧ dari rancangan HTML karena glyph itu
-                    ## tidak ada di font Inter dan akan tampil sebagai kotak
-                    ## rusak. Lebar batang tidak punya padanan token hari ini.
-                    button:
-                        action Start()
-                        style "menu_utama_button_aktif"
-                        has hbox
-                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-                        xalign 1.0
+                    frame:
+                        style "menu_utama_panel"
 
-                        frame:
-                            style "menu_utama_penanda"
-                            background None
-                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+                        vbox:
+                            style "menu_utama_kolom_kanan"
+                            style_prefix "menu_utama"
 
-                        text _("MULAI BARU"):
-                            style "menu_utama_button_aktif_text"
+                            ## Penanda item aktif: batang amber kecil di kiri teks,
+                            ## muncul saat kursor menyentuh item (satu-satunya keadaan
+                            ## "aktif" yang dimiliki menu utama Ren'Py). Batang dipakai
+                            ## alih-alih glyph ⪧ dari rancangan HTML karena glyph itu
+                            ## tidak ada di font Inter dan akan tampil sebagai kotak
+                            ## rusak. Lebar batang tidak punya padanan token hari ini.
+                            button:
+                                action Start()
+                                style "menu_utama_button_aktif"
+                                has hbox
+                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                                xalign 1.0
 
-                    button:
-                        action ShowMenu("load")
-                        style "menu_utama_button"
-                        has hbox
-                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-                        xalign 1.0
+                                frame:
+                                    style "menu_utama_penanda"
+                                    background None
+                                    hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
 
-                        frame:
-                            style "menu_utama_penanda"
-                            background None
-                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+                                text _("MULAI BARU"):
+                                    style "menu_utama_button_aktif_text"
 
-                        text _("MUAT GAME"):
-                            style "menu_utama_button_text"
+                            button:
+                                action ShowMenu("load")
+                                style "menu_utama_button"
+                                has hbox
+                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                                xalign 1.0
 
-                    button:
-                        action ShowMenu("preferences")
-                        style "menu_utama_button"
-                        has hbox
-                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-                        xalign 1.0
+                                frame:
+                                    style "menu_utama_penanda"
+                                    background None
+                                    hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
 
-                        frame:
-                            style "menu_utama_penanda"
-                            background None
-                            hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+                                text _("MUAT GAME"):
+                                    style "menu_utama_button_text"
 
-                        text _("PENGATURAN"):
-                            style "menu_utama_button_text"
+                            button:
+                                action ShowMenu("preferences")
+                                style "menu_utama_button"
+                                has hbox
+                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                                xalign 1.0
+
+                                frame:
+                                    style "menu_utama_penanda"
+                                    background None
+                                    hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+
+                                text _("PENGATURAN"):
+                                    style "menu_utama_button_text"
 
 
 ## Sisa template Ren'Py yang dihapus: blok `if gui.show_name` (nama + versi
@@ -670,8 +681,19 @@ style menu_utama_kolom_kiri is vbox:
     bottom_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
 
 style menu_utama_kolom_kanan is vbox:
-    bottom_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
-    right_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
+    spacing int(TOKEN_PRIMITIVE_SPACING__6[:-2])
+
+## Panel daftar menu kanan bawah: garis luar paper-border, isi tinta pekat
+## INK__950. Panel menutup area gambar di bawahnya supaya teks menu tidak
+## terbaca menempel di atas tokoh; sudut tegas, tanpa shadow.
+style menu_utama_panel_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
+    padding (2, 2, 2, 2)
+
+style menu_utama_panel is frame:
+    background Solid(TOKEN_PRIMITIVE_COLOR_INK__950)
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
 
 ## Penanda item: batang amber 4px. Properti posisi mendukung awalan keadaan
 ## (hover_xoffset), jadi batang bergeser 4px ke kiri saat kursor menyentuh item -

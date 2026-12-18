@@ -30,46 +30,60 @@ image spr_suhendra_default = "sprite/spr_suhendra_default.webp"
 
 ## Penempatan sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56):
 ## - IHM (Zayn, Lily) selalu di KANAN; NPC/klien/narasumber di KIRI.
-## - Saat hanya Zayn + Lily (tanpa NPC): keduanya tampil, Zayn di kanan (0.80),
-##   Lily di kiri (0.20); sprite yang BUKAN pembicara dipudarkan (alpha 0.6).
+## - Saat hanya Zayn + Lily (tanpa NPC): keduanya tampil, Zayn di kanan (0.97),
+##   Lily di kiri (0.03); sprite yang BUKAN pembicara dipudarkan (alpha 0.6).
 ## - Saat ada NPC: hanya pembicara yang tampil (Zayn/lily bergantian di slot
 ##   kanan), NPC di kiri; fade antar pembicara.
-## Tinggi sprite ±85% layar (≈918px dari 1080); zoom dihitung dari tinggi native.
+## Slot kanan dipakai versi setengah badan: sprite besar, pinggang di atas
+## dialog box, dan menempel di tepi kanan (xalign 0.97) supaya tengah kosong.
 transform spr_zayn_kanan:
-    xalign 0.80
-    yalign 1.0
-    zoom 0.60          # 1536px * 0.60 ≈ 921px
+    xalign 0.97
+    yalign 0.0
+    yoffset 110        # kepala di y≈110, pinggang (±745px asli) di y≈795
+    zoom 0.92          # 1536px * 0.92 ≈ 1413px
     alpha 1.0
 
 transform spr_zayn_kanan_pudar:
-    xalign 0.80
-    yalign 1.0
-    zoom 0.60
+    xalign 0.97
+    yalign 0.0
+    yoffset 110
+    zoom 0.92
     alpha 0.6
 
+## Lily tinggi aslinya 2400px, jadi zoom-nya lebih kecil supaya tinggi layarnya
+## setara Zayn (≈1416px). Pinggang ≈48,5% dari tinggi → y≈797, masih di atas
+## dialog box (y=802).
 transform spr_lily_kanan:
-    xalign 0.80
-    yalign 1.0
-    zoom 0.383         # 2400px * 0.383 ≈ 919px
+    xalign 0.97
+    yalign 0.0
+    yoffset 110
+    zoom 0.59          # 2400px * 0.59 ≈ 1416px
     alpha 1.0
 
+## Lily di slot kiri (berdua dengan Zayn, tanpa NPC): cermin dari slot kanan —
+## menempel tepi kiri (xalign 0.03) supaya tengah kosong, setengah badan.
 transform spr_lily_kiri:
-    xalign 0.20
-    yalign 1.0
-    zoom 0.383
+    xalign 0.03
+    yalign 0.0
+    yoffset 110
+    zoom 0.59
     alpha 1.0
 
 transform spr_lily_kiri_pudar:
-    xalign 0.20
-    yalign 1.0
-    zoom 0.383
+    xalign 0.03
+    yalign 0.0
+    yoffset 110
+    zoom 0.59
     alpha 0.6
 
-## Slot kiri untuk NPC/klien. Zoom dikalibrasi untuk sprite setinggi 1536px
-## (1024x1536, sama dengan sprite Zayn dan Suhendra); sesuaikan bila sprite
-## NPC baru punya tinggi native berbeda.
+## Slot kiri untuk NPC/klien. Sprite ditampilkan setengah
+## badan: zoom 0.92 membuat tinggi 1536px menjadi ±1413px, lalu yalign 0.0 +
+## yoffset 110 menaruh kepala di y≈110 dan pinggang (bawah kemeja, ±745px dari
+## atas sprite) di y≈795 — tepat di atas dialog box (tinggi 278px, y=802).
+## Sisa tubuh di bawah pinggang tertutup dialog box, sesuai kebiasaan visual novel.
 transform spr_npc_kiri:
-    xalign 0.20
-    yalign 1.0
-    zoom 0.60          # 1536px * 0.60 ≈ 921px
+    xalign 0.03
+    yalign 0.0
+    yoffset 110
+    zoom 0.92
     alpha 1.0

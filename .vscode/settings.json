@@ -5,6 +5,14 @@
         "**/*.rpymc": true,
         "game/cache/": true
     },
+    // Pylance: arahkan ke source Ren'Py SDK 8.5.3 (versi dikunci project, lihat
+    // docs/AGENTS.md bagian 4). Tanpa ini, analisator memakai signature versi
+    // lain yang salah, mis. false-positive "too many arguments" pada
+    // renpy.text.font.get_font di game/gui.rpy (gerbang font developer).
+    // Catatan: path di bawah spesifik mesin ini; sesuaikan bila SDK dipindah.
+    "python.analysis.extraPaths": [
+        "C:/Users/Hype GLK/Downloads/renpy-8.5.3-sdk"
+    ],
     "editor.tokenColorCustomizations": {
         "textMateRules": [
             {

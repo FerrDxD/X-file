@@ -166,7 +166,7 @@ init python:
 ## Menu utama dan Menu permainan. ##############################################
 
 ## Latar menu utama berasal dari aset mentah yang disiapkan pemilik proyek.
-define gui.main_menu_background = im.Scale("images/bg/bg_c01_menu_utama.webp", config.screen_width, config.screen_height)
+define gui.main_menu_background = im.Scale("images/bg/bg_menu_utama.webp", config.screen_width, config.screen_height)
 define gui.game_menu_background = Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
 
 ## Latar menyesuaikan kanvas, bukan ukuran piksel sumber gambarnya.

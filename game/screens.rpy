@@ -553,8 +553,10 @@ screen main_menu():
 
     ## Scrim tinta tipis di atas gambar latar supaya judul, label, dan daftar
     ## menu tetap terbaca tanpa menutupi tokoh. Nilai alpha 0.35 tidak punya
-    ## padanan token — ditandai (pola sama dengan scrim di screens.rpy).
-    add Solid(TOKEN_PRIMITIVE_COLOR_INK__950, alpha=0.35)
+    ## padanan token — ditandai. alpha diterapkan lewat Transform, bukan argumen
+    ## Solid(): di Ren'Py 8.5.3 Solid() mengabaikan alpha= dan merender warna
+    ## penuh, sehingga menutup gambar latar.
+    add Transform(Solid(TOKEN_PRIMITIVE_COLOR_INK__950), alpha=0.35)
 
     frame:
         background None

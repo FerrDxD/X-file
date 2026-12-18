@@ -396,15 +396,19 @@ style choice_vbox:
 
     spacing gui.choice_spacing
 
+## Pilihan branch sengaja netral: latar hitam, teks putih. Warna aksen hanya
+## muncul saat tombol disentuh/difokus, supaya daftar pilihan tidak mendominasi
+## adegan. Token yang dipakai tetap dari design-token.json.
 style choice_button is default:
     properties gui.button_properties("choice_button")
-    background Solid(TOKEN_COMPONENT_BUTTON_BG)
-    hover_background Solid(TOKEN_COMPONENT_BUTTON_HOVER_BG)
+    background Solid(TOKEN_SEMANTIC_COLOR_BACKGROUND)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
-    color TOKEN_COMPONENT_BUTTON_FG
-    hover_color TOKEN_COMPONENT_BUTTON_FG
+    color TOKEN_PRIMITIVE_COLOR_PAPER__50
+    hover_color TOKEN_PRIMITIVE_COLOR_PAPER__50
+    selected_color TOKEN_PRIMITIVE_COLOR_PAPER__50
 
 
 ## Layar Menu Cepat/Quick Menu #################################################

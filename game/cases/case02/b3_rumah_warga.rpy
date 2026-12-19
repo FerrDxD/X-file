@@ -28,10 +28,10 @@ label c02_b3_rumah_warga:
         $ putar_suara("audio/sfx/sfx_pintu_ketuk.ogg")
         show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
         z "Bu Sari? Kami dari IHM. Pak Basuki yang meminta kami datang."
-        ibu_sari "Iya... silakan masuk. Maaf, rumahnya sempit."
+        ibu_sari "Muhun... mangga lebet. Hapunten, rorompok abdi alit."
         show spr_lily_default as pembicara at spr_lily_kanan with dissolve
         l "Kami hanya ingin mendengar apa yang Ibu alami."
-        ibu_sari "Malam iyeu ketukna parantos tilu kali. Abdi mah henteu percanten kana kuyang, tapi henteu terang naon iyeu."
+        ibu_sari "Wengi iyeu ketukna parantos tilu kali. Abdi mah henteu percanten kana kuyang, tapi henteu terang naon iyeu."
         "Ibu Sari menggenggam ujung selendangnya. Tangannya tidak berhenti bergerak."
         hide pembicara with dissolve
         $ c02_rumah_warga_diperkenalkan = True
@@ -40,7 +40,7 @@ label c02_b3_rumah_warga:
         $ putar_suara("audio/sfx/sfx_pintu_ketuk.ogg")
         show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
         z "Maaf mengganggu lagi, Bu. Kami ingin menanyakan hal yang belum sempat kami catat."
-        ibu_sari "Iya... silakan. Saya masih sulit tidur sejak malam itu."
+        ibu_sari "Muhun... mangga. Abdi masih sesah kulem ti wengi éta."
         hide pembicara with dissolve
 
     menu:
@@ -49,8 +49,8 @@ label c02_b3_rumah_warga:
         "Tanya apakah dia melihat wujudnya.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
             $ tambah_ketakutan(TAKUT_BRANCH)
-            ibu_sari "Gelap, Bu... maksud saya, Nak. Saya cuma lihat bayangan di balik kaca."
-            ibu_sari "Tingginya melewati jendela. Saya tidak berani melihat lama-lama."
+            ibu_sari "Poek, Bu... maksud abdi, Nak. Abdi ngan ningali kalangkang di tukang kaca."
+            ibu_sari "Luhurna ngaliwat jandela. Abdi henteu wani ningali lami-lami."
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Bayangan. Tidak ada ciri lain yang bisa dicatat."
             show spr_lily_default as pembicara at spr_lily_kanan with dissolve
@@ -62,10 +62,10 @@ label c02_b3_rumah_warga:
             $ putar_suara("audio/sfx/sfx_ketukan_kaca.ogg")
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Ketukannya berapa kali? Jam berapa? Suaranya seperti apa?"
-            ibu_sari "Tiga kali. Biasanya lewat tengah malam, sekitar jam dua."
-            ibu_sari "Suaranya kayu keras kena kaca. Bukan kuku. Bukan ranting."
+            ibu_sari "Tilu kali. Biasana ngaliwat tengah wengi, sakitar jam dua."
+            ibu_sari "Sorana kawas kayu heuras nu neunggar kaca. Sanes kuku. Sanes dahan."
             z "Tinggi ketukannya di jendela?"
-            ibu_sari "Tinggi sekali. Di atas jangkauan anak-anak. Mungkin satu setengah, hampir dua meter."
+            ibu_sari "Luhur pisan. Teu kajangkau ku barudak. Meureun hiji satengah, ampir dua meter."
             show spr_lily_default as pembicara at spr_lily_kanan with dissolve
             l "Orang dewasa yang mengetuk, disengaja."
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
@@ -76,8 +76,8 @@ label c02_b3_rumah_warga:
         "Tanya apakah dia percaya kuyang.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
             $ tambah_ketakutan(TAKUT_BRANCH)
-            ibu_sari "Dulu percaya. Sekarang... ragu."
-            ibu_sari "Orang-orang bilang kuyang. Tapi saya tidak pernah lihat ia terbang atau mencari apa."
+            ibu_sari "Baheula percanten. Ayeuna... ragu."
+            ibu_sari "Jalma-jalma nyarios kuyang. Tapi abdi henteu pernah ningali anjeunna hiber atanapi milarian naon."
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Jadi Ibu sendiri ragu."
             show spr_lily_default as pembicara at spr_lily_kanan with dissolve
@@ -87,7 +87,7 @@ label c02_b3_rumah_warga:
         "Minta dia cerita dari awal malam itu.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
             $ tambah_ketakutan(TAKUT_BRANCH)
-            ibu_sari "Saya pulang dari pasar, masak, lalu tidur. Lalu ada ketukan..."
+            ibu_sari "Abdi mulih ti pasar, masak, tuluy kulem. Tuluy aya ketukan..."
             "Cerita Ibu Sari berputar panjang. Ia mengulang bagian yang sama berkali-kali, dan setiap kali suaranya makin kecil."
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Tidak ada yang baru dari cerita itu. Kita kehabisan waktu."

@@ -109,24 +109,24 @@ init python:
     def_firasat(
         "c02_rumah_warga",
         "Bukan kuyang. Kuyang tidak butuh ketuk pintu.",
-        "Iyeu jalma. Maling. Tapi... sieun kauninga.")
+        "Ini manusia. Pencuri. Tapi... takut ketahuan.")
     def_firasat(
         "c02_rumah_warga",
-        "Anjeunna ti sabeulah. Imahna di tungtung jalan.",
-        "Lamun anjeun nuturkeun tapak, anjeun bakal papanggih jeung anjeunna.")
+        "Dia dari seberang. Rumahnya di ujung jalan.",
+        "Kalau kau ikuti jejaknya, kau akan bertemu dengannya.")
 
     def_firasat(
         "c02_rumah_sesepuh",
         "Banyak yang bilang kuyang. Tapi aku rasa... berbeda.",
-        "Cahya panonna manusa. Tiis, tapi manusa.")
+        "Cahaya matanya manusia. Dingin, tapi manusia.")
     def_firasat(
         "c02_rumah_sesepuh",
         "Dia dari **seberang**. Bukan dari sini.",
-        "Kuyang mah kasohor nguk-nguk dina hateup, ngayangan... iyeu mah sanes. Iyeu jalma.")
+        "Kuyang biasa berbunyi di atap dan melayang... ini bukan. Ini manusia.")
     def_firasat(
         "c02_rumah_sesepuh",
-        "Maling ternak, tuluy nyingsieunan warga sangkan henteu wani kaluar.",
-        "Catetan korban... masih aya. Di kebun. Maos.")
+        "Pencuri ternak, lalu menakuti warga supaya tidak berani keluar.",
+        "Catatan korban... masih ada. Di kebun. Baca.")
 
     def_firasat(
         "c02_kebun",
@@ -138,8 +138,8 @@ init python:
         "Pisau... masih di tangan. Catatan... di sakunya.")
     def_firasat(
         "c02_kebun",
-        "Korbanna sanes kuyang. Korbanna jalma. Sarua jeung urang.",
-        "Basuki kedah terang. Polisi kedah terang. Keadilan lewat bukti, sanes legenda.")
+        "Korbannya bukan kuyang. Korbannya manusia. Sama seperti kita.",
+        "Basuki harus tahu. Polisi harus tahu. Keadilan lewat bukti, bukan legenda.")
 
     def_firasat(
         "c02_balai",

@@ -31,28 +31,28 @@ label c02_b1_briefing:
 
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
     z "Pak Basuki?"
-    basuki "Iya. Kalian dari IHM, ya? Duduk dulu."
-    basuki "Maaf kalau berantakan. Sejak dua minggu ini warga terus datang ke sini."
+    basuki "Muhun. Sampéan ti IHM, leres? Mangga calik heula."
+    basuki "Hapunten upami henteu rapi. Ti dua minggu iyeu warga terus sumping ka dieu."
     z "Kita mulai dari keluhannya. Apa yang terjadi?"
-    basuki "Ternak hilang. Kambing, ayam. Bukan satu-dua. Malam-malam, pintu kandang terbuka."
-    basuki "Lalu warga mulai dengar ketukan. Di jendela rumah, tengah malam."
-    basuki "Yang pertama Ibu Sari. Katanya tiga kali ketuk, lalu diam."
+    basuki "Ingon-ingon leungit. Embé, hayam. Sanes hiji-dua. Wengi-wengi, panto kandang kabuka."
+    basuki "Tuluy warga mimiti nguping ketukan. Dina jandela imah, tengah wengi."
+    basuki "Nu kahiji Ibu Sari. Saur anjeunna tilu kali ketuk, tuluy meneng."
     show spr_lily_default as pembicara at spr_lily_kanan with dissolve
     l "Ibu Sari tinggal di mana?"
-    basuki "Rumahnya di dekat kandang. Dia yang paling keras bilang itu kuyang."
+    basuki "Imahna caket kandang. Anjeunna nu paling heuras nyarios éta kuyang."
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
     z "Dan warga lainnya?"
-    basuki "Ada yang ikut percaya. Ada yang diam. Kang Rudi, sesepuh kampung, belum mau bicara banyak."
+    basuki "Aya nu milu percanten. Aya nu meneng. Kang Rudi, sesepuh kampung, henteu acan hoyong nyarios seueur."
     z "Kami perlu bicara dengan Ibu Sari dan Kang Rudi."
-    basuki "Silakan. Saya hanya minta kalian tidak membuat warga makin takut."
+    basuki "Mangga. Abdi ngan ukur nyuhunkeun sampéan ulah nambihan kasieun warga."
     z "Kami tidak datang untuk menguatkan cerita. Kami mencatat apa yang bisa diperiksa."
     show spr_lily_default as pembicara at spr_lily_kanan with dissolve
     l "Pak Basuki, saat ada yang mengetuk jendela... apa ada ternak yang hilang malam itu juga?"
-    basuki "Saya tidak yakin. Mungkin. Semua malam terasa sama sekarang."
+    basuki "Abdi henteu yakin. Meureun. Sadaya wengi karasa sarua ayeuna."
     l "Mungkin itu yang perlu kami cari tahu."
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
     z "Kami akan memeriksa kandang dulu. Setelah itu rumah saksi dan sesepuh."
-    basuki "Baik. Kalau ada yang kalian butuhkan, kirim kabar lewat papan di sini."
+    basuki "Sae. Upami aya nu diperyogikeun sampéan, kirim béja ngaliwatan papan di dieu."
     "Basuki menunjuk papan catatan di dinding. Papan itu sekaligus menjadi petunjuk lokasi bagi warga yang menunggu."
 
     hide pembicara with dissolve

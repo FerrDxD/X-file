@@ -88,34 +88,35 @@ def_analisis(
 
 ---
 
-## 5. Firasat Lily (3 Tingkat per Lokasi)
+## 5. Firasat Lily (3 Tingkat per Lokasi, Bahasa Indonesia)
 
 #### `c02_kandang` (Kandang Ternak)
-1. "Tanah di sini... mengingat langkah kaki. Bukan kaki empat."
-2. "Bau darah tua. Masih ada di ujung hidungku."
-3. "Jangan lihat ke kandang. Lihat ke **arah** jejak itu pergi."
+1. "Tanah di sini... mengingat langkah kaki. Bukan kaki empat." / "Bau darah tua. Masih ada di ujung hidungku."
+2. "Jangan lihat ke kandang. Lihat ke **arah** jejak itu pergi." / "Dia pergi ke belakang. Ke pohon tua."
+3. "Ada yang dikuburkan di sana. Baru. Masih panas." / "Jangan gali sendirian. Zayn, pegang tanganku."
 
 #### `c02_rumah_warga` (Rumah Warga Saksi)
-1. "Ketukan itu... sengaja. Bukan mainan."
-2. "Dia tahu kami di dalam. Dia **mau** kami takut."
-3. "Bukan kuyang. Kuyang tidak butuh ketuk pintu."
+1. "Ketukan itu... sengaja. Bukan mainan." / "Dia tahu kami di dalam. Dia **mau** kami takut."
+2. "Bukan kuyang. Kuyang tidak butuh ketuk pintu." / "Ini manusia. Pencuri. Tapi... takut ketahuan."
+3. "Dia dari seberang. Rumahnya di ujung jalan." / "Kalau kau ikuti jejaknya, kau akan bertemu dengannya."
 
 #### `c02_rumah_sesepuh` (Rumah Sesepuh)
-1. "Banyak yang bilang kuyang. Tapi aku rasa... berbeda."
-2. "Cahaya mata itu manusian. Dingin, tapi manusian."
-3. "Dia dari **seberang**. Bukan dari sini."
+1. "Banyak yang bilang kuyang. Tapi aku rasa... berbeda." / "Cahaya matanya manusia. Dingin, tapi manusia."
+2. "Dia dari **seberang**. Bukan dari sini." / "Kuyang biasa berbunyi di atap dan melayang... ini bukan. Ini manusia."
+3. "Pencuri ternak, lalu menakuti warga supaya tidak berani keluar." / "Catatan korban... masih ada. Di kebun. Baca."
 
 #### `c02_kebun` (Kebun / Kuburan)
-1. "Tanah di sini... menangis. Sedang, dalam-dalam."
-2. "Ada yang dikuburkan buru-buru. Dia **masih punya cerita**."
-3. "Gali. Tapi siap-terima apa yang kau temukan."
+1. "Tanah di sini... menangis. Sedang, dalam-dalam." / "Ada yang dikuburkan buru-buru. Dia **masih punya cerita**."
+2. "Gali. Tapi siap-terima apa yang kau temukan." / "Pisau... masih di tangan. Catatan... di sakunya."
+3. "Korbannya bukan kuyang. Korbannya manusia. Sama seperti kita." / "Basuki harus tahu. Polisi harus tahu. Keadilan lewat bukti, bukan legenda."
 
 #### `c02_balai` (Balai Desa - Debrief/Analisis)
-1. "Semua jalannya mengarah ke sini. Ke kebun."
-2. "Kuyang cuma cerita. Yang nyata... lebih kejam."
-3. "Basuki harus tahu. Tapi... siapkah dia?"
+1. "Semua jalannya mengarah ke sini. Ke kebun." / "Kuyang cuma cerita. Yang nyata... lebih kejam."
+2. "Basuki harus tahu. Tapi... siapkah dia?" / "Jalan ke polisi... tapi bukti kami cukup."
+3. "Selesai. Tapi bukan berarti tenang." / "Arwah korban... ikut pulang. Bersama Zayn."
 
 > **Versi samar (ketakutan ≥ 70):** Otomatis dipakai oleh `firasat_selanjutnya()` — teksnya lebih kabur, tidak menambah info baru.
+> **Bahasa:** seluruh firasat Lily (termasuk kasus 2) tetap **bahasa Indonesia**; hanya dialog warlok yang memakai basa Sunda lemes.
 
 ---
 
@@ -200,14 +201,14 @@ KRONOLOGI_KUNCI = ["ternak_hilang", "ketukan_mulai", "warga_gelisah", "ihm_datan
 
 ## 9. Karakter & Suara
 
-| Karakter | Peran | Ciri Bicara (Sunda/Indonesia Campuran) |
+| Karakter | Peran | Ciri Bicara |
 |---|---|---|
-| **Basuki** | Ketua RT, klien | Santai tapi bertanggung jawab. "Ieu mah urang nyeleleskeun...", "Kuring mo minta tolong..." |
-| **Warga Saksi (Ibu Sari)** | Saksi ketukan | Cemas, detail. Memakai basa Sunda lemes: "Malam iyeu ketukna parantos tilu kali. Abdi mah henteu percanten kana kuyang, tapi henteu terang naon iyeu." |
-| **Sesepuh (Kang Rudi)** | Pengetahuan lokal | Bijak, lugu. Memakai basa Sunda lemes: "Kuyang mah kasohor nguk-nguk dina hateup, ngayangan. Iyeu mah sanes. Iyeu jalma." |
-
-> **Bahasa (implementasi 2026-12-19):** semua kalimat Sunda di dialog dan firasat memakai **basa Sunda lemes** (henteu, parantos, abdi, kedah, terang, sanes, kauninga, sareng ragam hormat lain). Bahasa utama tetap Indonesia dengan campuran Sunda ringan.
+| **Basuki** | Ketua RT, klien | Santai tapi bertanggung jawab. Warlok; seluruh dialognya basa Sunda lemes: "Muhun. Sampéan ti IHM, leres? Mangga calik heula." |
+| **Warga Saksi (Ibu Sari)** | Saksi ketukan | Cemas, detail. Warlok; seluruh dialognya basa Sunda lemes: "Wengi iyeu ketukna parantos tilu kali. Abdi mah henteu percanten kana kuyang, tapi henteu terang naon iyeu." |
+| **Sesepuh (Kang Rudi)** | Pengetahuan lokal | Bijak, lugu. Warlok; seluruh dialognya basa Sunda lemes: "Kuyang mah kasohor nguk-nguk dina hateup, ngayangan. Iyeu mah sanes. Iyeu jalma." |
 | **Pelaku (Bapak Deden)** | Warga kampung sebelah (tidak muncul langsung) | Hanya lewat catatan harian & kesaksian. Egois, takut tertangkap. |
+
+> **Bahasa (revisi 2026-12-19):** hanya warlok (Basuki, Ibu Sari, Kang Rudi) yang memakai **basa Sunda lemes** (wengi, henteu, parantos, abdi, kedah, terang, sanes, sareng, tiasa, ngartos, sumping, dan ragam hormat lain). Zayn, Lily, Koordinator, narasi, dan **firasat Lily** tetap **bahasa Indonesia**. Kata "malam" dalam kalimat Sunda ditulis **wengi**.
 
 > Zayn: formal, prosedural. Lily: intuitif, merasa "berat" di kebun.
 
@@ -277,7 +278,7 @@ default c02_kasus_selesai = False
 - ✅ **Korban diperlakukan manusia** — catatan harian menunjukkan kehidupannya
 - ✅ **Peringatan konten tetap** — sudah ada di splashscreen global
 - ✅ **Koordinator tidak fisik** — hanya telepon
-- ✅ **Bahasa Indonesia** (campur Sunda ringan untuk rasa lokal)
+- ✅ **Bahasa:** Indonesia untuk Zayn, Lily, Koordinator, narasi, dan firasat Lily; para warlok (Basuki, Ibu Sari, Kang Rudi) memakai basa Sunda lemes.
 
 ---
 

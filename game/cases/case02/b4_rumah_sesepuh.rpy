@@ -22,7 +22,7 @@ label c02_b4_rumah_sesepuh:
         $ putar_suara("audio/sfx/sfx_pintu_ketuk.ogg")
         show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
         z "Kang Rudi? Kami dari IHM."
-        kang_rudi "Akhirnya ada yang bertanya langsung. Bukan cuma ikut percaya."
+        kang_rudi "Ahirna aya anu naros langsung. Sanes ngan ukur milu percanten."
         show spr_lily_default as pembicara at spr_lily_kanan with dissolve
         l "Warga bilang ini kuyang. Bapak sendiri bagaimana?"
         kang_rudi "Kuyang mah kasohor nguk-nguk dina hateup, ngayangan. Iyeu mah sanes. Iyeu jalma."
@@ -34,7 +34,7 @@ label c02_b4_rumah_sesepuh:
         $ putar_suara("audio/sfx/sfx_pintu_ketuk.ogg")
         show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
         z "Maaf, Kang. Kami mau bertanya lagi soal yang tadi."
-        kang_rudi "Silakan. Yang penting jangan cuma dengar cerita orang."
+        kang_rudi "Mangga. Nu penting ulah ngan ukur nguping carita jalma."
         hide pembicara with dissolve
 
     menu:
@@ -43,8 +43,8 @@ label c02_b4_rumah_sesepuh:
         "Tanya apakah dia pernah melihat pelaku.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
             $ tambah_ketakutan(TAKUT_BRANCH)
-            kang_rudi "Cuma siluet. Tapi kaki... kaki orang."
-            kang_rudi "Bukan hantu. Orang yang berpura-pura jadi hantu."
+            kang_rudi "Ngan siluet. Tapi suku... suku jalma."
+            kang_rudi "Sanes hantu. Jalma anu pura-pura jadi hantu."
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Itu hanya dugaan, belum cukup untuk dicatat sebagai bukti."
             hide pembicara with dissolve
@@ -53,12 +53,12 @@ label c02_b4_rumah_sesepuh:
             $ tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR)
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Kang, apa bedanya kuyang sungguhan dengan yang terjadi di sini?"
-            kang_rudi "Kuyang terbang. Bawa kepala di tangan. Cari janin."
-            kang_rudi "Suaranya nguk-nguk di atap. Tidak mengetuk jendela."
-            kang_rudi "Dan kuyang tidak meninggalkan jejak sandal di tanah. Yang di kandang itu kaki orang."
+            kang_rudi "Kuyang hiber. Mawa sirah dina leungeun. Milarian janin."
+            kang_rudi "Sorana nguk-nguk dina hateup. Henteu ngetuk jandela."
+            kang_rudi "Sareng kuyang henteu nyésakeun tapak sendal dina taneuh. Nu di kandang éta suku jalma."
             show spr_lily_default as pembicara at spr_lily_kanan with dissolve
             l "Jadi ketukan itu bukan ciri kuyang."
-            kang_rudi "Iyeu jalma. Manusia. Bisa jadi ti peuntas jalan, ti kampung sabeulah."
+            kang_rudi "Iyeu jalma. Manusa. Bisa jadi ti peuntas jalan, ti kampung sabeulah."
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Kuyang tidak mengetuk kaca, tidak memakai jejak kaki manusia. Dicatat."
             hide pembicara with dissolve
@@ -67,8 +67,8 @@ label c02_b4_rumah_sesepuh:
         "Tanya soal legenda kuyang di sini.":
             $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
             $ tambah_ketakutan(TAKUT_BRANCH)
-            kang_rudi "Legenda mah masih aya. Turun-temurun."
-            kang_rudi "Tapi selama saya hidup, belum pernah nyata di kampung ini."
+            kang_rudi "Legenda mah masih aya. Turun-tumurun."
+            kang_rudi "Tapi salila abdi hirup, henteu acan pernah nyata di kampung iyeu."
             "Kang Rudi bercerita panjang soal legenda lama. Tidak ada yang menyentuh kejadian dua minggu ini."
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Itu cerita lama. Bukan petunjuk."

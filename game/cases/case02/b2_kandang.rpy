@@ -7,6 +7,9 @@
 
 label c02_b2_kandang:
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__900) with fade
+    ## Ambient malam kampung di channel "ambient" (core/fx.rpy). Berhenti
+    ## otomatis saat kembali ke papan lewat hentikan_dengung().
+    $ mulai_dengung("audio/ambient/amb_malam_kampung.ogg")
 
     if not c02_kandang_diperkenalkan:
         "Kandang ternak berdiri di ujung kampung, beratap seng dan berpagar kayu. Tanah di depannya licin oleh sisa hujan."

@@ -19,6 +19,7 @@ label c02_b3_rumah_warga:
         return
 
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__950) with fade
+    $ mulai_dengung("audio/ambient/amb_malam_kampung.ogg")
     $ lokasi_survei = "c02_rumah_warga"
 
     if not c02_rumah_warga_diperkenalkan:
@@ -28,6 +29,7 @@ label c02_b3_rumah_warga:
         ibu_sari "Iya... silakan masuk. Maaf, rumahnya sempit."
         show spr_lily_default as pembicara at spr_lily_kanan with dissolve
         l "Kami hanya ingin mendengar apa yang Ibu alami."
+        $ putar_suara("audio/sfx/sfx_ketukan_kaca.ogg")
         ibu_sari "Malam ieu ketukna geus 3 kali. Teu percaya kuyang, tapi teu ngerti naon ieu."
         "Ibu Sari menggenggam ujung selendangnya. Tangannya tidak berhenti bergerak."
         hide pembicara with dissolve

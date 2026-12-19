@@ -12,6 +12,7 @@
 
 label c02_b5_kebun:
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__950) with fade
+    $ mulai_dengung("audio/ambient/amb_malam_kampung.ogg")
 
     if not c02_kebun_diperkenalkan:
         "Kebun di belakang rumah Kang Rudi gelap dan lembap. Di tengahnya berdiri pohon tua, cabangnya menjulur ke arah kandang."
@@ -67,6 +68,7 @@ label c02_kebun_pohon:
 
 
 label c02_kebun_gali:
+    $ putar_suara("audio/sfx/sfx_gali_tanah.ogg")
     "Zayn menggali perlahan. Sekitar satu hasta di bawah permukaan, sekop mengenai sesuatu yang bukan tanah."
     "Jasad seorang warga, terkubur dengan tergesa-gesa. Di dekat tangannya ada pisau dan buku catatan kecil yang dibungkus kantong plastik."
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve

@@ -70,6 +70,13 @@ define config.enter_transition = dissolve
 define config.exit_transition = dissolve
 
 
+## Transisi dari layar peringatan konten (splashscreen) ke menu utama:
+## meredup halus ke Electric Vault Black (#0B0C0E), jeda napas singkat,
+## lalu membuka menu utama tanpa patahan frame.
+
+define config.end_splash_transition = Fade(0.45, 0.15, 0.65, color="#0B0C0E")
+
+
 ## Antara layar dari menu permainan
 
 define config.intra_transition = dissolve

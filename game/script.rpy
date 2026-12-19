@@ -34,5 +34,8 @@ label splashscreen:
     # Peringatan konten wajib (FR-01, M1.3). Interaksi pertama pemain di layar
     # ini-lah yang memungkinkan audio berbunyi di build web (ARCHITECT bagian 3);
     # jangan dihapus atau dilemahkan (AGENTS.md bagian 7.2).
+    # Transisi keluar menuju menu utama diatur oleh config.end_splash_transition
+    # di options.rpy agar tidak bentrok dengan transition ganda.
+    scene expression Solid(TOKEN_COMPONENT_CONTENT_WARNING_BG)
     call screen peringatan_konten
     return

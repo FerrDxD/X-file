@@ -533,21 +533,25 @@ style navigation_button_text:
 
 ## Layar Menu utama ############################################################
 ##
-## Menu utama (M1.2). Susunan mengikuti rancangan pemilik proyek
-## (main-menu.html): nama lembaga + judul besar di kiri bawah, daftar menu
-## lurus kanan di kanan bawah, item pertama dalam keadaan "aktif" (amber).
-## Tombol hanya yang dicantumkan FR-02 (mulai, muat, pengaturan) - galeri akhir
-## (FR-15) dan kredit menunggu keputusan lain, dan tombol Keluar perlu diuji di
-## web lebih dulu (ARCHITECT bagian 3).
+## Recreated 2026-12-19 (Impeccable + komposisi karya latar bg_menu_utama.webp).
+## Pada gambar latar, Zayn dan lampu meja berada di tengah sementara Lily
+## berada di sisi kanan. Ruang kosong paling tenang ada di sepertiga kiri
+## (lemari arsip gelap & lantai), sehingga seluruh judul dan daftar navigasi
+## dikelompokkan rapi di kiri tanpa menutupi kedua tokoh maupun lampu meja.
 ##
-## Latar memakai warna gelap dari token sebagai placeholder: foto latar pada
-## rancangan HTML berasal dari tautan pihak ketiga yang lisensinya belum
-## tercatat, jadi tidak masuk repo (AGENTS.md bagian 8). Aset latar final
-## dibuat di M10.
+## Kontrak fungsional FR-02 tidak berubah: MULAI BARU -> Start(), MUAT GAME ->
+## ShowMenu("load"), PENGATURAN -> ShowMenu("preferences"). Semua warna dan
+## ukuran diambil dari game/ui/tokens.rpy; angka tata letak tanpa padanan token
+## ditandai di komentar masing-masing.
 ##
-## Semua warna dan ukuran dibaca dari game/ui/tokens.rpy (aturan M1.5). Angka
-## yang tidak punya padanan token (mis. lebar batang penanda, offset bayangan,
-## nilai kerning) ditandai di komentar masing-masing.
+## Tipografi memakai font lokal proyek dari gui.rpy (`gui.name_text_font`
+## Merriweather untuk judul, `gui.interface_text_font` Inter untuk label/tombol).
+
+transform menu_utama_masuk:
+    ## Transisi masuk halus selaras dengan Fade config.end_splash_transition
+    ## (tanpa pause kosong yang membuat teks tampak muncul terlambat).
+    alpha 0.0
+    easeout_cubic 0.55 alpha 1.0
 
 screen main_menu():
 
@@ -555,233 +559,161 @@ screen main_menu():
 
     add gui.main_menu_background
 
-    ## Scrim tinta tipis di atas gambar latar supaya judul, label, dan daftar
-    ## menu tetap terbaca tanpa menutupi tokoh. Nilai alpha 0.35 tidak punya
-    ## padanan token — ditandai. alpha diterapkan lewat Transform, bukan argumen
-    ## Solid(): di Ren'Py 8.5.3 Solid() mengabaikan alpha= dan merender warna
-    ## penuh, sehingga menutup gambar latar.
-    add Transform(Solid(TOKEN_PRIMITIVE_COLOR_INK__950), alpha=0.35)
+    ## Scrim tinta tipis menyeluruh supaya lampu meja dan atmosfer senja tetap
+    ## hidup sekaligus menjaga kontras teks putih di sisi kiri. Alpha lewat
+    ## Transform karena Solid() Ren'Py 8.5.3 mengabaikan argumen alpha=.
+    add Transform(Solid(TOKEN_PRIMITIVE_COLOR_INK__950), alpha=0.22)
+
+    ## Scrim lembut khusus kolom kiri (lebar 640px, di atas lemari arsip &
+    ## lantai — tidak menyentuh Zayn maupun Lily) agar teks terbaca tajam tanpa
+    ## kotak panel kaku atau garis tepi yang memotong komposisi.
+    frame:
+        style "menu_utama_scrim_kiri"
 
     frame:
-        background None
-        xfill True
-        yfill True
-        xpadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
-        ypadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+        style "menu_utama_halaman"
 
         vbox:
-            style "menu_utama_halaman"
-            xfill True
-            yfill True
-            yalign 1.0
+            style "menu_utama_kolom_kiri"
+            at menu_utama_masuk
 
-            hbox:
-                xfill True
-                yfill True
-                spacing int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+            ## Judul langsung memimpin (tanpa kicker/eyebrow di atas judul).
+            text _("BERKAS\nMISTIS"):
+                style "menu_utama_judul"
 
-                ## Kiri bawah: nama lembaga lalu judul. Rancangan HTML memberi
-                ## kolom kiri padding-bawah 32px (pb-8).
-                vbox:
-                    style "menu_utama_kolom_kiri"
-                    xalign 0.0
-                    yalign 1.0
-                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+            null height int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
 
-                    text "INVESTIGASI HAL MISTIS (IHM)":
-                        style "menu_utama_label"
+            ## Identitas lembaga sebagai subjudul tenang di bawah judul.
+            text _("INVESTIGASI HAL MISTIS (IHM)"):
+                style "menu_utama_label"
 
-                    text "BERKAS\nMISTIS":
-                        style "menu_utama_judul"
+            null height int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
 
-                ## Kanan bawah: daftar menu lurus kanan di panel tinta berbingkai
-                ## kertas. Rancangan HTML memberi jarak antar item 16px
-                ## (space-y-4); panel menjaga daftar menu tidak menempel langsung
-                ## di atas tokoh pada gambar latar.
-                frame:
-                    style "menu_utama_panel_garis"
-                    xalign 1.0
-                    yalign 1.0
+            ## Garis pemisah tipis 1px selebar tombol utama.
+            frame:
+                style "menu_utama_garis"
 
-                    frame:
-                        style "menu_utama_panel"
+            null height int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
 
-                        vbox:
-                            style "menu_utama_kolom_kanan"
-                            style_prefix "menu_utama"
+            ## Daftar navigasi FR-02: satu tombol utama amber (`MULAI BARU`)
+            ## sebagai fokus tindakan pertama, diikuti dua aksi sekunder bersih
+            ## tanpa bingkai berat. Tinggi sentuh nyaman 64px pada tombol utama.
+            vbox:
+                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
 
-                            ## Penanda item aktif: batang amber kecil di kiri teks,
-                            ## muncul saat kursor menyentuh item (satu-satunya keadaan
-                            ## "aktif" yang dimiliki menu utama Ren'Py). Batang dipakai
-                            ## alih-alih glyph ⪧ dari rancangan HTML karena glyph itu
-                            ## tidak ada di font Inter dan akan tampil sebagai kotak
-                            ## rusak. Lebar batang tidak punya padanan token hari ini.
-                            button:
-                                action Start()
-                                style "menu_utama_button_aktif"
-                                has hbox
-                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-                                xalign 1.0
+                textbutton _("MULAI BARU"):
+                    action Start()
+                    style "menu_utama_tombol_utama"
 
-                                frame:
-                                    style "menu_utama_penanda"
-                                    background None
-                                    hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+                null height int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
-                                text _("MULAI BARU"):
-                                    style "menu_utama_button_aktif_text"
+                textbutton _("MUAT GAME"):
+                    action ShowMenu("load")
+                    style "menu_utama_tombol_sekunder"
 
-                            button:
-                                action ShowMenu("load")
-                                style "menu_utama_button"
-                                has hbox
-                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-                                xalign 1.0
-
-                                frame:
-                                    style "menu_utama_penanda"
-                                    background None
-                                    hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
-
-                                text _("MUAT GAME"):
-                                    style "menu_utama_button_text"
-
-                            button:
-                                action ShowMenu("preferences")
-                                style "menu_utama_button"
-                                has hbox
-                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-                                xalign 1.0
-
-                                frame:
-                                    style "menu_utama_penanda"
-                                    background None
-                                    hover_background Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
-
-                                text _("PENGATURAN"):
-                                    style "menu_utama_button_text"
+                textbutton _("PENGATURAN"):
+                    action ShowMenu("preferences")
+                    style "menu_utama_tombol_sekunder"
 
 
-## Sisa template Ren'Py yang dihapus: blok `if gui.show_name` (nama + versi
-## game di sudut layar) beserta lima gaya `main_menu_frame`, `main_menu_vbox`,
-## `main_menu_text`, `main_menu_title`, `main_menu_version` yang hanya dipakai
-## blok itu. Rancangan pemilik proyek tidak memuat nama/versi di menu utama.
+## Gaya menu utama #############################################################
 
-## Gaya menu utama (M1.2). Semua nilai dari token (M1.5); token berbentuk
-## string ("48px") sementara sebagian properti Ren'Py butuh angka, jadi dipakai
-## int(TOKEN_...[:-2]) — dievaluasi saat gaya dipakai, bukan saat berkas
-## di-init, agar tidak bergantung pada urutan pemuatan berkas.
-##
-## Judul memakai Merriweather (font berkas) dan label/menu memakai Inter, sesuai
-## rancangan font proyek. Rasa "mesin tik" (Special Elite) pada rancangan HTML
-## sengaja tidak ditiru: JetBrains Mono hanya untuk data, bukan kostum teknis
-## (DESIGN.md), dan menambah font baru adalah keputusan yang belum diambil.
+## Lapisan wash gelap tipis di tepi kiri (640px) untuk melindungi keterbacaan
+## judul & tombol terhadap detail jendela/lemari arsip tanpa memotong tokoh.
+style menu_utama_scrim_kiri is frame:
+    background Transform(Solid(TOKEN_PRIMITIVE_COLOR_INK__950), alpha=0.48)
+    xpos 0
+    ypos 0
+    xsize 640
+    yfill True
+    padding (0, 0, 0, 0)
 
-## Wadah menu utama: margin hanyalah properti gaya, jadi tidak bisa ditulis
-## langsung pada pernyataan vbox di layar (seperti padding dulu). Ketiga gaya
-## di bawah memakai jarak dari rancangan HTML: mb-16 / pb-8 / pb-6 + pr-4.
-style menu_utama_halaman is vbox:
-    bottom_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
+## Bingkai halaman luar dengan padding sesuai token page (48px).
+style menu_utama_halaman is frame:
+    background None
+    xfill True
+    yfill True
+    xpadding int(TOKEN_PRIMITIVE_SPACING__16[:-2])
+    ypadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
 
+## Kolom kiri: sejajar kiri dan duduk tenang di bawah tengah layar sehingga
+## jendela senja di atas tetap bernapas.
 style menu_utama_kolom_kiri is vbox:
-    bottom_margin int(TOKEN_PRIMITIVE_SPACING__4[:-2])
+    xalign 0.0
+    yalign 0.86
+    xsize 480
+    spacing 0
 
-style menu_utama_kolom_kanan is vbox:
-    spacing int(TOKEN_PRIMITIVE_SPACING__6[:-2])
-
-## Panel daftar menu kanan bawah: garis luar paper-border, isi tinta pekat
-## INK__950. Panel menutup area gambar di bawahnya supaya teks menu tidak
-## terbaca menempel di atas tokoh; sudut tegas, tanpa shadow.
-style menu_utama_panel_garis is frame:
-    background Solid(TOKEN_SEMANTIC_COLOR_PAPER_BORDER)
-    padding (2, 2, 2, 2)
-
-style menu_utama_panel is frame:
-    background Solid(TOKEN_PRIMITIVE_COLOR_INK__950)
-    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
-    ypadding int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
-
-## Penanda item: batang amber 4px. Properti posisi mendukung awalan keadaan
-## (hover_xoffset), jadi batang bergeser 4px ke kiri saat kursor menyentuh item -
-## sesuai group-hover:-translate-x-1 pada main-menu.html. Sebelumnya penanda
-## hanya diam menempel di item pertama; kini penanda mengikuti kursor DAN fokus
-## papan tik/pad (keadaan hover dipakai keduanya oleh Ren'Py).
-##
-## Lebar batang tidak punya padanan token hari ini - ditandai, bukan disembunyikan.
-style menu_utama_penanda is frame:
-    xsize 4
-    ysize int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-    xoffset 0
-    hover_xoffset -4
-
-style menu_utama_label is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
-    color TOKEN_PRIMITIVE_COLOR_AMBER__300
-    yalign 1.0
-    ## Ren'Py tidak punya "tracking em", tapi punya properti `kerning` (piksel,
-    ## ikut skala layar). Nilai 4px = tracking 0.25em pada 16px sesuai rancangan
-    ## HTML. Tidak ada token tracking, jadi angka ini ditandai, bukan disembunyikan.
-    kerning 4.0
-
-## Judul: Merriweather, warna kertas terang, dan drop shadow seperti rancangan
-## HTML (text-shadow 2px 2px 8px hitam). Ren'Py memakai `outlines` untuk shadow:
-## tuple (0, warna, xoffset, yoffset) = tanpa garis tepi, hanya bayangan.
-## Warna bayangan diambil dari token hitam; ukuran offset (2px) TIDAK punya
-## padanan token hari ini - dicatat di sini, bukan dirahasiakan sebagai nilai
-## karangan (lihat catatan M1.5 di bawah).
-## Judul: Merriweather, warna kertas terang, drop shadow seperti rancangan
-## HTML (text-shadow 2px 2px 8px hitam). Ren'Py memakai `outlines` untuk shadow:
-## tuple (0, warna, xoffset, yoffset) = tanpa garis tepi, hanya bayangan.
-## Warna bayangan diambil dari token hitam; ukuran offset (2px) TIDAK punya
-## padanan token hari ini - dicatat di sini, bukan dirahasiakan sebagai nilai
-## karangan (lihat catatan M1.5 di bawah).
-##
-## Ukuran 4xl mengikuti skala judul rancangan menu utama.
+## Judul utama: Merriweather dari gui.rpy, ukuran 4xl (96px), kertas terang.
+## Bayangan tipis 2px menjaga kontras tepi huruf terhadap latar foto.
 style menu_utama_judul is gui_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER
+    font gui.name_text_font
     size int(TOKEN_PRIMITIVE_FONTSIZE__4XL[:-2])
     color TOKEN_PRIMITIVE_COLOR_PAPER__50
-    yalign 1.0
-    line_leading 1.0
+    line_spacing -8
+    text_align 0.0
+    xalign 0.0
     outlines [ (0, TOKEN_PRIMITIVE_COLOR_BLACK, 2, 2) ]
 
-## Tombol teks murni: latar transparan, warna teks berubah saat kena kursor
-## (abu-abu redup menjadi amber). Padding-y 12px, bukan component.button.padding-y
-## (8px), karena target sentuh minimum proyek 48px (PRD bagian 9). Ketegangan
-## token ini dicatat untuk diputuskan di design-token.json (M1.4).
-## Ukuran menu 24px (BODY) dan jarak antar item 24px (SPACING__6). Rancangan HTML
-## memakai 20px + 16px, tetapi pemilik proyek menilai tombol navigasi terlalu kecil
-## saat melihat hasil di layar - jadi dinaikkan ke ukuran token berikutnya.
-## Kerning 2px mengikuti tracking-widest pada rancangan (angka tanpa padanan token,
-## ditandai di sini).
-style menu_utama_button is button:
-    background None
-    hover_background None
-    idle_color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
-    hover_color TOKEN_SEMANTIC_COLOR_FOREGROUND
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
-    kerning 2.0
+## Subjudul lembaga di bawah judul: Inter 16px, amber lembut, tracking lebar.
+style menu_utama_label is gui_text:
+    font gui.interface_text_font
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_CAPTION[:-2])
+    bold True
+    color TOKEN_PRIMITIVE_COLOR_AMBER__300
+    kerning 3.0
+    text_align 0.0
+    xalign 0.0
+
+## Garis pemisah tipis 1px di atas navigasi.
+style menu_utama_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_BORDER)
+    xsize 320
+    ysize 1
+    padding (0, 0, 0, 0)
+
+## Tombol utama `MULAI BARU`: satu-satunya aksen amber penuh di menu utama
+## (kontras #0B0C0E di #D97706 ≈6.5:1; hover #FCD34D ≈13.2:1). Tinggi 64px.
+style menu_utama_tombol_utama is button:
+    xsize 320
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_COMFORTABLE[:-2])
+    xpadding int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
     ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
-    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-    xalign 1.0
+    background Solid(TOKEN_COMPONENT_BUTTON_BG)
+    hover_background Solid(TOKEN_COMPONENT_BUTTON_HOVER_BG)
+    xalign 0.0
 
-## Item "aktif" (MULAI BARU pada rancangan HTML): amber saat diam, bukan hanya
-## saat hover — item lainnya hanya menjadi lebih terang saat disentuh.
-style menu_utama_button_aktif is menu_utama_button:
-    idle_color TOKEN_SEMANTIC_COLOR_PRIMARY
-    hover_color TOKEN_SEMANTIC_COLOR_PRIMARY_HOVER
-
-style menu_utama_button_text is button_text:
-    font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_UI
-    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+style menu_utama_tombol_utama_text is button_text:
+    font gui.interface_text_font
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
     kerning 2.0
-    textalign 1.0
-    xalign 1.0
+    color TOKEN_COMPONENT_BUTTON_FG
+    hover_color TOKEN_COMPONENT_BUTTON_FG
+    xalign 0.0
+    text_align 0.0
 
-style menu_utama_button_aktif_text is menu_utama_button_text:
-    color TOKEN_SEMANTIC_COLOR_PRIMARY
+## Tombol sekunder `MUAT GAME` & `PENGATURAN`: bersih tanpa bingkai berat,
+## tinggi sentuh 56px (>48px floor), hover memberi bidang gelap halus & teks
+## amber terang supaya umpan balik jelas pada mouse maupun layar sentuh.
+style menu_utama_tombol_sekunder is button:
+    xsize 320
+    yminimum 56
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
+    background None
+    hover_background Transform(Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED), alpha=0.82)
+    xalign 0.0
+
+style menu_utama_tombol_sekunder_text is button_text:
+    font gui.interface_text_font
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    kerning 2.0
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    hover_color TOKEN_PRIMITIVE_COLOR_AMBER__300
+    xalign 0.0
+    text_align 0.0
 
 
 ## layar Menu Permainan ########################################################
@@ -1123,105 +1055,259 @@ style slot_button_text:
     hover_color TOKEN_COMPONENT_DOSSIER_CARD_FG
 
 
-## Layar preferensi/opsi #######################################################
+## Layar preferensi/pengaturan #################################################
 ##
-## Layar preferensi mengijinkan pemain untuk mengkonfigurasi permainan untuk
-## menyesuaikan gaya bermain masing masing individu.
-##
-## https://www.renpy.org/doc/html/screen_special.html#preferences
+## Recreated 2026-12-19 (Impeccable): satu grid editorial bersih di atas
+## permukaan gelap Vault Black tanpa ikon radio/check bawaan Ren'Py. Semua
+## kontrol tetap memakai action asli (Display, Skip, Transitions, Ukuran Teks,
+## Text Speed, Auto-Forward Time, Volume Audio, Mute All) dengan tinggi sentuh
+## minimal 48px dan garis pemisah tipis 1px.
 
 screen preferences():
 
     tag menu
 
-    use game_menu(_("Setting"), scroll="viewport"):
+    use game_menu(_("Pengaturan"), scroll="viewport"):
 
         vbox:
+            style "pref_root"
 
+            ## Baris atas: Tampilan | Lompati | Ukuran Teks
             hbox:
+                xfill True
+                spacing int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
                 box_wrap True
 
                 if renpy.variant("pc") or renpy.variant("web"):
 
                     vbox:
-                        style_prefix "radio"
-                        label _("Tampilan")
-                        textbutton _("Jendela") action Preference("display", "window")
-                        textbutton _("Layar Penuh") action Preference("display", "fullscreen")
+                        style "pref_group"
+
+                        text _("Tampilan"):
+                            style "pref_section_title"
+
+                        vbox:
+                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                            textbutton _("Jendela"):
+                                style "pref_choice_button"
+                                action Preference("display", "window")
+                            textbutton _("Layar Penuh"):
+                                style "pref_choice_button"
+                                action Preference("display", "fullscreen")
 
                 vbox:
-                    style_prefix "check"
-                    label _("Lompati")
-                    textbutton _("Belum Terlihat") action Preference("skip", "toggle")
-                    textbutton _("Setelah Pilihan") action Preference("after choices", "toggle")
-                    textbutton _("Transisi") action InvertSelected(Preference("transitions", "toggle"))
+                    style "pref_group"
 
-                ## Tipe tambahan vboxes "radio_pref" atau "check_pref" dapat di
-                ## tambahkan disini, untuk menambahkan tambahan preferensi yang
-                ## dibuat creator.
+                    text _("Lompati"):
+                        style "pref_section_title"
 
-            ## Ukuran teks pemain (PRD bagian 9). Mekanismenya ada di bagian
-            ## "Ukuran teks pemain" di atas berkas ini: pilihan ini mengubah
-            ## ukuran gaya teks inti, bukan mengambil pengaturan Ren'Py bawaan
-            ## yang tidak menyediakan ukuran teks.
-            vbox:
-                style_prefix "radio"
-                label _("Ukuran Teks")
-                textbutton _("Kecil") action PilihUkuranTeks("kecil")
-                textbutton _("Sedang") action PilihUkuranTeks("sedang")
-                textbutton _("Besar") action PilihUkuranTeks("besar")
+                    vbox:
+                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                        textbutton _("Belum Terlihat"):
+                            style "pref_choice_button"
+                            action Preference("skip", "toggle")
+                        textbutton _("Setelah Pilihan"):
+                            style "pref_choice_button"
+                            action Preference("after choices", "toggle")
+                        textbutton _("Transisi"):
+                            style "pref_choice_button"
+                            action InvertSelected(Preference("transitions", "toggle"))
 
-            null height (4 * gui.pref_spacing)
+                ## Ukuran teks pemain (PRD bagian 9). Mekanismenya ada di bagian
+                ## "Ukuran teks pemain" di atas berkas ini.
+                vbox:
+                    style "pref_group"
 
+                    text _("Ukuran Teks"):
+                        style "pref_section_title"
+
+                    vbox:
+                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                        textbutton _("Kecil"):
+                            style "pref_choice_button"
+                            action PilihUkuranTeks("kecil")
+                        textbutton _("Sedang"):
+                            style "pref_choice_button"
+                            action PilihUkuranTeks("sedang")
+                        textbutton _("Besar"):
+                            style "pref_choice_button"
+                            action PilihUkuranTeks("besar")
+
+            ## Garis pemisah tipis antara opsi pilihan dan slider.
+            frame:
+                style "pref_divider"
+
+            ## Baris bawah: Kecepatan & Otomatis-Maju | Audio
             hbox:
-                style_prefix "slider"
+                xfill True
+                spacing int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
                 box_wrap True
 
                 vbox:
+                    style "pref_slider_group"
 
-                    label _("Kecepatan Text")
+                    text _("Kecepatan Baca"):
+                        style "pref_section_title"
 
-                    bar value Preference("text speed")
+                    vbox:
+                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
 
-                    label _("Waktu Otomatis-Maju")
+                        text _("Kecepatan Teks"):
+                            style "pref_slider_label"
+                        bar value Preference("text speed"):
+                            style "pref_bar"
 
-                    bar value Preference("auto-forward time")
+                    null height int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+                    vbox:
+                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+
+                        text _("Waktu Otomatis-Maju"):
+                            style "pref_slider_label"
+                        bar value Preference("auto-forward time"):
+                            style "pref_bar"
 
                 vbox:
-
-                    if config.has_music:
-                        label _("Volume Musik")
-
-                        hbox:
-                            bar value Preference("music volume")
-
-                    if config.has_sound:
-
-                        label _("Volume Suara")
-
-                        hbox:
-                            bar value Preference("sound volume")
-
-                            if config.sample_sound:
-                                textbutton _("Tes") action Play("sound", config.sample_sound)
-
-
-                    if config.has_voice:
-                        label _("Volume Vokal")
-
-                        hbox:
-                            bar value Preference("voice volume")
-
-                            if config.sample_voice:
-                                textbutton _("Tes") action Play("voice", config.sample_voice)
+                    style "pref_slider_group"
 
                     if config.has_music or config.has_sound or config.has_voice:
-                        null height gui.pref_spacing
+                        text _("Audio"):
+                            style "pref_section_title"
 
+                    if config.has_music:
+                        vbox:
+                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                            text _("Volume Musik"):
+                                style "pref_slider_label"
+                            bar value Preference("music volume"):
+                                style "pref_bar"
+                        null height int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+                    if config.has_sound:
+                        vbox:
+                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                            text _("Volume Suara"):
+                                style "pref_slider_label"
+                            hbox:
+                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+                                bar value Preference("sound volume"):
+                                    style "pref_bar_with_test"
+                                    yalign 0.5
+                                if config.sample_sound:
+                                    textbutton _("Tes"):
+                                        style "pref_test_button"
+                                        action Play("sound", config.sample_sound)
+                                        yalign 0.5
+                        null height int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+                    if config.has_voice:
+                        vbox:
+                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                            text _("Volume Vokal"):
+                                style "pref_slider_label"
+                            hbox:
+                                spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+                                bar value Preference("voice volume"):
+                                    style "pref_bar_with_test"
+                                    yalign 0.5
+                                if config.sample_voice:
+                                    textbutton _("Tes"):
+                                        style "pref_test_button"
+                                        action Play("voice", config.sample_voice)
+                                        yalign 0.5
+                        null height int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+                    if config.has_music or config.has_sound or config.has_voice:
                         textbutton _("Senyapkan Semua"):
                             action Preference("all mute", "toggle")
-                            style "mute_all_button"
+                            style "pref_choice_button"
 
+
+style pref_root is vbox:
+    xfill True
+    spacing int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
+
+style pref_group is vbox:
+    xsize 320
+    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+style pref_slider_group is vbox:
+    xsize 540
+    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+
+style pref_section_title is gui_text:
+    font gui.name_text_font
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_BODY[:-2])
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    text_align 0.0
+
+style pref_slider_label is gui_text:
+    font gui.interface_text_font
+    size int(TOKEN_PRIMITIVE_FONTSIZE_SM[:-2])
+    color TOKEN_SEMANTIC_COLOR_MUTED_FOREGROUND
+    text_align 0.0
+
+style pref_divider is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_BORDER)
+    xfill True
+    ysize 1
+    padding (0, 0, 0, 0)
+
+## Tombol pilihan/toggle datar: keadaan terpilih memakai aksen amber penuh
+## (`#D97706` dengan teks `#0B0C0E`), sedangkan tidak terpilih memakai bidang
+## gelap terangkat (`#1E2128`) tanpa ikon bawaan Ren'Py. Tinggi 48px (touch floor).
+style pref_choice_button is button:
+    xfill True
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__2[:-2])
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_BORDER)
+    selected_background Solid(TOKEN_COMPONENT_BUTTON_BG)
+    selected_hover_background Solid(TOKEN_COMPONENT_BUTTON_HOVER_BG)
+
+style pref_choice_button_text is button_text:
+    font gui.interface_text_font
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    hover_color TOKEN_PRIMITIVE_COLOR_WHITE
+    selected_color TOKEN_COMPONENT_BUTTON_FG
+    selected_hover_color TOKEN_COMPONENT_BUTTON_FG
+    xalign 0.0
+    text_align 0.0
+
+style pref_test_button is button:
+    xminimum 96
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_MIN[:-2])
+    xpadding int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__2[:-2])
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_BORDER)
+
+style pref_test_button_text is button_text:
+    font gui.interface_text_font
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    hover_color TOKEN_PRIMITIVE_COLOR_AMBER__300
+    xalign 0.5
+    text_align 0.5
+
+## Slider datar beraksen amber: trek gelap (`#1E2128`) dan isi aktif amber
+## (`#D97706`), tinggi 14px supaya mudah disentuh di HP.
+style pref_bar is bar:
+    xsize 520
+    ysize 14
+    left_bar Solid(TOKEN_SEMANTIC_COLOR_PRIMARY)
+    right_bar Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    hover_left_bar Solid(TOKEN_SEMANTIC_COLOR_PRIMARY_HOVER)
+    thumb None
+    left_gutter 0
+    right_gutter 0
+
+style pref_bar_with_test is pref_bar:
+    xsize 408
 
 style pref_label is gui_label
 style pref_label_text is gui_label_text
@@ -1562,72 +1648,125 @@ style help_label_text:
 
 ## Layar konfirmasi ############################################################
 ##
-## Layar konfirmasi di panggil ketika Ren'Py mau menanyakan ke pemain pertanyaan
-## ya atau tidak.
-##
-## https://www.renpy.org/doc/html/screen_special.html#confirm
+## Recreated 2026-12-19 (Impeccable): dialog modal tinta gelap (`Vault Black`)
+## dengan garis tepi penuh 1px (`border`), hierarki jelas antara `Tidak`
+## (sekunder) dan `Ya` (utama amber), tinggi sentuh nyaman 64px, serta scrim
+## alpha lewat Transform (Solid() Ren'Py 8.5.3 mengabaikan argumen alpha=).
+
+transform confirm_masuk:
+    alpha 0.0
+    easeout_cubic 0.20 alpha 1.0
 
 screen confirm(message, yes_action, no_action):
 
-    ## Memastikan layar lain tidak mendapatkan input ketika layar ini di
-    ## panggil.
     modal True
 
     zorder 200
 
     style_prefix "confirm"
 
-    ## Scrim modal: lapis hitam semi-transparan untuk memfokuskan dialog, bukan
-    ## glass/blur/shadow (D-06). Nilai alpha tidak punya padanan token — ditandai.
-    add Solid(TOKEN_PRIMITIVE_COLOR_BLACK, alpha=0.6)
+    add Transform(Solid(TOKEN_PRIMITIVE_COLOR_INK__950), alpha=0.72)
 
     frame:
+        style "confirm_garis"
+        at confirm_masuk
 
-        vbox:
-            xalign .5
-            yalign .5
-            spacing int(TOKEN_PRIMITIVE_SPACING__12[:-2])
+        frame:
+            style "confirm_frame"
 
-            label _(message):
-                style "confirm_prompt"
-                xalign 0.5
+            vbox:
+                xfill True
+                spacing 0
 
-            hbox:
-                xalign 0.5
-                spacing 150
+                text _(message):
+                    style "confirm_prompt_text"
 
-                textbutton _("Ya") action yes_action
-                textbutton _("Tidak") action no_action
+                null height int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
 
-    ## Klik kanan dan jawaban escape "Tidak".
+                frame:
+                    style "confirm_divider"
+
+                null height int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+
+                fixed:
+                    xfill True
+                    ysize int(TOKEN_PRIMITIVE_TOUCHTARGET_COMFORTABLE[:-2])
+
+                    textbutton _("Tidak"):
+                        style "confirm_button_batal"
+                        action no_action
+                        xalign 0.0
+                        yalign 0.5
+
+                    textbutton _("Ya"):
+                        style "confirm_button_ya"
+                        action yes_action
+                        xalign 1.0
+                        yalign 0.5
+
+    ## Klik kanan dan escape = "Tidak".
     key "game_menu" action no_action
 
 
-style confirm_frame is gui_frame
-style confirm_prompt is gui_prompt
-style confirm_prompt_text is gui_prompt_text
-style confirm_button is gui_medium_button
-style confirm_button_text is gui_medium_button_text
+style confirm_garis is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_BORDER)
+    padding (1, 1, 1, 1)
+    xalign 0.5
+    yalign 0.5
 
-style confirm_frame:
+style confirm_frame is frame:
     background Solid(TOKEN_COMPONENT_DIALOG_BOX_BG)
-    padding (int(TOKEN_COMPONENT_DIALOG_BOX_PADDING[:-2]), int(TOKEN_COMPONENT_DIALOG_BOX_PADDING[:-2]), int(TOKEN_COMPONENT_DIALOG_BOX_PADDING[:-2]), int(TOKEN_COMPONENT_DIALOG_BOX_PADDING[:-2]))
-    xalign .5
-    yalign .5
+    xsize 680
+    xpadding int(TOKEN_SEMANTIC_SPACING_PAGE[:-2])
+    ypadding 40
 
-style confirm_prompt_text:
-    textalign 0.5
-    layout "subtitle"
+style confirm_prompt_text is gui_text:
+    font gui.name_text_font
+    size int(TOKEN_SEMANTIC_TYPOGRAPHY_HEADING[:-2])
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    text_align 0.0
+    xalign 0.0
+    line_spacing 8
 
-style confirm_button:
-    properties gui.button_properties("confirm_button")
+style confirm_divider is frame:
+    background Solid(TOKEN_SEMANTIC_COLOR_BORDER)
+    xfill True
+    ysize 1
+    padding (0, 0, 0, 0)
+
+style confirm_button_batal is button:
+    xminimum 160
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_COMFORTABLE[:-2])
+    xpadding int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
+    background Solid(TOKEN_SEMANTIC_COLOR_SURFACE_ELEVATED)
+    hover_background Solid(TOKEN_SEMANTIC_COLOR_BORDER)
+
+style confirm_button_batal_text is button_text:
+    font gui.interface_text_font
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
+    color TOKEN_SEMANTIC_COLOR_FOREGROUND
+    hover_color TOKEN_PRIMITIVE_COLOR_WHITE
+    xalign 0.5
+    text_align 0.5
+
+style confirm_button_ya is button:
+    xminimum 160
+    yminimum int(TOKEN_PRIMITIVE_TOUCHTARGET_COMFORTABLE[:-2])
+    xpadding int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
+    ypadding int(TOKEN_PRIMITIVE_SPACING__3[:-2])
     background Solid(TOKEN_COMPONENT_BUTTON_BG)
     hover_background Solid(TOKEN_COMPONENT_BUTTON_HOVER_BG)
 
-style confirm_button_text:
-    properties gui.text_properties("confirm_button")
+style confirm_button_ya_text is button_text:
+    font gui.interface_text_font
+    size int(TOKEN_COMPONENT_BUTTON_FONT_SIZE[:-2])
+    bold True
     color TOKEN_COMPONENT_BUTTON_FG
     hover_color TOKEN_COMPONENT_BUTTON_FG
+    xalign 0.5
+    text_align 0.5
 
 
 ## Lompati indikator layar #####################################################

@@ -232,9 +232,9 @@ Urutan sub-langkah (satu per satu, tiap sub-langkah memakai hanya API inti):
 
 ### M10 — Aset dan audio final
 
-- [ ] **M10.1** Ganti aset sementara dengan aset final (WebP, ukuran akhir) dari proses kurasi dan suntingan manual.
-- [ ] **M10.2** Catat sumber semua aset (lihat `GOVERNANCE.md` bagian 8). → butuh M10.1
-- [ ] **M10.3** Audio final dan penataan channel.
+- [ ] **M10.1** Ganti aset sementara dengan aset final (WebP, ukuran akhir) dari proses kurasi dan suntingan manual. → Catatan 2026-12-19: kasus 2 sudah ada, tetapi latar (`bg_c02_*`) dan sprite NPC (Basuki, Ibu Sari, Kang Rudi) belum dibuat; adegan kasus 2 masih memakai `Solid` token dan NPC tanpa sprite. Butir ini belum selesai.
+- [ ] **M10.2** Catat sumber semua aset (lihat `GOVERNANCE.md` bagian 8). → butuh M10.1 → Catatan 2026-12-19: audio kasus 2 sudah tercatat di `assets-src/ASET-SUMBER.md`; latar/sprite menyusul saat dibuat.
+- [ ] **M10.3** Audio final dan penataan channel. → Catatan 2026-12-19: audio kasus 2 dibuat sendiri (Ogg Vorbis mono 22.050 Hz): ambient `amb_malam_kampung.ogg`, `amb_rumah_malam.ogg`, `amb_kebun_malam.ogg` (satu per lokasi) dan SFX `sfx_ketukan_kaca.ogg`, `sfx_gali_tanah.ogg`, `sfx_pintu_ketuk.ogg`. Memakai channel `sound`/`ambient` yang sudah ada di `core/fx.rpy` lewat `putar_suara()`/`mulai_dengung()`. Belum didengarkan di Launcher; audio kasus 1 dan 2 masih berstatus "belum dicatat lisensinya" (menunggu keputusan pemilik).
 - [ ] **M10.4** Atur `progressive_download.txt` (Usulan: matikan progressive download untuk gambar).
 - [ ] **M10.5** Periksa: tidak ada aset sementara tersisa; semua aset tercatat sumbernya; bobot build tetap ringan dan di bawah batas file platform. → butuh M10.1–M10.4
 - **Selesai bila:** tidak ada aset sementara tersisa; semua aset tercatat sumbernya; bobot build tetap ringan dan di bawah batas file platform.
@@ -289,7 +289,7 @@ Bukan bagian dari urutan kode, tetapi **harus lulus sebelum repositori dipublika
 Tidak masuk urutan di atas. Dikerjakan setelah M12, dan kembali memakai aturan bagian 2.
 
 - Galeri ending (FR-15)
-- Kasus 2 dan 3 (folder kasus baru; mesin inti tetap)
+- Kasus 2 sudah diimplementasikan 2026-12-19 (lihat `ARCHITECT.md` §7.13; latar dan sprite menunggu M10); Kasus 3 dst (folder kasus baru; mesin inti tetap)
 - Benang merah antar-kasus
 - Voice acting
 - Build native (PC, Android) bila diperlukan

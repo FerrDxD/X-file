@@ -19,22 +19,25 @@ label c02_b3_rumah_warga:
         return
 
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__950) with fade
-    $ mulai_dengung("audio/ambient/amb_malam_kampung.ogg")
+    ## Variasi audio lokasi: di dalam rumah, suara luar teredam (jam, kayu).
+    $ mulai_dengung("audio/ambient/amb_rumah_malam.ogg")
     $ lokasi_survei = "c02_rumah_warga"
 
     if not c02_rumah_warga_diperkenalkan:
         "Rumah Ibu Sari beratap seng, berdiri paling dekat dengan kandang. Jendela kamarnya menghadap ke jalan kampung."
+        $ putar_suara("audio/sfx/sfx_pintu_ketuk.ogg")
         show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
         z "Bu Sari? Kami dari IHM. Pak Basuki yang meminta kami datang."
         ibu_sari "Iya... silakan masuk. Maaf, rumahnya sempit."
         show spr_lily_default as pembicara at spr_lily_kanan with dissolve
         l "Kami hanya ingin mendengar apa yang Ibu alami."
-        ibu_sari "Malam ieu ketukna geus 3 kali. Teu percaya kuyang, tapi teu ngerti naon ieu."
+        ibu_sari "Malam iyeu ketukna parantos tilu kali. Abdi mah henteu percanten kana kuyang, tapi henteu terang naon iyeu."
         "Ibu Sari menggenggam ujung selendangnya. Tangannya tidak berhenti bergerak."
         hide pembicara with dissolve
         $ c02_rumah_warga_diperkenalkan = True
     elif c02_rumah_warga_selesai:
         "Kami mengetuk lagi pintu Ibu Sari. Ia membukanya perlahan, terkejut melihat kami kembali."
+        $ putar_suara("audio/sfx/sfx_pintu_ketuk.ogg")
         show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
         z "Maaf mengganggu lagi, Bu. Kami ingin menanyakan hal yang belum sempat kami catat."
         ibu_sari "Iya... silakan. Saya masih sulit tidur sejak malam itu."

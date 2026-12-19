@@ -12,7 +12,8 @@
 
 label c02_b5_kebun:
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__950) with fade
-    $ mulai_dengung("audio/ambient/amb_malam_kampung.ogg")
+    ## Variasi audio lokasi: kebun gelap, angin dedaunan dan drone rendah.
+    $ mulai_dengung("audio/ambient/amb_kebun_malam.ogg")
 
     if not c02_kebun_diperkenalkan:
         "Kebun di belakang rumah Kang Rudi gelap dan lembap. Di tengahnya berdiri pohon tua, cabangnya menjulur ke arah kandang."

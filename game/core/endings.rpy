@@ -56,6 +56,9 @@ init -40 python:
     if persistent.endings is None:
         persistent.endings = set()
 
+    if persistent.laporan_arsip is None:
+        persistent.laporan_arsip = {}
+
     def catat_ending(id):
         if id not in ENDINGS:
             raise KeyError("Ending tidak terdaftar: " + id)
@@ -143,6 +146,7 @@ init -40 python:
             temuan=[bukti["judul"] for _bid, bukti in daftar_berkas()],
         )
 
+        persistent.laporan_arsip[ending_id] = dict(laporan)
         catat_ending(ending_id)
         laporan_terakhir = laporan
         ## Ending tidak boleh dibatalkan lewat rollback (kebijakan A8).

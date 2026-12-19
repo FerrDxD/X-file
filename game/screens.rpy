@@ -611,6 +611,10 @@ screen main_menu():
                     action ShowMenu("load")
                     style "menu_utama_tombol_sekunder"
 
+                textbutton _("ARSIP TUGAS"):
+                    action ShowMenu("arsip_tugas")
+                    style "menu_utama_tombol_sekunder"
+
                 textbutton _("PENGATURAN"):
                     action ShowMenu("preferences")
                     style "menu_utama_tombol_sekunder"

@@ -4,10 +4,10 @@
 ## rasionalitas naik; tiga opsi terburu-buru menurunkan rasionalitas dan
 ## menaikkan ketakutan (angka dari tuning.rpy).
 ##
-## Bila bukti belum didapat, pemain boleh kembali dan bertanya lagi; tanpa itu
-## opsi terburu-buru akan mengunci Kebun (kebun butuh semua bukti sesepuh +
-## analisis benar). Latar sementara dari token (bukan aset final). Kang Rudi
-## tanpa sprite (belum ada aset).
+## Tanpa soft-lock: bila bukti c02_cerita_sesepuh belum didapat, pemain boleh
+## kembali ke teras Kang Rudi dan bertanya ulang; opsi metodis selalu tersedia
+## di menu. Bukti ini yang membuka Kebun di papan. Latar sementara dari token
+## (bukan aset final). Kang Rudi tanpa sprite (belum ada aset).
 
 label c02_b4_rumah_sesepuh:
     if punya_bukti("c02_cerita_sesepuh"):
@@ -28,6 +28,12 @@ label c02_b4_rumah_sesepuh:
         "Kang Rudi menyebut itu tanpa ragu, lalu menunggu kami bertanya lagi."
         hide pembicara with dissolve
         $ c02_rumah_sesepuh_diperkenalkan = True
+    elif c02_rumah_sesepuh_selesai:
+        "Kami kembali ke teras Kang Rudi. Ia mengangkat wajah dari gelas kopinya."
+        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+        z "Maaf, Kang. Kami mau bertanya lagi soal yang tadi."
+        kang_rudi "Silakan. Yang penting jangan cuma dengar cerita orang."
+        hide pembicara with dissolve
 
     menu:
         "Apa yang kamu tanyakan pada Kang Rudi?"

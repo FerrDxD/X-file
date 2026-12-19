@@ -21,10 +21,13 @@ init python:
     def_lokasi("c02_rumah_sesepuh", "Rumah Sesepuh", "c02_b4_rumah_sesepuh", (560, 120),
                syarat=lambda: c02_rumah_warga_selesai)
 
-    ## Lokasi kelima (kebun/kuburan): buka setelah rumah sesepuh + analisis benar
+    ## Lokasi kelima (kebun/kuburan): buka setelah semua bukti rumah sesepuh.
+    ## Analisis `benar` TIDAK dijadikan syarat di sini: kombinasi `benar`
+    ## memakai c02_tanah_terganggu yang baru didapat DI kebun, jadi syarat itu
+    ## membuat kebun tidak pernah bisa dibuka (soft-lock). Analisis `benar`
+    ## dipakai untuk membuka hotspot lubang_gali (lihat def_hotspot).
     def_lokasi("c02_kebun", "Kebun / Kuburan", "c02_b5_kebun", (1360, 470),
-               syarat=lambda: semua_bukti_lokasi("c02_rumah_sesepuh")
-                             and hasil_analisis.get("c02") == "benar")
+               syarat=lambda: semua_bukti_lokasi("c02_rumah_sesepuh"))
 
     ## Jalur menghentikan kasus lewat ponsel di papan
     def_menyerah("c02", "c02_b9_menyerah")
@@ -79,6 +82,8 @@ init python:
     ## HOTSPOT — Kebun (3 hotspot, lubang_gali hanya muncul setelah analisis benar)
     def_hotspot("c02_kebun", "tanah_terganggu", (600, 400, 200, 150), "c02_kebun_tanah")
     def_hotspot("c02_kebun", "pohon_tua", (1000, 200, 180, 300), "c02_kebun_pohon")
+    ## Lubang gali terbuka setelah analisis `benar` (Jenis Entitas =
+    ## c02_cerita_sesepuh, Lokasi Jangkar = c02_tanah_terganggu dari kebun).
     def_hotspot("c02_kebun", "lubang_gali", (700, 600, 220, 180), "c02_kebun_gali",
                 syarat=lambda: hasil_analisis.get("c02") == "benar")
 

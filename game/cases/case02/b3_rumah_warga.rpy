@@ -7,9 +7,14 @@
 ## Setelah percakapan selesai, c02_rumah_warga_selesai = True membuka Rumah
 ## Sesepuh di papan. Latar sementara dari token (bukan aset final). Ibu Sari
 ## tanpa sprite (belum ada aset); barisnya tampil sebagai dialog karakter.
+##
+## Tanpa soft-lock: bila opsi metodis belum dipilih dan bukti c02_ketukan_kaca
+## belum didapat, pemain boleh kembali ke rumah Ibu Sari dan bertanya ulang
+## (opsi metodis selalu tersedia di menu). Lokasi baru terkunci permanen bila
+## bukti sudah didapat.
 
 label c02_b3_rumah_warga:
-    if c02_rumah_warga_selesai:
+    if c02_rumah_warga_selesai and punya_bukti("c02_ketukan_kaca"):
         "Rumah Ibu Sari sudah kami tinggalkan. Lampu di terasnya masih menyala tipis."
         return
 
@@ -27,6 +32,12 @@ label c02_b3_rumah_warga:
         "Ibu Sari menggenggam ujung selendangnya. Tangannya tidak berhenti bergerak."
         hide pembicara with dissolve
         $ c02_rumah_warga_diperkenalkan = True
+    elif c02_rumah_warga_selesai:
+        "Kami mengetuk lagi pintu Ibu Sari. Ia membukanya perlahan, terkejut melihat kami kembali."
+        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+        z "Maaf mengganggu lagi, Bu. Kami ingin menanyakan hal yang belum sempat kami catat."
+        ibu_sari "Iya... silakan. Saya masih sulit tidur sejak malam itu."
+        hide pembicara with dissolve
 
     menu:
         "Apa yang kamu tanyakan pada Ibu Sari?"

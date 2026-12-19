@@ -6,10 +6,6 @@
 ##
 ## Dua label: `c02_b9_percakapan` (isi) dan `c02_b9_menyerah` (pembungkus).
 
-init python:
-    ## Tidak ada entri tambahan di sini: c02_menyerah sudah didaftarkan di
-    ## data.rpy. Label ini hanya dipanggil lewat registry MENYERAH.
-
 label c02_b9_percakapan:
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__950) with fade
 

@@ -29,7 +29,6 @@ label c02_b3_rumah_warga:
         ibu_sari "Iya... silakan masuk. Maaf, rumahnya sempit."
         show spr_lily_default as pembicara at spr_lily_kanan with dissolve
         l "Kami hanya ingin mendengar apa yang Ibu alami."
-        $ putar_suara("audio/sfx/sfx_ketukan_kaca.ogg")
         ibu_sari "Malam ieu ketukna geus 3 kali. Teu percaya kuyang, tapi teu ngerti naon ieu."
         "Ibu Sari menggenggam ujung selendangnya. Tangannya tidak berhenti bergerak."
         hide pembicara with dissolve
@@ -57,6 +56,7 @@ label c02_b3_rumah_warga:
 
         "Tanyakan detail ketukan: jam, tinggi, suara.":
             $ tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR)
+            $ putar_suara("audio/sfx/sfx_ketukan_kaca.ogg")
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Ketukannya berapa kali? Jam berapa? Suaranya seperti apa?"
             ibu_sari "Tiga kali. Biasanya lewat tengah malam, sekitar jam dua."

@@ -154,4 +154,29 @@ init -40 python:
         return laporan
 
 
+## Alur otomatis kasus (spec kasus 2 §15). Membaca persistent.endings saja;
+## jalur menyerah tidak dihitung selesai, jadi pemain mengulang kasus itu.
+init python:
+    def daftar_kasus_selesai():
+        selesai = set()
+        for e in (persistent.endings or set()):
+            if e.startswith("c") and "_" in e and not e.endswith("_menyerah"):
+                selesai.add(e.split("_")[0])
+        return sorted(selesai, key=lambda x: int(x[1:]))
+
+    def kasus_berikutnya():
+        semua_kasus = ["c01", "c02"]
+        selesai = daftar_kasus_selesai()
+        for k in semua_kasus:
+            if k not in selesai:
+                return k
+        return None
+
+    def label_start_kasus(case_id):
+        return {
+            "c01": "start_c01",
+            "c02": "start_c02",
+        }.get(case_id, "start_c01")
+
+
 default laporan_terakhir = None

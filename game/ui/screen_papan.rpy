@@ -38,6 +38,12 @@ screen papan(kasus):
     $ jumlah_bukti = len(bukti_ditemukan)
     $ hasil_simpulan = hasil_analisis.get(kasus, "")
     $ analisis_tersedia = kasus in ANALISIS
+    ## Judul dan kode kasus di header mengikuti kasus yang dibuka.
+    $ judul_kasus_papan = {
+        "c01": _("KASUS 01 — HOTEL JAKARTA BARAT"),
+        "c02": _("KASUS 02 — KUYANG DI KAMPUNG BANTEN"),
+    }.get(kasus, _("KASUS — BERKAS PENYELIDIKAN"))
+    $ kode_kasus_papan = kasus.upper()
 
     frame:
         style "papan_latar"
@@ -63,7 +69,7 @@ screen papan(kasus):
                             yalign 0.5
                             spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
-                            text _("KASUS 01 — HOTEL JAKARTA BARAT"):
+                            text judul_kasus_papan:
                                 style "papan_eyebrow"
 
                             text _("Papan Investigasi"):
@@ -89,7 +95,7 @@ screen papan(kasus):
                                 yalign 0.5
                                 spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
-                                text _("C01"):
+                                text kode_kasus_papan:
                                     style "papan_stempel_judul"
 
                                 text ("%d BUKTI" % jumlah_bukti):

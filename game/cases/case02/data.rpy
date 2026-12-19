@@ -14,9 +14,12 @@ init python:
     def_lokasi("c02_rumah_warga", "Rumah Warga Saksi", "c02_b3_rumah_warga", (960, 120),
                syarat=lambda: semua_bukti_lokasi("c02_kandang"))
 
-    ## Lokasi keempat: buka setelah rumah warga selesai
+    ## Lokasi keempat: buka setelah percakapan rumah warga selesai (spec §2).
+    ## Memakai flag selesai, bukan semua_bukti_lokasi: opsi terburu-buru di
+    ## rumah warga tidak menghasilkan bukti, jadi syarat bukti akan mengunci
+    ## pemain (soft-lock).
     def_lokasi("c02_rumah_sesepuh", "Rumah Sesepuh", "c02_b4_rumah_sesepuh", (560, 120),
-               syarat=lambda: semua_bukti_lokasi("c02_rumah_warga"))
+               syarat=lambda: c02_rumah_warga_selesai)
 
     ## Lokasi kelima (kebun/kuburan): buka setelah rumah sesepuh + analisis benar
     def_lokasi("c02_kebun", "Kebun / Kuburan", "c02_b5_kebun", (1360, 470),
@@ -38,7 +41,7 @@ init python:
     def_bukti(
         "c02_ketukan_kaca",
         "Kesaksian Ketukan Kaca",
-        "Ibu Sari mendengar ketukan berulang di jendela kamar tidur malam hari, "
+        "Ibu Sari, warga saksi, mendengar ketukan berulang di jendela kamar tidur malam hari, "
         "tinggi ±1,8 m — tidak bisa dijangkau anak atau hewan. Pelaku sengaja menakuti warga "
         "supaya tidak keluar rumah saat mencuri ternak.",
         "c02_rumah_warga")
@@ -171,19 +174,21 @@ init python:
     )
 
 
-    ## KRONOLOGI (Debrief di Balai Desa)
-    KRONOLOGI_ITEMS = [
-        ("ternak_hilang", "Ternak warga mulai hilang berturut-turut"),
-        ("ketukan_mulai", "Ketukan kaca di rumah warga mulai terjadi"),
-        ("warga_gelisah", "Warga gelisah, menyebut kuyang, minta bantu RT"),
-        ("ihm_datang", "Zayn & Lily tiba, mulai investigasi"),
-        ("jejak_ditemukan", "Jejak kaki rapi ditemukan di kandang"),
-        ("sesepuh_bicara", "Sesepuh membuka suara: bukan kuyang, tapi manusia"),
-        ("kuburan_ditemukan", "Tanah terganggu ditemukan di kebun"),
-        ("jasad_ditemukan", "Jasad + pisau + catatan ditemukan saat digali"),
+    ## KRONOLOGI (Debrief di Balai Desa). Nama variabel diberi awalan C02_
+    ## supaya tidak menimpa KRONOLOGI_ITEMS c01 (b3_riset.rpy) yang dimuat
+    ## lebih dulu. Format item mengikuti screen_kronologi: dict id/judul/teks.
+    C02_KRONOLOGI_ITEMS = [
+        dict(id="ternak_hilang", judul="Ternak warga mulai hilang berturut-turut", teks=None),
+        dict(id="ketukan_mulai", judul="Ketukan kaca di rumah warga mulai terjadi", teks=None),
+        dict(id="warga_gelisah", judul="Warga gelisah, menyebut kuyang, minta bantu RT", teks=None),
+        dict(id="ihm_datang", judul="Zayn & Lily tiba, mulai investigasi", teks=None),
+        dict(id="jejak_ditemukan", judul="Jejak kaki rapi ditemukan di kandang", teks=None),
+        dict(id="sesepuh_bicara", judul="Sesepuh membuka suara: bukan kuyang, tapi manusia", teks=None),
+        dict(id="kuburan_ditemukan", judul="Tanah terganggu ditemukan di kebun", teks=None),
+        dict(id="jasad_ditemukan", judul="Jasad + pisau + catatan ditemukan saat digali", teks=None),
     ]
 
-    KRONOLOGI_KUNCI = [
+    C02_KRONOLOGI_KUNCI = [
         "ternak_hilang", "ketukan_mulai", "warga_gelisah", "ihm_datang",
         "jejak_ditemukan", "sesepuh_bicara", "kuburan_ditemukan", "jasad_ditemukan"
     ]
@@ -195,8 +200,8 @@ init python:
         "Keadilan Lewat Bukti",
         "Jasad korban ditemukan di kuburan buru-buru di kebun. Pisau & catatan harian "
         "mengungkap pelaku: warga kampung sebelah (Bapak Deden) yang mencuri ternak & "
-        "menakuti warga dengan ketukan kaca. Korban (Ibu Sari) menemukan pencurian, "
-        "ditepis pisau, dikuburkan buru-buru. Polisi ditangkap pelaku. Jangkar gangguan "
+        "menakuti warga dengan ketukan kaca. Korban, warga kampung yang menemukan "
+        "pencurian, ditepis pisau, dikuburkan buru-buru. Polisi ditangkap pelaku. Jangkar gangguan "
         "terkonfirmasi & ditangani; arwah korban tenang, gangguan berhenti.",
         teks_koordinator=(
             "Koordinator IHM mencatat kasus C02 berakhir Baik. Laporan diserahkan. "

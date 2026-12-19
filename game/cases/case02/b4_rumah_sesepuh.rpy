@@ -1,0 +1,81 @@
+## Kasus 2 — Babak 3: Rumah Sesepuh (spec kasus 2 §2, §6, §9).
+## Mekanik: branch choice (`menu:` bercaption). Satu opsi metodis (perbedaan
+## kuyang asli vs kejadian ini) memberi bukti c02_cerita_sesepuh dan
+## rasionalitas naik; tiga opsi terburu-buru menurunkan rasionalitas dan
+## menaikkan ketakutan (angka dari tuning.rpy).
+##
+## Bila bukti belum didapat, pemain boleh kembali dan bertanya lagi; tanpa itu
+## opsi terburu-buru akan mengunci Kebun (kebun butuh semua bukti sesepuh +
+## analisis benar). Latar sementara dari token (bukan aset final). Kang Rudi
+## tanpa sprite (belum ada aset).
+
+label c02_b4_rumah_sesepuh:
+    if punya_bukti("c02_cerita_sesepuh"):
+        "Rumah Kang Rudi sudah kami tinggalkan. Ia kembali duduk di teras, menatap arah kebun."
+        return
+
+    scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__900) with fade
+    $ lokasi_survei = "c02_rumah_sesepuh"
+
+    if not c02_rumah_sesepuh_diperkenalkan:
+        "Rumah Kang Rudi paling ujung, dikelilingi pohon pisang. Halaman belakangnya menuju langsung ke kebun."
+        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+        z "Kang Rudi? Kami dari IHM."
+        kang_rudi "Akhirnya ada yang bertanya langsung. Bukan cuma ikut percaya."
+        show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+        l "Warga bilang ini kuyang. Bapak sendiri bagaimana?"
+        kang_rudi "Kuyang mah catur nguk-nguk, ngayangan. Ieu teu. Ieu jalma."
+        "Kang Rudi menyebut itu tanpa ragu, lalu menunggu kami bertanya lagi."
+        hide pembicara with dissolve
+        $ c02_rumah_sesepuh_diperkenalkan = True
+
+    menu:
+        "Apa yang kamu tanyakan pada Kang Rudi?"
+
+        "Tanya apakah dia pernah melihat pelaku.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            $ tambah_ketakutan(TAKUT_BRANCH)
+            kang_rudi "Cuma siluet. Tapi kaki... kaki orang."
+            kang_rudi "Bukan hantu. Orang yang berpura-pura jadi hantu."
+            show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+            z "Itu hanya dugaan, belum cukup untuk dicatat sebagai bukti."
+            hide pembicara with dissolve
+
+        "Tanyakan perbedaan kuyang asli vs ini.":
+            $ tambah_rasionalitas(RASIO_KEPUTUSAN_BENAR)
+            show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+            z "Kang, apa bedanya kuyang sungguhan dengan yang terjadi di sini?"
+            kang_rudi "Kuyang terbang. Bawa kepala di tangan. Cari janin."
+            kang_rudi "Suaranya nguk-nguk di atap. Tidak mengetuk jendela."
+            kang_rudi "Dan kuyang tidak meninggalkan jejak sandal di tanah. Yang di kandang itu kaki orang."
+            show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+            l "Jadi ketukan itu bukan ciri kuyang."
+            kang_rudi "Ieu jalma. Manusia. Mungkin dari seberang jalan, dari kampung sebelah."
+            show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+            z "Kuyang tidak mengetuk kaca, tidak memakai jejak kaki manusia. Dicatat."
+            hide pembicara with dissolve
+            $ temukan_bukti("c02_cerita_sesepuh")
+
+        "Tanya soal legenda kuyang di sini.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            $ tambah_ketakutan(TAKUT_BRANCH)
+            kang_rudi "Legenda mah ada. Turun-temurun."
+            kang_rudi "Tapi selama saya hidup, belum pernah nyata di kampung ini."
+            "Kang Rudi bercerita panjang soal legenda lama. Tidak ada yang menyentuh kejadian dua minggu ini."
+            show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+            z "Itu cerita lama. Bukan petunjuk."
+            hide pembicara with dissolve
+
+        "Minta nasihat: apa yang harus kami lakukan.":
+            $ tambah_rasionalitas(-RASIO_KEPUTUSAN_SALAH)
+            $ tambah_ketakutan(TAKUT_BRANCH)
+            kang_rudi "Cari bukti. Jangan percaya cerita."
+            show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+            z "Itu memang rencana kami."
+            show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+            l "Tapi kami belum bertanya hal yang lebih penting."
+            hide pembicara with dissolve
+
+    $ c02_rumah_sesepuh_selesai = True
+    "Kang Rudi mengantar kami sampai pagar, lalu menunjuk arah kebun di belakang rumahnya tanpa berkata apa-apa."
+    return

@@ -16,6 +16,12 @@ define l = Character("Lily")          # Lithia "Lily" Safira: indra keenam, sumb
 define koordinator = Character("Koordinator")   # hanya teks/panggilan; tanpa sprite, tanpa nama
 define suhendra = Character("Suhendra")         # klien kasus 1: pemilik hotel (PRD bagian 5)
 
+## NPC kasus 2 (spec kasus 2 §9). Sprite belum tersedia; baris mereka tampil
+## sebagai dialog karakter tanpa sprite.
+define basuki = Character("Basuki")             # klien kasus 2: Ketua RT
+define ibu_sari = Character("Ibu Sari")         # saksi ketukan kaca
+define kang_rudi = Character("Kang Rudi")       # sesepuh kampung
+
 ## Sprite siap-pakai (M10.1). Berkas di game/images/sprite/ otomatis dinamai
 ## "sprite <nama>" oleh Ren'Py (folder ikut jadi bagian nama image), sehingga
 ## tidak cocok dengan konvensi spr_* (ARCHITECT bagian 4). Karena itu keduanya
@@ -27,6 +33,8 @@ image spr_lily_default = "sprite/spr_lily_default.webp"
 ## pemilik proyek; asal-usul dan lisensi dicatat di
 ## assets-src/ASET-SUMBER.md bagian 2.
 image spr_suhendra_default = "sprite/spr_suhendra_default.webp"
+## Sprite NPC kasus 2 (Basuki, Ibu Sari, Kang Rudi) belum tersedia; jangan
+## menambah referensi image sampai asetnya ada.
 
 ## Penempatan sprite (keputusan pemilik proyek 2026-12-06, D-55/D-56):
 ## - IHM (Zayn, Lily) selalu di KANAN; NPC/klien/narasumber di KIRI.

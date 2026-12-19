@@ -38,3 +38,6 @@ define -100 RASIO_KEPUTUSAN_SALAH = 25
 ## ketakutan lebih kecil lalu pemain mengulang (tanpa soft-lock).
 define -100 TAKUT_BASEMENT_GELAP = 10
 define -100 TAKUT_BASEMENT_LISTRIK_SALAH = 6
+## Keputusan terburu-buru di branch choice kasus 2 (rumah warga & rumah
+## sesepuh, spec kasus 2 §6): setara TAKUT_PER_FIRASAT (8).
+define -100 TAKUT_BRANCH = 8

@@ -1,7 +1,7 @@
 # Design Doc: Kasus 2 — "Kuyang di Kampung Banten"
 
 **File:** `docs/superpowers/specs/2026-12-19-kasus2-design.md`  
-**Status:** Approved — siap implementasi  
+**Status:** Approved — diimplementasikan 2026-12-19  
 **Berdasarkan:** PRD v0.9, ARCHITECT v0.37, MILESTONES v0.4, AGENTS.md v0.5  
 **Tanggal:** 2026-12-19
 
@@ -31,10 +31,12 @@
 | 1 | `c02_kandang` | Kandang Ternak | `c02_b2_kandang` | **Hotspot loop** | Buka setelah briefing |
 | 2 | `c02_rumah_warga` | Rumah Warga Saksi | `c02_b3_rumah_warga` | **Branch choice** (wawancara) | Buka setelah **semua bukti kandang** terkumpul |
 | 3 | `c02_rumah_sesepuh` | Rumah Sesepuh | `c02_b4_rumah_sesepuh` | **Branch choice** (perspektif berbeda) | Buka setelah rumah warga selesai |
-| 4 | `c02_kebun` | Kebun / Kuburan | `c02_b5_kebun` | **Hotspot loop** | Buka setelah **semua bukti sesepuh** + **analisis `benar`** |
+| 4 | `c02_kebun` | Kebun / Kuburan | `c02_b5_kebun` | **Hotspot loop** | Buka setelah **semua bukti sesepuh**; analisis `benar` membuka hotspot `lubang_gali` |
 | 5 | `c02_balai` | Balai Desa (Debrief) | `c02_b6_analisis` → `c02_b7_penyelesaian` → `c02_b8_penutup` | **Kronologi** (debrief) → Analisis → Penyelesaian → Penutup | Analisis di balai setelah kebun selesai |
 
 > **Catatan:** Balai desa dipakai 2×: awal (briefing) & akhir (debrief + analisis + penyelesaian). `def_lokasi` hanya daftarkan sekali; label scene berbeda per kunjungan.
+>
+> **Revisi implementasi 2026-12-19:** gate kebun tidak lagi mensyaratkan analisis `benar`. Kombinasi `benar` memakai `c02_tanah_terganggu` yang baru didapat **di** kebun, jadi syarat itu membuat kebun tidak pernah bisa dibuka (soft-lock). Syarat analisis `benar` dipindah ke hotspot `lubang_gali` (pola sama dengan basement Kasus 1).
 
 ---
 
@@ -86,34 +88,35 @@ def_analisis(
 
 ---
 
-## 5. Firasat Lily (3 Tingkat per Lokasi)
+## 5. Firasat Lily (3 Tingkat per Lokasi, Bahasa Indonesia)
 
 #### `c02_kandang` (Kandang Ternak)
-1. "Tanah di sini... mengingat langkah kaki. Bukan kaki empat."
-2. "Bau darah tua. Masih ada di ujung hidungku."
-3. "Jangan lihat ke kandang. Lihat ke **arah** jejak itu pergi."
+1. "Tanah di sini... mengingat langkah kaki. Bukan kaki empat." / "Bau darah tua. Masih ada di ujung hidungku."
+2. "Jangan lihat ke kandang. Lihat ke **arah** jejak itu pergi." / "Dia pergi ke belakang. Ke pohon tua."
+3. "Ada yang dikuburkan di sana. Baru. Masih panas." / "Jangan gali sendirian. Zayn, pegang tanganku."
 
 #### `c02_rumah_warga` (Rumah Warga Saksi)
-1. "Ketukan itu... sengaja. Bukan mainan."
-2. "Dia tahu kami di dalam. Dia **mau** kami takut."
-3. "Bukan kuyang. Kuyang tidak butuh ketuk pintu."
+1. "Ketukan itu... sengaja. Bukan mainan." / "Dia tahu kami di dalam. Dia **mau** kami takut."
+2. "Bukan kuyang. Kuyang tidak butuh ketuk pintu." / "Ini manusia. Pencuri. Tapi... takut ketahuan."
+3. "Dia dari seberang. Rumahnya di ujung jalan." / "Kalau kau ikuti jejaknya, kau akan bertemu dengannya."
 
 #### `c02_rumah_sesepuh` (Rumah Sesepuh)
-1. "Banyak yang bilang kuyang. Tapi aku rasa... berbeda."
-2. "Cahaya mata itu manusian. Dingin, tapi manusian."
-3. "Dia dari **seberang**. Bukan dari sini."
+1. "Banyak yang bilang kuyang. Tapi aku rasa... berbeda." / "Cahaya matanya manusia. Dingin, tapi manusia."
+2. "Dia dari **seberang**. Bukan dari sini." / "Kuyang biasa berbunyi di atap dan melayang... ini bukan. Ini manusia."
+3. "Pencuri ternak, lalu menakuti warga supaya tidak berani keluar." / "Catatan korban... masih ada. Di kebun. Baca."
 
 #### `c02_kebun` (Kebun / Kuburan)
-1. "Tanah di sini... menangis. Sedang, dalam-dalam."
-2. "Ada yang dikuburkan buru-buru. Dia **masih punya cerita**."
-3. "Gali. Tapi siap-terima apa yang kau temukan."
+1. "Tanah di sini... menangis. Sedang, dalam-dalam." / "Ada yang dikuburkan buru-buru. Dia **masih punya cerita**."
+2. "Gali. Tapi siap-terima apa yang kau temukan." / "Pisau... masih di tangan. Catatan... di sakunya."
+3. "Korbannya bukan kuyang. Korbannya manusia. Sama seperti kita." / "Basuki harus tahu. Polisi harus tahu. Keadilan lewat bukti, bukan legenda."
 
 #### `c02_balai` (Balai Desa - Debrief/Analisis)
-1. "Semua jalannya mengarah ke sini. Ke kebun."
-2. "Kuyang cuma cerita. Yang nyata... lebih kejam."
-3. "Basuki harus tahu. Tapi... siapkah dia?"
+1. "Semua jalannya mengarah ke sini. Ke kebun." / "Kuyang cuma cerita. Yang nyata... lebih kejam."
+2. "Basuki harus tahu. Tapi... siapkah dia?" / "Jalan ke polisi... tapi bukti kami cukup."
+3. "Selesai. Tapi bukan berarti tenang." / "Arwah korban... ikut pulang. Bersama Zayn."
 
 > **Versi samar (ketakutan ≥ 70):** Otomatis dipakai oleh `firasat_selanjutnya()` — teksnya lebih kabur, tidak menambah info baru.
+> **Bahasa:** seluruh firasat Lily (termasuk kasus 2) tetap **bahasa Indonesia**; hanya dialog warlok yang memakai basa Sunda lemes.
 
 ---
 
@@ -152,7 +155,7 @@ def_analisis(
 | `pohon_tua` | (1000, 200, 180, 300) | `c02_kebun_pohon` | (flavor: tali bekas mengikat sesuatu di cabang) |
 | `lubang_gali` | (700, 600, 220, 180) | `c02_kebun_gali` | `c02_jasad_pisau_catatan` (hanya muncul setelah analisis `benar` + gate kebun terbuka) |
 
-> **Gate Kebun:** `syarat=lambda: semua_bukti_lokasi("c02_rumah_sesepuh") and hasil_analisis.get("c02") == "benar"` — mirip basement Kasus 1.
+> **Gate Kebun (revisi implementasi 2026-12-19):** `syarat=lambda: semua_bukti_lokasi("c02_rumah_sesepuh")`. Hotspot `lubang_gali` memakai `syarat=lambda: hasil_analisis.get("c02") == "benar"` dan baru muncul setelah pemain menganalisis `c02_cerita_sesepuh` + `c02_tanah_terganggu` di papan. Gate lama (`... and hasil_analisis.get("c02") == "benar"`) adalah deadlock karena `c02_tanah_terganggu` berasal dari kebun.
 
 ---
 
@@ -198,12 +201,14 @@ KRONOLOGI_KUNCI = ["ternak_hilang", "ketukan_mulai", "warga_gelisah", "ihm_datan
 
 ## 9. Karakter & Suara
 
-| Karakter | Peran | Ciri Bicara (Sunda/Indonesia Campuran) |
+| Karakter | Peran | Ciri Bicara |
 |---|---|---|
-| **Basuki** | Ketua RT, klien | Santai tapi bertanggung jawab. "Ieu mah urang nyeleleskeun...", "Kuring mo minta tolong..." |
-| **Warga Saksi (Ibu Sari)** | Saksi ketukan | Cemas, detail. "Malam ieu ketukna geus 3 kali... teu percaya kuyang, tapi teu ngerti naon ieu." |
-| **Sesepuh (Kang Rudi)** | Pengetahuan lokal | Bijak, lugu. "Kuyang mah catur nguk-nguk, ngayangan... ieu teu. Ieu jalma." |
+| **Basuki** | Ketua RT, klien | Santai tapi bertanggung jawab. Warlok; seluruh dialognya basa Sunda lemes: "Muhun. Sampéan ti IHM, leres? Mangga calik heula." |
+| **Warga Saksi (Ibu Sari)** | Saksi ketukan | Cemas, detail. Warlok; seluruh dialognya basa Sunda lemes: "Wengi iyeu ketukna parantos tilu kali. Abdi mah henteu percanten kana kuyang, tapi henteu terang naon iyeu." |
+| **Sesepuh (Kang Rudi)** | Pengetahuan lokal | Bijak, lugu. Warlok; seluruh dialognya basa Sunda lemes: "Kuyang mah kasohor nguk-nguk dina hateup, ngayangan. Iyeu mah sanes. Iyeu jalma." |
 | **Pelaku (Bapak Deden)** | Warga kampung sebelah (tidak muncul langsung) | Hanya lewat catatan harian & kesaksian. Egois, takut tertangkap. |
+
+> **Bahasa (revisi 2026-12-19):** hanya warlok (Basuki, Ibu Sari, Kang Rudi) yang memakai **basa Sunda lemes** (wengi, henteu, parantos, abdi, kedah, terang, sanes, sareng, tiasa, ngartos, sumping, dan ragam hormat lain). Zayn, Lily, Koordinator, narasi, dan **firasat Lily** tetap **bahasa Indonesia**. Kata "malam" dalam kalimat Sunda ditulis **wengi**.
 
 > Zayn: formal, prosedural. Lily: intuitif, merasa "berat" di kebun.
 
@@ -258,7 +263,9 @@ default c02_kasus_selesai = False
 | `sfx_gali_tanah.ogg` | SFX | Suara gali tanah (channel `sfx`) |
 | `amb_malam_kampung.ogg` | Ambient | Malam kampung: jangkrik, angin, jarak (channel `ambient`) |
 
-> Semua aset **WebP 1920×1080**, catatan sumber di `assets-src/ASET-SUMBER.md`.
+> Semua gambar **WebP 1920×1080**, catatan sumber di `assets-src/ASET-SUMBER.md`.
+>
+> **Audio (diimplementasikan 2026-12-19):** `game/audio/ambient/amb_malam_kampung.ogg` (kandang), `amb_rumah_malam.ogg` (rumah warga, versi dalam rumah), `amb_kebun_malam.ogg` (kebun), `game/audio/sfx/sfx_ketukan_kaca.ogg` (diputar saat opsi metodis rumah warga dipilih), `sfx_gali_tanah.ogg` (saat menggali), `sfx_pintu_ketuk.ogg` (ketuk pintu rumah warga/sesepuh). Semua Ogg Vorbis mono 22.050 Hz buatan sendiri. Latar dan sprite kasus 2 belum dibuat (adegan memakai `Solid` token, NPC tanpa sprite).
 
 ---
 
@@ -271,7 +278,7 @@ default c02_kasus_selesai = False
 - ✅ **Korban diperlakukan manusia** — catatan harian menunjukkan kehidupannya
 - ✅ **Peringatan konten tetap** — sudah ada di splashscreen global
 - ✅ **Koordinator tidak fisik** — hanya telepon
-- ✅ **Bahasa Indonesia** (campur Sunda ringan untuk rasa lokal)
+- ✅ **Bahasa:** Indonesia untuk Zayn, Lily, Koordinator, narasi, dan firasat Lily; para warlok (Basuki, Ibu Sari, Kang Rudi) memakai basa Sunda lemes.
 
 ---
 

@@ -6,8 +6,8 @@
 | **Engine** | Ren'Py **8.5.3** (dikunci, M0.1; rilis stabil terbaru yang mendukung build **Web (Beta)** saat penguncian) |
 | **Target MVP** | Web browser (HTML5) di itch.io, PC dan HP |
 | **Merujuk ke** | `PRD.md` v0.9 |
-| **Status** | Draf 0.37 |
-| **Tanggal** | 2026-12-18 |
+| **Status** | Draf 0.39 |
+| **Tanggal** | 2026-12-19 |
 
 > Catatan baca: bagian bertanda **(Usulan)** adalah saran teknis yang belum dikunci. Angka-angka penyeimbang (nilai meteran, ambang) adalah titik awal untuk di-tuning lewat playtest.
 
@@ -95,6 +95,8 @@ berkas-mistis/
 │   │   ├── screen_pesan.rpy       # riwayat pesan (tidak lagi dibuka dari papan)
 │   │   ├── screen_konfirmasi_menyerah.rpy  # konfirmasi hentikan kasus dari ponsel
 │   │   ├── screen_laporan.rpy
+│   │   ├── screen_arsip_tugas.rpy # arsip tugas & galeri ending
+│   │   ├── screen_pilih_kasus.rpy # pilih kasus saat semua kasus selesai
 │   │   └── screen_peringatan.rpy
 │   │
 │   ├── cases/
@@ -109,6 +111,18 @@ berkas-mistis/
 │   │       ├── b6_penyelesaian.rpy
 │   │       ├── b7_penutup.rpy
 │   │       └── b8_menyerah.rpy    # jalur menghentikan kasus lewat ponsel
+│   │   └── case02/
+│   │       ├── data.rpy           # bukti, hotspot, firasat, analisis kasus 2
+│   │       ├── b0_penugasan.rpy
+│   │       ├── b1_briefing.rpy
+│   │       ├── b2_kandang.rpy
+│   │       ├── b3_rumah_warga.rpy
+│   │       ├── b4_rumah_sesepuh.rpy
+│   │       ├── b5_kebun.rpy
+│   │       ├── b6_analisis.rpy
+│   │       ├── b7_penyelesaian.rpy
+│   │       ├── b8_penutup.rpy
+│   │       └── b9_menyerah.rpy   # jalur menghentikan kasus lewat ponsel
 │   │
 │   ├── images/                    # hanya aset siap-build (WebP, ukuran akhir)
 │   │   ├── bg/
@@ -468,6 +482,19 @@ Permintaan pemilik: riwayat pesan tidak lagi dibuka dari papan; menekan ponsel b
 - `screen pesan` + `riwayat_pesan` tetap ada karena masih dipakai prolog dan indikator panggilan; layar `pesan` tidak lagi punya pemanggil.
 - Semua angka/teks tetap di tempatnya: tidak ada angka penyeimbang baru, jadi tidak ada perubahan `core/tuning.rpy`.
 
+### 7.13 Kasus 2 — Kuyang di Kampung Banten (ditambahkan 2026-12-19)
+
+Implementasi mengikuti `docs/superpowers/specs/2026-12-19-kasus2-design.md` dan `docs/superpowers/plans/2026-12-19-kasus2-implementation.md`. Semua isi ada di `cases/case02/`; mesin inti tidak berubah kecuali helper alur di `core/endings.rpy` dan `script.rpy`.
+
+- **Data & babak:** `data.rpy` mendaftarkan 5 bukti (`c02_jejak_rapi`, `c02_ketukan_kaca`, `c02_cerita_sesepuh`, `c02_tanah_terganggu`, `c02_jasad_pisau_catatan`), 5 lokasi, hotspot kandang/kebun, firasat, analisis 2 simpul, kronologi `C02_KRONOLOGI_ITEMS`/`C02_KRONOLOGI_KUNCI`, 4 ending (`c02_baik`, `c02_netral`, `c02_buruk`, `c02_menyerah`), dan flag `c02_*`. Babak `b0`–`b9` memanggil API inti saja (`investigasi_lokasi`, `menu:`, `kronologi`, `analisis`, `selesaikan_kasus`, `catat_kasus_menyerah`). Karakter NPC `basuki`, `ibu_sari`, `kang_rudi` ada di `characters.rpy` (tanpa sprite).
+- **Gate kebun (revisi dari spec):** kebun terbuka bila `semua_bukti_lokasi("c02_rumah_sesepuh")`. Syarat `hasil_analisis["c02"] == "benar"` dipindah ke hotspot `lubang_gali`, karena kombinasi `benar` memakai `c02_tanah_terganggu` dari kebun (gate lama = deadlock). Pemain menganalisis `c02_cerita_sesepuh` + `c02_tanah_terganggu` di papan, lalu `lubang_gali` muncul. Debrief kronologi + analisis + penyelesaian berjalan di balai setelah `c02_kebun_selesai`.
+- **Tanpa soft-lock:** rumah warga dan rumah sesepuh boleh dikunjungi ulang sampai buktinya didapat. Rumah sesepuh terbuka setelah `c02_rumah_warga_selesai`; rumah warga menyimpan bukti `c02_ketukan_kaca` sampai opsi metodis dipilih.
+- **Alur otomatis kasus:** `label start` memakai `kasus_berikutnya()` (`core/endings.rpy`): kasus pertama yang belum punya ending penyelesaian (bukan `_menyerah`) langsung dijalankan (`start_c01`/`start_c02`); bila semua selesai, `screen pilih_kasus` tampil. `screen_papan` menampilkan judul dan kode kasus dari satu tabel (`c01`/`c02`).
+- **Audio:** dibuat sendiri (Ogg Vorbis mono 22.050 Hz, sintesis Python, tercatat di `assets-src/ASET-SUMBER.md`). Ambient per lokasi: `amb_malam_kampung.ogg` (kandang), `amb_rumah_malam.ogg` (rumah warga, versi dalam rumah), `amb_kebun_malam.ogg` (kebun). SFX: `sfx_ketukan_kaca.ogg` (saat opsi metodis rumah warga dipilih), `sfx_gali_tanah.ogg` (saat menggali), `sfx_pintu_ketuk.ogg` (ketuk pintu rumah warga/sesepuh). Semua lewat `mulai_dengung()`/`putar_suara()` di `core/fx.rpy`; ambient berhenti saat kembali ke papan lewat `hentikan_dengung()`.
+- **Bahasa:** para warlok (Basuki, Ibu Sari, Kang Rudi) memakai basa Sunda lemes (wengi, henteu, parantos, abdi, kedah, terang, sanes, sareng, tiasa, ngartos, sumping); Zayn, Lily, Koordinator, narasi, dan firasat Lily tetap bahasa Indonesia.
+- **Aset gambar:** latar kasus 2 (`bg_c02_*`) dan sprite NPC belum ada. Adegan memakai `Solid` token dan NPC tampil sebagai dialog karakter. Status ini tercatat di `MILESTONES.md` M10.
+- **Verifikasi:** `lint` Ren'Py 8.5.3 bersih (0 error/warning) dan `tools/gen_tokens.py --check` OK. Jalur main lengkap belum diuji di Launcher/HP.
+
 ## 8. Aturan Sistem
 
 ### 8.1 Rollback dan penalti meteran
@@ -590,6 +617,8 @@ Dokumen di `docs/` dirujuk dengan nama pendek; `PRODUCT.md`, `design-token.json`
 
 | Versi | Tanggal | Catatan |
 |---|---|---|
+| 0.39 | 2026-12-19 | Bahasa kasus 2 diselaraskan ulang: hanya warlok (Basuki, Ibu Sari, Kang Rudi) yang memakai basa Sunda lemes; Zayn, Lily, Koordinator, narasi, dan firasat Lily tetap bahasa Indonesia. Kata "malam" dalam kalimat Sunda diganti "wengi". |
+| 0.38 | 2026-12-19 | Kasus 2 diimplementasikan (§7.13): pohon §4 memuat `case02/`, `screen_arsip_tugas.rpy`, `screen_pilih_kasus.rpy`; gate kebun direvisi agar tidak deadlock; alur otomatis kasus + pilih kasus; audio kasus 2 (3 ambient per lokasi, 3 SFX) buatan sendiri; bahasa Sunda memakai basa lemes. Latar/sprite kasus 2 masih kosong (`Solid`, NPC tanpa sprite). |
 | 0.37 | 2026-12-18 | Sinkronisasi dokumen dengan kode: §8.3 tabel ambang diselaraskan dengan perilaku nyata (`tampil_blackout()`, `kedip_lampu()`, `teks_samar`, prioritas ending buruk alasan `meter`; `opsi_analisis()` belum dipakai di kasus 1); §8.4 `FieldValue` diganti `MeterBar`; §11.2 baris debug tidak lagi menyebut menu debug yang belum ada; header merujuk `PRD.md` v0.9. |
 | 0.36 | 2026-12-08 | **Pelat nama kembali jadi tab TERTUTUP - keputusan final pemilik atas rev 0.35 (2026-12-08: "tab tertutup biasa sih. jadi bentuknya persegi panjang utuh tanpa ada rusuk/garis yang terpotong").** Rev 0.35 sudah memindahkan pelat ke atas garis kotak, tetapi sisi atasnya sengaja dibiarkan terbuka; pemilik menilai bentuk itu tetap terbaca sebagai rusuk terpotong. (1) **Perubahan:** padding `namebox` kembali simetris di empat sisi (`NAMEPLATE_GARIS_TEPI` di atas, kiri, kanan, bawah), jadi pelat kini persegi panjang utuh dengan garis penuh di keempat sisi seperti tab arsip. `yanchor 1.0` + `ypos 0` tetap: tepi bawah pelat berimpit dengan garis atas kotak dialog, sehingga pelat duduk di atas kotak, bukan menggantung di bawahnya. (2) **Ketebalan garis 2px -> 3px.** Diukur pada matriks piksel tangkapan 775x435 (skala 0,40) dan 600x337 (skala 0,31): pita 2px kadang jatuh ke fase pembulatan yang menyusut ke 0-1 px dan sisi atas sempat tidak terlihat, sedangkan pita 3px selalu menyisakan minimal satu baris piksel di semua ukuran uji. `DIALOG_GARIS_TEPI` kotak dialog tetap 2px (tidak diubah). (3) **Yang tidak berubah:** `namebox_isi` (`SURFACE_ELEVATED` + padding 8px), warna garis `INK__400`, posisi horizontal `gui.name_xpos` 360, tinggi kotak dialog. Satu perubahan gaya global: berlaku untuk semua pembicara di semua adegan. (4) **Verifikasi:** `renpy test` sementara (dihapus sesudahnya) menangkap Zayn, Lily, Koordinator, Suhendra pada 1184x666, 775x435, dan 600x337, plus adegan prolog `c01_b0_penugasan` (Koordinator menugaskan Zayn dan Lily) pada 775x435. Keempat sisi garis terbaca di semua skala, tidak ada garis ganda, dan pelat tidak menutupi teks dialog. `lint` bersih, tanpa `errors.txt`. |
 | 0.35 | 2026-12-08 | **Pelat nama duduk di ATAS garis kotak dialog - "terbalik" akhirnya selesai (laporan pemilik 2026-12-08: "kotak tag namanya masih terbalik, seharusnya yang ada garisnya yang di bawah").** (1) **Sebabnya bukan padding lagi:** rev 0.33 sudah menghapus pita garis di sisi atas pelat, tetapi pelat masih menempel dari ATAS kotak dialog (`ypos 0`, tanpa anchor). Tepi atas pelat karena itu persis berimpit dengan garis atas kotak dialog, sehingga yang terlihat tetap garis di ATAS pelat dan pelat terbaca sebagai kotak yang menggantung di bawah garis - persis cacat yang dilaporkan, dan terjadi pada keempat nama karena ini gaya global `style namebox`, bukan susunan per-nama. (2) **Perbaikan:** `style namebox` diberi `yanchor 1.0` (dengan `ypos gui.name_ypos` = 0). Tepi BAWAH pelat kini jatuh di tepi atas isi kotak, jadi pelat duduk di atas garis kotak: sisi bawahnya berimpit dengan garis atas kotak dialog (pita garis pelat 2px menutupi pita kotak yang sama, jadi tetap satu garis), sedangkan sisi atasnya benar-benar terbuka. Kiri/kanan/bawah tetap bergaris 2px, sisi atas tanpa pita - sama dengan keputusan rev 0.33, sekarang benar-benar terlihat. (3) **Yang tidak berubah:** `namebox_isi` (`SURFACE_ELEVATED` + padding 8px), `NAMEPLATE_GARIS_TEPI` 2px, `INK__400` sebagai warna garis, posisi horizontal (`gui.name_xpos` 360). Tidak ada perbaikan per-karakter: satu perubahan gaya berlaku untuk semua pembicara di semua adegan. (4) **Verifikasi:** `renpy test` sementara (dihapus sesudahnya) menangkap keempat nama - Zayn, Lily, Koordinator, Suhendra - pada 1184x666 (skala 0,62) dan 775x435 (skala 0,40): semuanya tanpa garis atas, garis kiri/kanan turun ke garis kotak, dan tidak ada garis ganda. Latar uji `INK__800` (`#1E2128`) sengaja dipakai karena sama dengan isi pelat (1.00:1) - kalau pelat masih menyisakan pita garis di atas, pita itu akan terlihat jelas di latar ini. `lint` bersih, tanpa `errors.txt`. (5) **Konsekuensi tata letak:** pelat kini menempati area di atas kotak dialog (sekitar 50px pada 1920x1080), bukan di dalam kotak. Kotak dialog dan teks dialog tidak bergeser. |

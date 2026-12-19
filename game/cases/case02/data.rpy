@@ -109,24 +109,24 @@ init python:
     def_firasat(
         "c02_rumah_warga",
         "Bukan kuyang. Kuyang tidak butuh ketuk pintu.",
-        "Ini jalma. Pencuri. Tapi... takut dia ketemu.")
+        "Ini manusia. Pencuri. Tapi... takut ketahuan.")
     def_firasat(
         "c02_rumah_warga",
-        "Dia dari sebelah. Rumah di ujung jalan.",
-        "Kalau kau ikut jejak, kau nemu dia.")
+        "Dia dari seberang. Rumahnya di ujung jalan.",
+        "Kalau kau ikuti jejaknya, kau akan bertemu dengannya.")
 
     def_firasat(
         "c02_rumah_sesepuh",
         "Banyak yang bilang kuyang. Tapi aku rasa... berbeda.",
-        "Cahaya mata itu manusian. Dingin, tapi manusian.")
+        "Cahaya matanya manusia. Dingin, tapi manusia.")
     def_firasat(
         "c02_rumah_sesepuh",
         "Dia dari **seberang**. Bukan dari sini.",
-        "Kuyang mah catur nguk-nguk, ngayangan... ieu teu. Ieu jalma.")
+        "Kuyang biasa berbunyi di atap dan melayang... ini bukan. Ini manusia.")
     def_firasat(
         "c02_rumah_sesepuh",
-        "Dia mencuri ternak. Trus ntakuti warga biar teu berani keluar.",
-        "Catetan korban... masih ada. Di kebun. Baca.")
+        "Pencuri ternak, lalu menakuti warga supaya tidak berani keluar.",
+        "Catatan korban... masih ada. Di kebun. Baca.")
 
     def_firasat(
         "c02_kebun",
@@ -138,8 +138,8 @@ init python:
         "Pisau... masih di tangan. Catatan... di sakunya.")
     def_firasat(
         "c02_kebun",
-        "Korbanna teu kuyang. Korbanna jalma. Kayak kita.",
-        "Basuki kudu tahu. Polisi kudu tahu. Keadilan lewat bukti, bukan legenda.")
+        "Korbannya bukan kuyang. Korbannya manusia. Sama seperti kita.",
+        "Basuki harus tahu. Polisi harus tahu. Keadilan lewat bukti, bukan legenda.")
 
     def_firasat(
         "c02_balai",

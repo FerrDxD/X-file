@@ -21,7 +21,7 @@
 - **Penamaan:** label `c02_b2_kandang`, bukti `c02_jejak_rapi`, flag `c02_kandang_selesai`, aset `bg_c02_kandang.webp`
 - **Semua angka penyeimbang di `game/core/tuning.rpy`** — tidak hardcode di script kasus
 - **Dilarang `threading` / `renpy.invoke_in_thread()`** (build web)
-- **Teks pemain: bahasa Indonesia** (campur Sunda ringan untuk rasa lokal)
+- **Teks pemain: bahasa Indonesia** untuk Zayn, Lily, Koordinator, narasi, dan firasat Lily; para warlok (Basuki, Ibu Sari, Kang Rudi) memakai basa Sunda lemes
 - **Canon AGENTS.md §7:** IHM swasta, supranatural cover, pelaku manusia, korban manusia, tidak eksplisit, koordinator tidak fisik, peringatan konten wajib
 - **Jangan edit `game/ui/tokens.rpy` manual** (dihasilkan dari `design-token.json`)
 - **Lint bersih sebelum commit** (`renpy.exe <folder> lint` → `log.txt`)

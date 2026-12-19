@@ -38,6 +38,13 @@ screen papan(kasus):
     $ jumlah_bukti = len(bukti_ditemukan)
     $ hasil_simpulan = hasil_analisis.get(kasus, "")
     $ analisis_tersedia = kasus in ANALISIS
+    ## Satu sumber untuk judul eyebrow dan kode stempel supaya keduanya
+    ## selalu sinkron. Kode diambil dari entri yang sama, bukan dihitung
+    ## terpisah dari id kasus.
+    $ judul_kasus_papan, kode_kasus_papan = {
+        "c01": (_("KASUS 01 — HOTEL JAKARTA BARAT"), "C01"),
+        "c02": (_("KASUS 02 — KUYANG DI KAMPUNG BANTEN"), "C02"),
+    }.get(kasus, (_("KASUS — BERKAS PENYELIDIKAN"), (kasus or "").upper()))
 
     frame:
         style "papan_latar"
@@ -58,19 +65,27 @@ screen papan(kasus):
                         xfill True
                         ysize 140
 
+                        ## Lebar teks dibatasi 1460px (1752 lembar - 220
+                        ## stempel - 24 jarak - 48 sisa) supaya judul kasus
+                        ## yang lebih panjang tidak menabrak stempel. Judul c01
+                        ## (30 karakter) dan c02 (35 karakter) tetap satu baris
+                        ## pada ukuran eyebrow 16px + kerning 2px.
                         vbox:
                             xalign 0.0
                             yalign 0.5
+                            xmaximum 1460
                             spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
-                            text _("KASUS 01 — HOTEL JAKARTA BARAT"):
+                            text judul_kasus_papan:
                                 style "papan_eyebrow"
+                                xmaximum 1460
 
                             text _("Papan Investigasi"):
                                 style "papan_judul"
 
                             text _("Pilih lokasi untuk masuk dan menyelidiki — klik atau tekan Enter."):
                                 style "papan_petunjuk"
+                                xmaximum 1460
 
                         ## Stempel progres: blok merah solid (STAMP) dengan teks
                         ## putih, sesuai S02 papan(kasus): jumlah bukti yang
@@ -89,7 +104,7 @@ screen papan(kasus):
                                 yalign 0.5
                                 spacing int(TOKEN_PRIMITIVE_SPACING__1[:-2])
 
-                                text _("C01"):
+                                text kode_kasus_papan:
                                     style "papan_stempel_judul"
 
                                 text ("%d BUKTI" % jumlah_bukti):

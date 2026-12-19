@@ -3,9 +3,10 @@
 ## Struktur dan aturan: docs/ARCHITECT.md bagian 4 (struktur proyek), bagian 7.9
 ## (pola peringatan konten), dan docs/MILESTONES.md M0.4.
 ##
-## M0.4: alur masih stub (aturan R6 — antarmuka sama, isi dipakai ulang nanti).
-## Menu utama bawaan Ren'Py yang tampil lebih dulu; M1.2 menggantinya dengan menu
-## bertema berkas kasus.
+## Alur otomatis kasus (spec kasus 2 §15): `label start` memilih kasus pertama
+## yang belum selesai lewat kasus_berikutnya(). Kasus selesai bila minimal satu
+## ending penyelesaian (bukan menyerah) tercatat di persistent.endings. Bila
+## semua kasus sudah selesai, pemain memilih kasus lewat screen pilih_kasus.
 
 label start:
     # Peringatan konten sudah tampil sebelum menu utama lewat engine (`_start`
@@ -15,13 +16,30 @@ label start:
     # mekanismenya ada di screens.rpy, bagian "Ukuran teks pemain".
     $ terapkan_ukuran_teks()
 
-    # Kasus 1: penugasan dari koordinator dan briefing Suhendra (prolog), lalu
-    # papan navigasi utama (M9.2-M9.4; papan diminta pemilik 2026-12-02).
-    # Babak berikutnya (riset, basement, analisis, penyelesaian) masuk pada
-    # M9.5-M9.9.
+    $ next_case = kasus_berikutnya()
+    if next_case:
+        jump expression label_start_kasus(next_case)
+
+    # Semua kasus selesai: pemain memilih kasus untuk dimainkan ulang.
+    call screen pilih_kasus
+    $ chosen = _return
+    if chosen:
+        jump expression label_start_kasus(chosen)
+    return
+
+## Kasus 1: penugasan dari koordinator dan briefing Suhendra (prolog), lalu
+## papan navigasi utama (M9.2-M9.4; papan diminta pemilik 2026-12-02).
+label start_c01:
     call c01_b0_penugasan
     call c01_b1_briefing
     call papan_navigasi("c01")
+    return
+
+## Kasus 2: penugasan koordinator, briefing Basuki di balai desa, lalu papan.
+label start_c02:
+    call c02_b0_penugasan
+    call c02_b1_briefing
+    call papan_navigasi("c02")
     return
 
 ## Dipanggil Ren'Py setiap kali save dimuat: ukuran teks ikut save, jadi

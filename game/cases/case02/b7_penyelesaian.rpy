@@ -16,8 +16,7 @@ label c02_b7_penyelesaian:
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__950) with fade
     "Balai desa pagi itu lebih ramai. Basuki sudah duduk di mejanya, dan beberapa warga berdiri di dekat pintu."
 
-    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
-    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+    show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
     z "Pak Basuki. Kami sudah menyelesaikan pemeriksaan."
     basuki "Kumaha? Naha éta kuyang?"
     z "Tidak. Yang mengetuk jendela dan mencuri ternak adalah orang. Warga kampung sebelah."
@@ -41,43 +40,35 @@ label c02_b7_penyelesaian:
         basuki "Naon?"
         z "Saya mencatat itu apa adanya."
 
-    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
-    show spr_lily_default as lily at spr_lily_kiri with dissolve
+    show spr_lily_default as pembicara at spr_lily_kanan with dissolve
     l "Pak Basuki. Warga berhak tahu, tapi jangan sampai main hakim sendiri."
     basuki "Abdi ngartos. Teras naon nu kedah urang lakukeun ayeuna?"
-    hide zayn with dissolve
-    hide lily with dissolve
+    hide pembicara with dissolve
 
     menu:
         "Apa keputusanmu?"
 
         "Serahkan jasad untuk dikuburkan layak":
             $ cara = "pemakaman"
-            show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
-            show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+            show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Kuburan di kebun sudah kami buka dan catat. Kami minta izin memindahkan jasadnya supaya bisa dikuburkan dengan layak; barang buktinya kami serahkan ke polisi."
             basuki "Upami kitu, abdi badé ngumpulkeun warga sareng ngahubungi pulisi. Jasadna kedah dikurebkeun kalayan pantes."
-            hide zayn with dissolve
-            hide lily with dissolve
+            hide pembicara with dissolve
 
         "Serahkan ke Basuki dan polisi":
             $ cara = "pengusiran"
-            show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
-            show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+            show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Kami serahkan temuan di kebun ke Bapak dan polisi. Pemindahan dan penguburan jasadnya kami biarkan menjadi keputusan pihak berwenang."
             basuki "Cekap kitu heula? Sahenteuna warga terang palakuna sanes hantu."
-            hide zayn with dissolve
-            hide lily with dissolve
+            hide pembicara with dissolve
 
         "Tutup kasus":
             $ cara = "tutup"
-            show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
-            show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
+            show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
             z "Kami menutup kasus ini tanpa menindaklanjuti temuan di kebun."
             basuki "Upami kitu abdi kedah ngabéjaan warga yén IHM henteu mendakan naon-naon."
             z "Ya. Saya mencatatnya apa adanya."
-            hide zayn with dissolve
-            hide lily with dissolve
+            hide pembicara with dissolve
 
     $ laporan = selesaikan_kasus({"kasus": "c02", "cara": cara})
 

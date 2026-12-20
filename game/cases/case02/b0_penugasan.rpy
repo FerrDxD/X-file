@@ -25,7 +25,7 @@ label c02_b0_penugasan:
     l "Zayn."
     z "Hm?"
     l "Ketukan di jendela... itu bukan cerita kuyang yang biasa kudengar."
-    z "Berarti kita mulai dari yang bisa diperiksa."
+    z "Kalau begitu kita mulai dari yang bisa diperiksa."
     l "Aku tahu. Aku hanya belum suka rasanya."
 
     scene black with Fade(0.5, 0.4, 0.5)

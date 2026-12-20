@@ -15,8 +15,8 @@ init python:
                syarat=lambda: semua_bukti_lokasi("c02_kandang"))
 
     ## Lokasi ketiga: buka setelah bukti rumah warga didapat. Opsi terburu-buru
-    ## tidak memberi bukti, tetapi pemain bisa kembali ke Ibu Sari dan bertanya
-    ## ulang (tanpa soft-lock), jadi gerbang bukti tetap aman.
+    ## tidak memberi bukti, tetapi pemain bisa kembali ke Ibu Sari dan mengulang
+    ## wawancara (tanpa soft-lock), jadi gerbang bukti tetap aman.
     def_lokasi("c02_rumah_sesepuh", "Rumah Sesepuh", "c02_b4_rumah_sesepuh", (560, 120),
                syarat=lambda: semua_bukti_lokasi("c02_rumah_warga"))
 
@@ -45,32 +45,32 @@ init python:
         "c02_ketukan_kaca",
         "Kesaksian Ketukan Kaca",
         "Ibu Sari, warga saksi, mendengar ketukan berulang di jendela kamar tidur malam hari, "
-        "tinggi ±1,8 m — tidak bisa dijangkau anak atau hewan. Pelaku sengaja menakuti warga "
-        "supaya tidak keluar rumah saat mencuri ternak.",
+        "tinggi sekitar 1,8 meter, tidak bisa dijangkau anak atau hewan. Pelaku sengaja menakuti "
+        "warga supaya tidak keluar rumah saat mencuri ternak.",
         "c02_rumah_warga")
 
     def_bukti(
         "c02_cerita_sesepuh",
         "Cerita Sesepuh: \"Bukan Kuyang\"",
-        "Kang Rudi (sesepuh) mengaku pernah lihat \"orang\" bukan \"hantu\" di malam hari; "
-        "ciri-ciri kuyang tidak cocok (tidak terbang, tidak cari janin, suara tidak \"nguk-nguk\"). "
-        "Arahkan ke pelaku manusia dari kampung sebelah.",
+        "Kang Rudi, sesepuh kampung, mengaku pernah melihat sosok manusia, bukan hantu, di malam hari. "
+        "Ciri-ciri kuyang tidak cocok: tidak terbang, tidak mencari janin, suaranya bukan \"nguk-nguk\". "
+        "Ini mengarahkan pelaku ke manusia dari kampung sebelah.",
         "c02_rumah_sesepuh")
 
     def_bukti(
         "c02_tanah_terganggu",
         "Tanah Terganggu di Kebun",
-        "Tanah segar digali & ditimbun kembali dekat pohon tua, bau tanah basah kuat, "
-        "posisi strategis dekat kandang. Tali bekas mengikat sesuatu masih ada di cabang pohon.",
+        "Tanah segar digali lalu ditimbun kembali dekat pohon tua. Bau tanah basah kuat, "
+        "posisinya dekat kandang. Tali bekas mengikat sesuatu masih tergantung di cabang pohon.",
         "c02_kebun")
 
     def_bukti(
         "c02_jasad_pisau_catatan",
-        "Jasad + Pisau + Catatan Harian",
-        "Jasad warga (korban saksi), luka tikam pisau di perut, pisau masih tertancam/tersimpan "
-        "dekat tangan, catatan harian berisi observasi pencurian ternak & identitas pelaku "
-        "(warga kampung sebelah bernama Bapak Deden). Korban menemukan pencurian, ditepis, "
-        "dikuburkan buru-buru.",
+        "Jasad, Pisau, dan Catatan Harian",
+        "Jasad seorang warga, saksi pencurian ternak, dengan luka tikam di perut. "
+        "Pisau masih berada di dekat tangannya, bersama catatan harian berisi pengamatan pencurian "
+        "ternak dan identitas pelaku (warga kampung sebelah bernama Bapak Deden). Korban mengetahui "
+        "pencurian itu, lalu ditikam dan dikuburkan tergesa-gesa.",
         "c02_kebun")
 
 
@@ -200,11 +200,11 @@ init python:
     def_ending(
         "c02_baik",
         "Keadilan Lewat Bukti",
-        "Jasad korban ditemukan di kuburan buru-buru di kebun. Pisau & catatan harian "
-        "mengungkap pelaku: warga kampung sebelah (Bapak Deden) yang mencuri ternak & "
-        "menakuti warga dengan ketukan kaca. Korban, warga kampung yang menemukan "
-        "pencurian, ditepis pisau, dikuburkan buru-buru. Polisi ditangkap pelaku. Jangkar gangguan "
-        "terkonfirmasi & ditangani; arwah korban tenang, gangguan berhenti.",
+        "Jasad korban ditemukan di kuburan tergesa-gesa di kebun. Pisau dan catatan hariannya "
+        "mengungkap pelaku: warga kampung sebelah bernama Bapak Deden, yang mencuri ternak dan "
+        "menakuti warga dengan ketukan kaca. Korban, warga kampung yang mengetahui pencurian itu, "
+        "ditikam lalu dikuburkan buru-buru. Pelaku ditangkap polisi. Jangkar gangguan terkonfirmasi "
+        "dan ditangani; arwah korban tenang, gangguan berhenti.",
         teks_koordinator=(
             "Koordinator IHM mencatat kasus C02 berakhir Baik. Laporan diserahkan. "
             "Pemindahan jasad + penguburan layak + penangkapan pelaku diurus klien & polisi; "
@@ -217,9 +217,9 @@ init python:
     def_ending(
         "c02_netral",
         "Gangguan Reda, Akar Tersisa",
-        "Basuki & warga meneruskan temuan di kebun ke polisi, tetapi jasad & bukti belum "
-        "diserahkan penuh (pisau & catatan tidak ikut diserahkan). Pelaku kabur / proses lama. "
-        "Jasad dikuburkan layak, tapi akar masalah (pelaku) belum pasti terungkap penuh. "
+        "Basuki dan warga meneruskan temuan di kebun ke polisi, tetapi jasad dan buktinya belum "
+        "diserahkan penuh (pisau dan catatan tidak ikut diserahkan). Pelaku kabur atau prosesnya "
+        "berjalan lama. Jasad dikuburkan layak, tetapi akar masalahnya belum terungkap penuh. "
         "Gangguan reda sementara; rasa tidak tenang tersisa di kampung.",
         teks_koordinator=(
             "Koordinator IHM mencatat kasus C02 berakhir Netral. Gangguan reda sementara; "
@@ -227,7 +227,7 @@ init python:
             "'Masih ada yang tersisa.'"
         ),
         teks_alasan={
-            "pengusiran": "Simpulan benar, tetapi jasad & bukti tidak diserahkan penuh; pengusiran/penanganan tidak lengkap.",
+            "pengusiran": "Simpulan benar, tetapi penanganan di kebun diserahkan sepenuhnya ke Basuki dan polisi; jasad dan bukti tidak diserahkan penuh.",
             "sebagian": "Bukti hanya cukup untuk sebagian simpulan; yang bisa ditunjukkan ditutup dengan hati-hati.",
         },
     )
@@ -235,8 +235,8 @@ init python:
         "c02_buruk",
         "Kasus Ditutup, Pelaku Bebas",
         "Kasus ditutup atau pembacaan bukti keliru; sumber gangguan tidak dihadapi. "
-        "Pelaku (Bapak Deden) bebas terus mencuri ternak & menakuti warga. "
-        "Warga kehilangan kepercayaan IHM. Arwah korban tidak tenang.",
+        "Pelaku (Bapak Deden) terus bebas mencuri ternak dan menakuti warga. "
+        "Warga kehilangan kepercayaan pada IHM. Arwah korban tidak tenang.",
         teks_koordinator=(
             "Koordinator IHM mencatat kasus C02 berakhir Buruk. Gangguan berlanjut, "
             "pelaku bebas. Laporan apa adanya diserahkan; pencairan pembayaran ditunda. "

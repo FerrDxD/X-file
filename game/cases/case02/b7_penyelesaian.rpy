@@ -51,7 +51,7 @@ label c02_b7_penyelesaian:
         "Serahkan jasad untuk dikuburkan layak":
             $ cara = "pemakaman"
             show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
-            z "Kuburan di kebun sudah kami buka dan catat. Kami minta izin memindahkan jasadnya supaya bisa dikuburkan dengan layak; barang buktinya kami serahkan ke polisi."
+            z "Jasad di kebun sudah kami catat. Kami minta izin memindahkannya supaya bisa dikuburkan dengan layak. Barang buktinya kami serahkan ke polisi."
             basuki "Upami kitu, abdi badé ngumpulkeun warga sareng ngahubungi pulisi. Jasadna kedah dikurebkeun kalayan pantes."
             hide pembicara with dissolve
 

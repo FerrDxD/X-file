@@ -28,7 +28,7 @@ label c02_b5_kebun:
         z "Aku tidak bisa mencatat itu sebagai bukti, Lily."
         show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
         show spr_lily_default as lily at spr_lily_kiri with dissolve
-        l "Aku tahu. Catat saja apa yang kau temukan. Tapi jangan lihat ke kandang terus. Lihat ke arah tanah ini."
+        l "Aku tahu. Catat saja apa yang kau temukan. Tapi jangan terus melihat ke kandang. Lihat ke tanah ini."
         hide zayn with dissolve
         hide lily with dissolve
         $ c02_kebun_diperkenalkan = True
@@ -40,7 +40,7 @@ label c02_b5_kebun:
     ## dipanggil di sini: pemain menyimpulkannya lewat buku Analisis di papan.
     if semua_bukti_lokasi("c02_kebun"):
         $ c02_kebun_selesai = True
-        "Kami meninggalkan kebun dengan langkah lambat. Semua yang perlu diperiksa sudah tercatat; sekarang saatnya menyimpulkan di papan."
+        "Kami meninggalkan kebun dengan langkah lambat. Semua yang perlu diperiksa sudah tercatat. Tinggal menyusun simpulannya di papan."
     return
 
 
@@ -78,7 +78,7 @@ label c02_kebun_pohon:
 label c02_kebun_gali:
     $ putar_suara("audio/sfx/sfx_gali_tanah.ogg")
     "Zayn menggali perlahan. Sekitar satu hasta di bawah permukaan, sekop mengenai sesuatu yang bukan tanah."
-    "Jasad seorang warga, terkubur dengan tergesa-gesa. Di dekat tangannya ada pisau dan buku catatan kecil yang dibungkus kantong plastik."
+    "Jasad seorang warga, dikubur tergesa-gesa. Di dekat tangannya ada pisau dan buku catatan kecil yang dibungkus kantong plastik."
     show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Jangan disentuh lebih jauh. Kita catat posisinya apa adanya."
@@ -88,7 +88,7 @@ label c02_kebun_gali:
     show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Catatan harian. Ada nama, ada kebiasaan mencuri ternak. Pelakunya warga kampung sebelah."
-    z "Korban mencatat pencurian itu, lalu ditepis pisau dan dikuburkan buru-buru. Ini bukan perbuatan kuyang."
+    z "Korban mencatat pencurian itu, lalu ditikam dan dikuburkan buru-buru. Ini bukan perbuatan kuyang."
     show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
     show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Kuyang cuma cerita. Yang nyata lebih kejam."

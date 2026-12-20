@@ -38,7 +38,7 @@ label c02_b1_briefing:
     show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
     z "Kami akan memeriksa kandang dulu. Setelah itu rumah saksi dan sesepuh."
     basuki "Sae. Upami aya nu diperyogikeun sampéan, kirim béja ngaliwatan papan di dieu."
-    "Basuki menunjuk papan catatan di dinding. Papan itu sekaligus menjadi petunjuk lokasi bagi warga yang menunggu."
+    "Basuki menunjuk papan catatan di dinding. Papan itu juga menjadi penanda lokasi bagi warga yang menunggu."
 
     hide pembicara with dissolve
     $ c02_balai_diperkenalkan = True

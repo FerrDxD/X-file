@@ -62,10 +62,10 @@ label c02_kandang_pintu:
     z "Ada yang mencoba membuka palang dari luar."
     show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
     show spr_lily_default as lily at spr_lily_kiri with dissolve
-    l "Kalau kuyang, kenapa harus membuka palang? Tidak bisakah ia masuk begitu saja?"
+    l "Kalau kuyang, kenapa harus repot membuka palang? Bukankah ia bisa masuk begitu saja?"
     show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
-    z "Pertanyaan yang tepat. Kita belum bisa menjawabnya di sini."
+    z "Pertanyaan bagus. Kita belum bisa menjawabnya di sini."
     hide zayn with dissolve
     hide lily with dissolve
     return
@@ -75,7 +75,7 @@ label c02_kandang_pakan:
     "Di sudut kandang, sisa pakan tercecer di lantai. Beberapa karung terbalik, tali ikatnya terlepas."
     show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
-    z "Pakan tercecer tidak rapi. Seperti diambil buru-buru."
+    z "Pakan tercecer tidak karuan. Seperti diambil buru-buru."
     z "Tidak ada jejak hewan besar yang masuk jauh ke dalam."
     show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
     show spr_lily_default as lily at spr_lily_kiri with dissolve

@@ -55,7 +55,7 @@ label .kronologi:
 
     show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
     show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
-    z "Simpulan kami: ini bukan kuyang, tapi manusia. Dan jangkar masalahnya ada di tanah yang terganggu di kebun."
+    z "Simpulan kami: ini bukan kuyang. Pelakunya manusia, dan semuanya bermula dari tanah yang terganggu di kebun."
     hide zayn with dissolve
     hide lily with dissolve
 

@@ -16,8 +16,11 @@ init python:
     ## Pembukaan progresif (keputusan pemilik proyek 2026-12-06): lokasi kedua
     ## hanya muncul di papan setelah semua bukti lobi terkumpul, supaya pemain
     ## tidak bisa menyimpulkan lokasi misteri dari lokasi yang terkunci.
+    ## Lantai atas tidak punya bukti (babak branch choice), jadi status
+    ## tuntasnya dibaca dari flag selesai, bukan semua_bukti_lokasi().
     def_lokasi("c01_lantai_atas", "Lantai Atas", "c01_b2_lantai_atas", (1160, 470),
-               syarat=lambda: semua_bukti_lokasi("c01_lobi"))
+               syarat=lambda: semua_bukti_lokasi("c01_lobi"),
+               selesai=lambda: c01_lantai_atas_selesai)
 
     ## Pembukaan progresif M9.5 (keputusan pemilik proyek 2026-12-07): lokasi
     ## ketiga hanya muncul setelah scene lantai atas selesai. Gate Basement

@@ -15,14 +15,27 @@
 ## tombol Periksa). Tanpa aset, shadow, gradien. Font dossier + UI saja.
 ##
 ## Tata letak 1920x1080: sheet penuh dengan padding halaman, header (judul +
-## penghitung `terisi / total`), 3 kartu sejajar 568x320, panel "URUTAN KAMU"
-## berisi slot bernomor, lalu footer (Reset/Keluar kiri, Periksa kanan).
+## penghitung `terisi / total`), kartu kejadian, panel "URUTAN KAMU" berisi
+## slot bernomor, lalu footer (Reset/Keluar kiri, Periksa kanan).
+## Jumlah item menentukan kisi supaya tidak overflow horizontal: <=3 item
+## memakai satu baris kartu 568x320 (kasus 1, 3 item); >3 item memakai kisi
+## 4 kolom x 2 baris kartu 426x200 + slot 426x72 (kasus 2, 8 item). Lebar isi
+## lembar 1752px: 3*568+2*24 = 1752 dan 4*426+3*16 = 1752.
 ## Semua warna dan ukuran dari token generated; angka tanpa padanan token
 ## ditandai di komentarnya (pola M1.5).
 
 screen kronologi(items, judul="Susun kronologi"):
 
     modal True
+
+    $ banyak_item = len(items) > 3
+    $ jumlah_kolom = 4 if banyak_item else max(1, len(items))
+    $ jarak_kartu = (int(TOKEN_SEMANTIC_SPACING_COMPONENT[:-2])
+                     if banyak_item
+                     else int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2]))
+    $ lebar_kartu = 426 if banyak_item else 568
+    $ tinggi_kartu = 200 if banyak_item else 320
+    $ tinggi_slot = 72 if banyak_item else 64
 
     frame:
         style "kronologi_latar"
@@ -80,57 +93,67 @@ screen kronologi(items, judul="Susun kronologi"):
                     ##   sudah dipakai PAPER_BORDER - isi PAPER (menyatu dengan lembar)
                     ## Isi kartu tidak ikut berubah warna saat disorot supaya
                     ## keterbacaan judul/isi tidak bergantung pada keadaan.
-                    hbox:
-                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
+                    vbox:
+                        spacing jarak_kartu
                         xalign 0.5
 
-                        for item in items:
-                            button:
-                                style "kronologi_card"
-                                action SetVariable(
-                                    "kronologi_urutan", kronologi_urutan + [item["id"]])
-                                sensitive item["id"] not in kronologi_urutan
+                        for baris in range(0, len(items), jumlah_kolom):
+                            hbox:
+                                spacing jarak_kartu
+                                xalign 0.5
 
-                                if item["id"] in kronologi_urutan:
-                                    frame:
-                                        style "kronologi_card_kertas_terpakai"
+                                for kolom in range(jumlah_kolom):
+                                    $ indeks = baris + kolom
+                                    if indeks < len(items):
+                                        $ item = items[indeks]
+                                        button:
+                                            style "kronologi_card"
+                                            xsize lebar_kartu
+                                            ysize tinggi_kartu
+                                            action SetVariable(
+                                                "kronologi_urutan", kronologi_urutan + [item["id"]])
+                                            sensitive item["id"] not in kronologi_urutan
 
-                                        vbox:
-                                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-                                            xalign 0.5
-                                            yalign 0.5
+                                            if item["id"] in kronologi_urutan:
+                                                frame:
+                                                    style "kronologi_card_kertas_terpakai"
 
-                                            frame:
-                                                style "kronologi_badge"
+                                                    vbox:
+                                                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                                                        xalign 0.5
+                                                        yalign 0.5
 
-                                                text ("%d" % (kronologi_urutan.index(item["id"]) + 1)):
-                                                    style "kronologi_badge_angka"
+                                                        frame:
+                                                            style "kronologi_badge"
 
-                                            text item["judul"] substitute False:
-                                                style "kronologi_card_title"
+                                                            text ("%d" % (kronologi_urutan.index(item["id"]) + 1)):
+                                                                style "kronologi_badge_angka"
 
-                                            if item["teks"] is not None:
-                                                text item["teks"] substitute False:
-                                                    style "kronologi_card_body"
-                                else:
-                                    frame:
-                                        style "kronologi_card_kertas"
+                                                        text item["judul"] substitute False:
+                                                            style "kronologi_card_title"
 
-                                        vbox:
-                                            spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
-                                            xalign 0.5
-                                            yalign 0.5
-                                            ## Tinggi pengganti badge supaya judul
-                                            ## kartu yang belum dipakai sejajar
-                                            ## dengan judul kartu yang sudah dipakai.
-                                            null height int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
+                                                        if item["teks"] is not None:
+                                                            text item["teks"] substitute False:
+                                                                style "kronologi_card_body"
+                                            else:
+                                                frame:
+                                                    style "kronologi_card_kertas"
 
-                                            text item["judul"] substitute False:
-                                                style "kronologi_card_title"
+                                                    vbox:
+                                                        spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                                                        xalign 0.5
+                                                        yalign 0.5
+                                                        ## Tinggi pengganti badge supaya judul
+                                                        ## kartu yang belum dipakai sejajar
+                                                        ## dengan judul kartu yang sudah dipakai.
+                                                        null height int(TOKEN_SEMANTIC_SPACING_SECTION[:-2])
 
-                                            if item["teks"] is not None:
-                                                text item["teks"] substitute False:
-                                                    style "kronologi_card_body"
+                                                        text item["judul"] substitute False:
+                                                            style "kronologi_card_title"
+
+                                                        if item["teks"] is not None:
+                                                            text item["teks"] substitute False:
+                                                                style "kronologi_card_body"
 
                     ## Urutan yang disusun sejauh ini: panel kertas terangkat dengan
                     ## garis lipatan luar; slot kosong bergaris redup, slot terisi
@@ -160,50 +183,61 @@ screen kronologi(items, judul="Susun kronologi"):
                                         xalign 1.0
                                         yalign 0.5
 
-                                hbox:
-                                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_LG[:-2])
-                                    xalign 0.5
+                                vbox:
+                                    spacing int(TOKEN_SEMANTIC_SPACING_COMPONENT_SM[:-2])
+                                    xfill True
 
-                                    for i in range(len(items)):
-                                        if i < len(kronologi_urutan):
-                                            frame:
-                                                style "kronologi_slot_terisi"
+                                    for baris in range(0, len(items), jumlah_kolom):
+                                        hbox:
+                                            spacing jarak_kartu
+                                            xalign 0.5
 
-                                                frame:
-                                                    style "kronologi_slot_isi"
-
-                                                    hbox:
-                                                        spacing int(TOKEN_PRIMITIVE_SPACING__3[:-2])
-                                                        yalign 0.5
-
+                                            for kolom in range(jumlah_kolom):
+                                                $ i = baris + kolom
+                                                if i < len(items):
+                                                    if i < len(kronologi_urutan):
                                                         frame:
-                                                            style "kronologi_slot_nomor_terisi"
+                                                            style "kronologi_slot_terisi"
+                                                            xsize lebar_kartu
+                                                            ysize tinggi_slot
 
-                                                            text ("%d" % (i + 1)):
-                                                                style "kronologi_slot_nomor_terisi_angka"
+                                                            frame:
+                                                                style "kronologi_slot_isi"
 
-                                                        text ("%s" % (
-                                                            [c["judul"] for c in items if c["id"] == kronologi_urutan[i]][0])) substitute False:
-                                                            style "kronologi_slot_filled"
-                                        else:
-                                            frame:
-                                                style "kronologi_slot_kosong"
+                                                                hbox:
+                                                                    spacing int(TOKEN_PRIMITIVE_SPACING__3[:-2])
+                                                                    yalign 0.5
 
-                                                frame:
-                                                    style "kronologi_slot_isi"
+                                                                    frame:
+                                                                        style "kronologi_slot_nomor_terisi"
 
-                                                    hbox:
-                                                        spacing int(TOKEN_PRIMITIVE_SPACING__3[:-2])
-                                                        yalign 0.5
+                                                                        text ("%d" % (i + 1)):
+                                                                            style "kronologi_slot_nomor_terisi_angka"
 
+                                                                    text ("%s" % (
+                                                                        [c["judul"] for c in items if c["id"] == kronologi_urutan[i]][0])) substitute False:
+                                                                        style "kronologi_slot_filled"
+                                                    else:
                                                         frame:
-                                                            style "kronologi_slot_nomor_kosong"
+                                                            style "kronologi_slot_kosong"
+                                                            xsize lebar_kartu
+                                                            ysize tinggi_slot
 
-                                                            text ("%d" % (i + 1)):
-                                                                style "kronologi_slot_nomor_kosong_angka"
+                                                            frame:
+                                                                style "kronologi_slot_isi"
 
-                                                        text _("Belum diisi"):
-                                                            style "kronologi_slot_empty"
+                                                                hbox:
+                                                                    spacing int(TOKEN_PRIMITIVE_SPACING__3[:-2])
+                                                                    yalign 0.5
+
+                                                                    frame:
+                                                                        style "kronologi_slot_nomor_kosong"
+
+                                                                        text ("%d" % (i + 1)):
+                                                                            style "kronologi_slot_nomor_kosong_angka"
+
+                                                                    text _("Belum diisi"):
+                                                                        style "kronologi_slot_empty"
 
                     ## Footer: aksi sekunder kiri, aksi utama kanan. `Periksa` hanya
                     ## muncul saat semua kartu sudah dipakai (kontrak lama); selama

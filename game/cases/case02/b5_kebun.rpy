@@ -1,8 +1,8 @@
 ## Kasus 2 — Babak 4: Kebun / Kuburan (spec kasus 2 §2, §3, §6).
 ## Mekanik: hotspot loop lewat `call investigasi_lokasi`. Lokasi ini terbuka
-## bila semua bukti Rumah Sesepuh terkumpul (syarat di data.rpy). Hotspot
-## lubang_gali baru muncul setelah analisis kasus c02 benar; pemain membuka
-## Analisis di papan seusai menemukan c02_tanah_terganggu.
+## bila semua bukti Rumah Sesepuh terkumpul (syarat di data.rpy). Semua hotspot
+## langsung terbuka; debrief dipicu saat Analisis di papan benar setelah semua
+## area tuntas (lihat core/navigation.rpy dan c02_b6_analisis).
 ## Dua bukti: c02_tanah_terganggu dan c02_jasad_pisau_catatan. Satu flavor:
 ## pohon_tua (tali bekas di cabang).
 ##
@@ -31,16 +31,11 @@ label c02_b5_kebun:
     $ lokasi_survei = "c02_kebun"
     call investigasi_lokasi
 
-    ## Surat keputusan baru dianggap selesai bila semua bukti kebun terkumpul
-    ## (analisis benar + jasad ditemukan), supaya debrief di balai tidak
-    ## berjalan dengan bukti yang belum lengkap.
+    ## Area dianggap selesai bila semua bukti kebun terkumpul. Debrief tidak
+    ## dipanggil di sini: pemain menyimpulkannya lewat buku Analisis di papan.
     if semua_bukti_lokasi("c02_kebun"):
         $ c02_kebun_selesai = True
-        "Kami meninggalkan kebun dengan langkah lambat. Apa yang kami temukan harus kami bawa ke Balai Desa."
-    elif punya_bukti("c02_tanah_terganggu"):
-        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
-        z "Belum waktunya menggali. Kita simpulkan dulu di papan, baru kita putuskan langkah berikutnya."
-        hide pembicara with dissolve
+        "Kami meninggalkan kebun dengan langkah lambat. Semua yang perlu diperiksa sudah tercatat; sekarang saatnya menyimpulkan di papan."
     return
 
 

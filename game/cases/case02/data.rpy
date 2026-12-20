@@ -4,33 +4,33 @@
 
 init python:
     ## Lokasi papan navigasi. Posisi = koordinat 1920x1080 untuk polaroid 360x300.
-    def_lokasi("c02_balai", "Balai Desa", "c02_b1_briefing", (780, 470))
-
-    ## Kandang buka setelah briefing selesai (pakai flag, bukan bukti — balai tidak punya bukti)
+    ## Balai Desa tidak masuk papan: briefing dan debrief adalah bagian cerita
+    ## (dipanggil dari start_c02 dan akhir c02_b5_kebun), bukan area survei.
+    ## Area 1 dimulai dari Kandang Ternak; urutan pendaftaran = urutan area.
     def_lokasi("c02_kandang", "Kandang Ternak", "c02_b2_kandang", (1160, 470),
                syarat=lambda: c02_balai_diperkenalkan)
 
-    ## Lokasi ketiga: buka setelah kandang selesai
+    ## Lokasi kedua: buka setelah semua bukti kandang terkumpul.
     def_lokasi("c02_rumah_warga", "Rumah Warga Saksi", "c02_b3_rumah_warga", (960, 120),
                syarat=lambda: semua_bukti_lokasi("c02_kandang"))
 
-    ## Lokasi keempat: buka setelah percakapan rumah warga selesai (spec §2).
-    ## Memakai flag selesai, bukan semua_bukti_lokasi: opsi terburu-buru di
-    ## rumah warga tidak menghasilkan bukti, jadi syarat bukti akan mengunci
-    ## pemain (soft-lock).
+    ## Lokasi ketiga: buka setelah bukti rumah warga didapat. Opsi terburu-buru
+    ## tidak memberi bukti, tetapi pemain bisa kembali ke Ibu Sari dan bertanya
+    ## ulang (tanpa soft-lock), jadi gerbang bukti tetap aman.
     def_lokasi("c02_rumah_sesepuh", "Rumah Sesepuh", "c02_b4_rumah_sesepuh", (560, 120),
-               syarat=lambda: c02_rumah_warga_selesai)
+               syarat=lambda: semua_bukti_lokasi("c02_rumah_warga"))
 
-    ## Lokasi kelima (kebun/kuburan): buka setelah semua bukti rumah sesepuh.
-    ## Analisis `benar` TIDAK dijadikan syarat di sini: kombinasi `benar`
-    ## memakai c02_tanah_terganggu yang baru didapat DI kebun, jadi syarat itu
-    ## membuat kebun tidak pernah bisa dibuka (soft-lock). Analisis `benar`
-    ## dipakai untuk membuka hotspot lubang_gali (lihat def_hotspot).
+    ## Lokasi keempat (kebun/kuburan): buka setelah semua bukti rumah sesepuh.
+    ## Semua hotspot kebun terbuka tanpa gerbang analisis; analisis `benar`
+    ## di papan (setelah semua area tuntas) yang memicu debrief di balai.
     def_lokasi("c02_kebun", "Kebun / Kuburan", "c02_b5_kebun", (1360, 470),
                syarat=lambda: semua_bukti_lokasi("c02_rumah_sesepuh"))
 
     ## Jalur menghentikan kasus lewat ponsel di papan
     def_menyerah("c02", "c02_b9_menyerah")
+
+    ## Debrief (kronologi + penyelesaian) dipicu saat Analisis di papan benar.
+    def_debrief("c02", "c02_b6_analisis")
 
 
     ## BUKTI (5 butir, menutup 2 simpul analisis)
@@ -79,13 +79,10 @@ init python:
     def_hotspot("c02_kandang", "pintu_kandang", (800, 350, 180, 220), "c02_kandang_pintu")
     def_hotspot("c02_kandang", "sudut_pakan", (1200, 500, 250, 180), "c02_kandang_pakan")
 
-    ## HOTSPOT — Kebun (3 hotspot, lubang_gali hanya muncul setelah analisis benar)
+    ## HOTSPOT — Kebun (3 hotspot; semua langsung terbuka, tanpa gerbang analisis)
     def_hotspot("c02_kebun", "tanah_terganggu", (600, 400, 200, 150), "c02_kebun_tanah")
     def_hotspot("c02_kebun", "pohon_tua", (1000, 200, 180, 300), "c02_kebun_pohon")
-    ## Lubang gali terbuka setelah analisis `benar` (Jenis Entitas =
-    ## c02_cerita_sesepuh, Lokasi Jangkar = c02_tanah_terganggu dari kebun).
-    def_hotspot("c02_kebun", "lubang_gali", (700, 600, 220, 180), "c02_kebun_gali",
-                syarat=lambda: hasil_analisis.get("c02") == "benar")
+    def_hotspot("c02_kebun", "lubang_gali", (700, 600, 220, 180), "c02_kebun_gali")
 
 
     ## FIRASAT LILY — 3 tingkat per lokasi (makin spesifik, versi samar otomatis saat ketakutan ≥ 70)

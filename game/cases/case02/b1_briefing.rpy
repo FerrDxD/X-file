@@ -2,28 +2,13 @@
 ## Basuki (Ketua RT) menjelaskan keluhan warga; Zayn bertanya prosedural; Lily
 ## menangkap hal yang tidak cocok dengan cerita kuyang.
 ##
-## Label ini juga menjadi pintu masuk balai desa di papan: bila kebun sudah
-## selesai, klik Balai Desa langsung menjalankan debrief (c02_b6_analisis).
-## Kunjungan ulang sebelum itu hanya memberi suasana.
+## Balai desa hanya latar cerita (briefing di awal, debrief di c02_b6_analisis
+## setelah kebun tuntas), bukan area di papan investigasi.
 ##
 ## Latar sementara dari token (bukan aset final). Sprite NPC kasus 2 belum
 ## tersedia; baris Basuki tampil sebagai dialog tanpa sprite.
 
 label c02_b1_briefing:
-    if c02_kasus_selesai:
-        return
-
-    ## Debrief: kebun selesai (semua bukti kebun terkumpul) -> kronologi +
-    ## analisis + penyelesaian di balai.
-    if c02_kebun_selesai:
-        call c02_b6_analisis
-        return
-
-    if c02_balai_diperkenalkan:
-        "Balai desa sudah lengang. Papan nama di dinding berdebu, dan Basuki tidak terlihat di mejanya."
-        "Kami kembali ke papan catatan untuk memilih lokasi berikutnya."
-        return
-
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__950) with fade
 
     "Balai desa itu kecil: satu ruang depan, beberapa kursi plastik, dan meja kayu dengan tumpukan surat pengaduan."

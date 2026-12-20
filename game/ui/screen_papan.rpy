@@ -4,9 +4,11 @@
 ## registry LOKASI milik data kasus, bukan literal di sini.
 ##
 ## Kontrak mekanik TIDAK berubah: `call screen papan(kasus)` mengembalikan id
-## lokasi dari `daftar_lokasi()` — lokasi bersyarat yang belum terbuka tetap
-## disembunyikan oleh registry, jadi area Y baru muncul setelah syarat area X
-## terpenuhi — atau PAPAN_BERKAS / PAPAN_ANALISIS / PAPAN_PESAN / PAPAN_KELUAR.
+## lokasi dari `daftar_lokasi(kasus)` — lokasi milik kasus lain tidak pernah
+## tampil, dan lokasi bersyarat yang belum terbuka disembunyikan registry, jadi
+## area Y baru muncul setelah syarat area X terpenuhi — atau PAPAN_BERKAS /
+## PAPAN_ANALISIS / PAPAN_PESAN / PAPAN_KELUAR. Area aktif (`lokasi_aktif`)
+## ditandai "Selesaikan dulu" supaya pemain tahu urutan yang harus dituntaskan.
 ## Tombol Analisis tetap mati selama `kasus` belum terdaftar di ANALISIS.
 ## `posisi` di registry LOKASI (kontrak ARCHITECT 7.10) tidak diubah; layar
 ## menata kartu dalam kisi 2 kolom supaya lokasi yang terbuka selalu rapi tanpa
@@ -34,7 +36,9 @@ screen papan(kasus):
 
     modal True
 
-    $ lokasi = daftar_lokasi()
+    $ lokasi = daftar_lokasi(kasus)
+    $ aktif = lokasi_aktif(kasus)
+    $ ada_terkunci = len(lokasi_kasus(kasus)) > len(lokasi)
     $ jumlah_bukti = len(bukti_ditemukan)
     $ hasil_simpulan = hasil_analisis.get(kasus, "")
     $ analisis_tersedia = kasus in ANALISIS
@@ -136,10 +140,26 @@ screen papan(kasus):
                                         xalign 0.0
                                         yalign 0.5
 
-                                    text _("Pilih lokasi untuk masuk dan menyelidiki."):
-                                        style "papan_bagian_petunjuk"
-                                        xalign 1.0
-                                        yalign 0.5
+                                    if aktif is not None:
+                                        text _("Selesaikan area yang ditandai dulu."):
+                                            style "papan_bagian_petunjuk"
+                                            xalign 1.0
+                                            yalign 0.5
+                                    elif ada_terkunci:
+                                        text _("Kumpulkan bukti area sebelumnya untuk membuka area berikutnya."):
+                                            style "papan_bagian_petunjuk"
+                                            xalign 1.0
+                                            yalign 0.5
+                                    elif kasus in DEBRIEF:
+                                        text _("Buka buku Analisis untuk menyimpulkan dan masuk ke debrief."):
+                                            style "papan_bagian_petunjuk"
+                                            xalign 1.0
+                                            yalign 0.5
+                                    else:
+                                        text _("Semua area sudah tuntas."):
+                                            style "papan_bagian_petunjuk"
+                                            xalign 1.0
+                                            yalign 0.5
 
                                 if not lokasi:
                                     frame:
@@ -174,6 +194,8 @@ screen papan(kasus):
                                                     $ indeks = baris + kolom
                                                     if indeks < len(lokasi):
                                                         $ lok = lokasi[indeks]
+                                                        $ aktif_ini = aktif is not None and lok["id"] == aktif["id"]
+                                                        $ tuntas = lokasi_selesai(lok["id"])
                                                         ## Kartu lokasi: garis luar
                                                         ## paper-border, hover amber700;
                                                         ## isi selalu paper_elevated
@@ -201,10 +223,21 @@ screen papan(kasus):
                                                                         text ("%02d" % (indeks + 1)):
                                                                             style "papan_lokasi_nomor_angka"
 
-                                                                    text _("LOKASI PENYELIDIKAN"):
-                                                                        style "papan_lokasi_label"
-                                                                        xpos 68
-                                                                        ypos 16
+                                                                    if aktif_ini:
+                                                                        text _("SELESAIKAN DULU"):
+                                                                            style "papan_lokasi_status_aktif"
+                                                                            xpos 68
+                                                                            ypos 16
+                                                                    elif tuntas:
+                                                                        text _("SELESAI"):
+                                                                            style "papan_lokasi_status_tuntas"
+                                                                            xpos 68
+                                                                            ypos 16
+                                                                    else:
+                                                                        text _("LOKASI PENYELIDIKAN"):
+                                                                            style "papan_lokasi_label"
+                                                                            xpos 68
+                                                                            ypos 16
 
                                                                     vbox:
                                                                         xsize 512
@@ -215,13 +248,26 @@ screen papan(kasus):
                                                                         text lok["nama"] substitute False:
                                                                             style "papan_lokasi_nama"
 
-                                                                        text _("Klik untuk masuk dan menyelidiki area ini."):
-                                                                            style "papan_lokasi_ket"
+                                                                        if aktif_ini:
+                                                                            text _("Selesaikan dulu area ini sebelum area berikutnya terbuka."):
+                                                                                style "papan_lokasi_ket"
+                                                                        elif tuntas:
+                                                                            text _("Area ini sudah tuntas. Klik untuk meninjau ulang."):
+                                                                                style "papan_lokasi_ket"
+                                                                        else:
+                                                                            text _("Klik untuk masuk dan menyelidiki area ini."):
+                                                                                style "papan_lokasi_ket"
 
-                                                                    text _("Buka lokasi →"):
-                                                                        style "papan_lokasi_aksi"
-                                                                        xpos 0
-                                                                        yalign 1.0
+                                                                    if aktif_ini:
+                                                                        text _("Masuk ke area ini →"):
+                                                                            style "papan_lokasi_aksi"
+                                                                            xpos 0
+                                                                            yalign 1.0
+                                                                    else:
+                                                                        text _("Tinjau ulang →"):
+                                                                            style "papan_lokasi_aksi"
+                                                                            xpos 0
+                                                                            yalign 1.0
 
                             ## Kolom kanan: panel tindakan + catatan tugas.
                             ## 568 = 1752 lebar isi lembar - 1160 kiri - 24 jarak.
@@ -394,7 +440,7 @@ screen papan(kasus):
                                             text _("CATATAN TUGAS"):
                                                 style "papan_catatan_judul"
 
-                                            text _("Kumpulkan bukti di tiap lokasi, lalu buka buku untuk menyimpulkan."):
+                                            text _("Selesaikan area yang ditandai dulu, kumpulkan buktinya, lalu buka buku untuk menyimpulkan."):
                                                 style "papan_catatan_isi"
 
                     ## Footer: tombol kembali di kiri.
@@ -513,6 +559,13 @@ style papan_lokasi_label is gui_text:
     bold True
     color TOKEN_PRIMITIVE_COLOR_INK__600
     kerning 2.0
+
+## Status kartu: area aktif memakai aksen amber, area tuntas redup.
+style papan_lokasi_status_aktif is papan_lokasi_label:
+    color TOKEN_PRIMITIVE_COLOR_AMBER__700
+
+style papan_lokasi_status_tuntas is papan_lokasi_label:
+    color TOKEN_PRIMITIVE_COLOR_INK__600
 
 style papan_lokasi_nama is gui_text:
     font TOKEN_SEMANTIC_TYPOGRAPHY_FONT_DOSSIER

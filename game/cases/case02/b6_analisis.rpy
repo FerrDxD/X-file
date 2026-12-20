@@ -1,16 +1,12 @@
 ## Kasus 2 — Babak 5: Debrief di Balai Desa (spec kasus 2 §2, §7, §11).
-## Kronologi (mekanik yang sama dengan Ruang Arsip kasus 1) lalu analisis
-## bukti lewat `call screen analisis("c02")`. Kedua mekanik ada di core
-## (core/kronologi.rpy, core/deduction.rpy); label ini hanya konten.
+## Dipanggil dari papan_navigasi setelah Analisis di papan menyimpulkan
+## "benar" dan semua area tuntas (def_debrief di data.rpy). Analisis tidak
+## diulang di sini; label ini menyusun kronologi lalu lanjut ke penyelesaian.
 ##
 ## Alur:
 ##   - Kronologi salah -> retry tanpa soft-lock (tidak ada penalti meteran).
-##   - Kronologi keluar (None) -> kembali ke papan; balai bisa diklik lagi.
-##   - Analisis: "berkas" membuka layar berkas lalu kembali ke analisis;
-##     None kembali ke papan; "benar"/"sebagian"/"salah" lanjut ke
-##     c02_b7_penyelesaian (penalti "salah" sudah diterapkan proses_analisis).
-##   - Analisis benar diperlukan untuk membuka Kebun lewat papan; karena itu
-##     debrief baru berjalan setelah c02_kebun_selesai (semua bukti terkumpul).
+##   - Kronologi keluar (None) -> kembali ke papan; pemain bisa membuka
+##     Analisis lagi untuk memicu debrief.
 
 label c02_b6_analisis:
     scene expression Solid(TOKEN_PRIMITIVE_COLOR_INK__950) with fade
@@ -48,30 +44,8 @@ label .kronologi:
     l "Semuanya mengarah ke satu tempat. Ke kebun."
     hide pembicara with dissolve
 
-label .analisis:
-    call screen analisis("c02")
-    $ hasil_c02 = _return
-
-    if hasil_c02 == SURVEI_BERKAS:
-        call screen berkas
-        jump .analisis
-
-    if hasil_c02 is None:
-        "Kami belum siap menyimpulkan. Berkas masih terbuka di meja."
-        return
-
-    if hasil_c02 == "salah":
-        $ renpy.notify("Simpulan keliru. Rasionalitas Zayn turun.")
-        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
-        z "Simpulan ini keliru. Aku catat apa adanya, walaupun berat."
-        show spr_lily_default as pembicara at spr_lily_kanan with dissolve
-        l "Kita tetap harus memutuskan langkah berikutnya."
-    elif hasil_c02 == "sebagian":
-        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
-        z "Simpulan kami baru sebagian. Bukti belum cukup untuk menutup semuanya."
-    else:
-        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
-        z "Simpulan kami: ini bukan kuyang, tapi manusia. Dan jangkar masalahnya ada di tanah yang terganggu di kebun."
+    show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+    z "Simpulan kami: ini bukan kuyang, tapi manusia. Dan jangkar masalahnya ada di tanah yang terganggu di kebun."
     hide pembicara with dissolve
 
     $ c02_analisis_selesai = True

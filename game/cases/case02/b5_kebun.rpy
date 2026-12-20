@@ -17,15 +17,20 @@ label c02_b5_kebun:
 
     if not c02_kebun_diperkenalkan:
         "Kebun di belakang rumah Kang Rudi gelap dan lembap. Di tengahnya berdiri pohon tua, cabangnya menjulur ke arah kandang."
-        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+        show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+        show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
         z "Kita periksa tanah dan pohon tua dulu. Pelan-pelan, jangan rusak jejaknya."
-        show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+        show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+        show spr_lily_default as lily at spr_lily_kiri with dissolve
         l "Tanah di sini... menangis. Sedang, dalam-dalam."
-        show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+        show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+        show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
         z "Aku tidak bisa mencatat itu sebagai bukti, Lily."
-        show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+        show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+        show spr_lily_default as lily at spr_lily_kiri with dissolve
         l "Aku tahu. Catat saja apa yang kau temukan. Tapi jangan lihat ke kandang terus. Lihat ke arah tanah ini."
-        hide pembicara with dissolve
+        hide zayn with dissolve
+        hide lily with dissolve
         $ c02_kebun_diperkenalkan = True
 
     $ lokasi_survei = "c02_kebun"
@@ -41,25 +46,32 @@ label c02_b5_kebun:
 
 label c02_kebun_tanah:
     "Tanah dekat pohon tua itu tidak rata. Warna dan teksturnya lebih segar daripada tanah di sekitarnya."
-    show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Tanah ini pernah digali, lalu ditimbun kembali. Belum lama."
     z "Posisinya tepat di jalur antara kandang dan halaman belakang."
-    show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Ada yang dikuburkan buru-buru di sini. Dia masih punya cerita."
-    show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Kita catat lokasinya dulu. Belum digali sebelum kita yakin."
-    hide pembicara with dissolve
+    hide zayn with dissolve
+    hide lily with dissolve
     $ temukan_bukti("c02_tanah_terganggu")
     return
 
 
 label c02_kebun_pohon:
     "Di cabang pohon tua menggantung seutas tali tua. Ujungnya terikat kuat, bekas gesekan di kulit kayu masih terlihat."
-    show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Tali ini pernah dipakai mengikat sesuatu yang berat. Bukan untuk menjemur."
-    show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Bekasnya masih baru. Seseorang ingin memastikan tidak ada yang keluar dari tanah itu."
-    hide pembicara with dissolve
+    hide zayn with dissolve
+    hide lily with dissolve
     return
 
 
@@ -67,15 +79,20 @@ label c02_kebun_gali:
     $ putar_suara("audio/sfx/sfx_gali_tanah.ogg")
     "Zayn menggali perlahan. Sekitar satu hasta di bawah permukaan, sekop mengenai sesuatu yang bukan tanah."
     "Jasad seorang warga, terkubur dengan tergesa-gesa. Di dekat tangannya ada pisau dan buku catatan kecil yang dibungkus kantong plastik."
-    show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Jangan disentuh lebih jauh. Kita catat posisinya apa adanya."
-    show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Dia tidak sempat membawa apa-apa. Tapi catatan ini sepertinya sengaja ditinggalkan di sini."
-    show spr_zayn_default as pembicara at spr_zayn_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan with dissolve
+    show spr_lily_default as lily at spr_lily_kiri_pudar with dissolve
     z "Catatan harian. Ada nama, ada kebiasaan mencuri ternak. Pelakunya warga kampung sebelah."
     z "Korban mencatat pencurian itu, lalu ditepis pisau dan dikuburkan buru-buru. Ini bukan perbuatan kuyang."
-    show spr_lily_default as pembicara at spr_lily_kanan with dissolve
+    show spr_zayn_default as zayn at spr_zayn_kanan_pudar with dissolve
+    show spr_lily_default as lily at spr_lily_kiri with dissolve
     l "Kuyang cuma cerita. Yang nyata lebih kejam."
-    hide pembicara with dissolve
+    hide zayn with dissolve
+    hide lily with dissolve
     $ temukan_bukti("c02_jasad_pisau_catatan")
     return

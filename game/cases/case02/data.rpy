@@ -217,10 +217,10 @@ init python:
     def_ending(
         "c02_netral",
         "Gangguan Reda, Akar Tersisa",
-        "Basuki & warga menggali kuburan bersama / melapor ke polisi tanpa bukti fisik penutup "
-        "(pisau & catatan tidak diserahkan penuh). Pelaku kabur / proses lama. Jasad dikuburkan "
-        "layak, tapi akar masalah (pelaku) belum pasti terungkap penuh. Gangguan reda sementara; "
-        "rasa tidak tenang tersisa di kampung.",
+        "Basuki & warga meneruskan temuan di kebun ke polisi, tetapi jasad & bukti belum "
+        "diserahkan penuh (pisau & catatan tidak ikut diserahkan). Pelaku kabur / proses lama. "
+        "Jasad dikuburkan layak, tapi akar masalah (pelaku) belum pasti terungkap penuh. "
+        "Gangguan reda sementara; rasa tidak tenang tersisa di kampung.",
         teks_koordinator=(
             "Koordinator IHM mencatat kasus C02 berakhir Netral. Gangguan reda sementara; "
             "pelaku belum pasti tertangkap. Pencairan terbatas menunggu penutup kasus. "
